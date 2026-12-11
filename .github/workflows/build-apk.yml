@@ -1,0 +1,35 @@
+name: Build APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 질문 데이터 만들기 (content/*.txt → data.json)
+        run: |
+          mkdir -p app/src/main/assets
+          python3 tools/build_data.py content app/src/main/assets/data.json
+          cp web/index.html app/src/main/assets/index.html
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: APK 빌드
+        run: gradle --no-daemon assembleRelease -PversionCode=${{ github.run_number }}
+      - name: 릴리스에 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk KMLA-Questions.apk
+          TAG="v1.${{ github.run_number }}"
+          gh release create "$TAG" KMLA-Questions.apk \
+            --title "민사고 면접 질문 앱 $TAG" \
+            --notes "커밋: ${{ github.sha }} — 이 APK를 휴대폰에서 내려받아 설치하세요." --latest
