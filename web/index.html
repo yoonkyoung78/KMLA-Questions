@@ -52,6 +52,11 @@ ul.fu li:before{content:"↳";position:absolute;left:4px;color:var(--accent);fon
 .mini.danger{color:var(--danger)}
 .tip{display:none;margin-top:8px;background:var(--tip);color:var(--tip-ink);border-radius:9px;padding:8px 10px;font-size:13.5px}
 .tip.show{display:block}
+.model{display:none;margin-top:8px;background:#eef6ee;color:#1e4620;border-left:4px solid #2e7d32;border-radius:9px;padding:9px 11px;font-size:14.5px;white-space:pre-wrap}
+.model.show{display:block}
+.model b{display:block;font-size:12px;color:#2e7d32;margin-bottom:3px}
+.blank{background:#fff1b8;color:#6b4e00;border-radius:4px;padding:0 3px}
+#pmodel{background:rgba(120,200,130,.16);border-left:4px solid #8fd19e;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:15px;white-space:pre-wrap}
 .ans{display:none;margin-top:8px}
 .ans.show{display:block}
 textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;font-size:15px;resize:vertical;background:#fffdf8}
@@ -85,7 +90,7 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
 #ptip,#pans{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14.5px;white-space:pre-wrap}
 .pbody{flex:1;overflow:auto}
 .pbtns{display:flex;gap:8px;flex-wrap:wrap}
-.pbtns button{flex:1 1 30%;padding:13px 8px;border-radius:12px;background:rgba(255,255,255,.13);color:#fff;font-weight:700;font-size:14.5px}
+.pbtns button{flex:1 1 22%;padding:13px 8px;border-radius:12px;background:rgba(255,255,255,.13);color:#fff;font-weight:700;font-size:14.5px}
 .pbtns button.main{background:#fff;color:#10233a}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:999px;font-size:14px;z-index:80;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:.92}
@@ -111,6 +116,7 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
   <h3 id="eTitle">질문 편집</h3>
   <label>질문</label><textarea id="eQ" style="min-height:80px"></textarea>
   <label>답변 포인트 (선택)</label><textarea id="eTip" style="min-height:60px"></textarea>
+  <label>모범답안 (선택)</label><textarea id="eA" style="min-height:110px"></textarea>
   <label>꼬리질문 (한 줄에 하나씩)</label><textarea id="eF" style="min-height:120px"></textarea>
   <div class="row"><button class="btn danger" id="eDel">삭제</button><button class="btn" id="eCancel">취소</button><button class="btn primary" id="eSave">저장</button></div>
 </div></div>
@@ -150,12 +156,14 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
     <div id="pq"></div>
     <ul id="pfu"></ul>
     <div id="ptip" class="hidden"></div>
+    <div id="pmodel" class="hidden"></div>
     <div id="pans" class="hidden"></div>
   </div>
   <div class="pbtns">
     <button id="pNextFu">꼬리질문 ↓</button>
     <button id="pShowTip">포인트</button>
     <button id="pShowAns">내 답변</button>
+    <button id="pShowModel">모범답안</button>
     <button id="pNext" class="main">다음 질문 →</button>
   </div>
 </div>
@@ -175,6 +183,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),1800)}
 function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)}
+function fmtA(a){return esc(a).replace(/\[([^\]]*)\]/g,'<span class="blank">[$1]</span>')}
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function uid(){return 'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function saveData(){store.set(K.data,data)}
@@ -186,6 +195,11 @@ async function boot(){
   const baseHash=hash(JSON.stringify(DEFAULT));
   const saved=store.get(K.data,null);
   data=saved||clone(DEFAULT);
+  if(saved){ // 이전 버전에서 저장한 질문에 새로 생긴 모범답안을 채움(내가 쓴 모범답안은 유지)
+    const dmap={};allItems(DEFAULT).forEach(x=>dmap[x.it.id]=x.it);let filled=0;
+    allItems().forEach(x=>{const d=dmap[x.it.id];if(d&&d.a&&!x.it.a){x.it.a=d.a;filled++}});
+    if(filled)saveData();
+  }
   const prevBase=store.get(K.base,null);
   if(!saved){store.set(K.base,baseHash)}
   else if(prevBase!==baseHash && store.get(K.dismiss,null)!==baseHash){showUpdateBanner(baseHash)}
@@ -230,11 +244,13 @@ function cardHTML(it,num,tabTitle){
     ${fu}
     <div class="acts">
       ${it.tip?`<button class="mini" data-act="tip">💡 포인트</button>`:''}
+      ${it.a?`<button class="mini" data-act="model">📝 모범답안</button>`:''}
       <button class="mini ${a.trim()?'has':''}" data-act="ans">✍ 내 답변${a.trim()?' ✓':''}</button>
       <button class="mini" data-act="drill">▶ 이 질문 연습</button>
       ${editMode?`<button class="mini" data-act="edit">✎ 편집</button><button class="mini" data-act="up">▲</button><button class="mini" data-act="down">▼</button>`:''}
     </div>
     ${it.tip?`<div class="tip">${esc(it.tip)}</div>`:''}
+    ${it.a?`<div class="model"><b>모범답안 · 30초~1분 · [빈칸]은 본인 경험으로 채우기</b>${fmtA(it.a)}</div>`:''}
     <div class="ans"><textarea placeholder="내 답변을 적어 두세요. 자동 저장됩니다.">${esc(a)}</textarea><div class="saved"></div></div>
   </div>`;
 }
@@ -247,7 +263,7 @@ function render(){
   if(banner){h+=`<div class="banner">새 버전의 기본 질문이 있습니다. 내가 고친 내용은 그대로 두고 새 질문만 추가할 수 있어요.<br><button data-act="merge">새 질문 추가</button><button data-act="dismiss">나중에</button></div>`}
   if(query){
     const ql=query.toLowerCase();
-    const hits=allItems().filter(x=>passes(x.it)&&[x.it.q,x.it.tip,(x.it.f||[]).join(' '),answers[x.it.id]||''].join(' ').toLowerCase().includes(ql));
+    const hits=allItems().filter(x=>passes(x.it)&&[x.it.q,x.it.tip,x.it.a||'',(x.it.f||[]).join(' '),answers[x.it.id]||''].join(' ').toLowerCase().includes(ql));
     h+=filtersHTML(hits.length);
     h+=hits.length?hits.map((x,i)=>cardHTML(x.it,'Q'+(i+1),x.t.title)).join(''):`<div class="empty">'${esc(query)}' 검색 결과가 없습니다.</div>`;
     m.innerHTML=h;return;
@@ -287,6 +303,7 @@ $('#main').addEventListener('click',e=>{
   if(act==='dismiss'){store.set(K.dismiss,banner.baseHash);banner=null;render();return}
   if(act==='star'){if(stars[id])delete stars[id];else stars[id]=true;store.set(K.star,stars);b.classList.toggle('on',!!stars[id]);b.textContent=stars[id]?'★':'☆';return}
   if(act==='tip'){card.querySelector('.tip').classList.toggle('show');return}
+  if(act==='model'){card.querySelector('.model').classList.toggle('show');return}
   if(act==='ans'){const a=card.querySelector('.ans');a.classList.toggle('show');if(a.classList.contains('show'))a.querySelector('textarea').focus();return}
   if(act==='drill'){startPractice('one',id);return}
   if(act==='edit'){openEdit(id);return}
@@ -315,16 +332,16 @@ function openEdit(id,si){
   editing={id,si};
   const x=id?findItem(id):null;
   $('#eTitle').textContent=id?'질문 편집':'질문 추가';
-  $('#eQ').value=x?x.it.q:'';$('#eTip').value=x?x.it.tip||'':'';$('#eF').value=x?(x.it.f||[]).join('\n'):'';
+  $('#eQ').value=x?x.it.q:'';$('#eTip').value=x?x.it.tip||'':'';$('#eA').value=x?x.it.a||'':'';$('#eF').value=x?(x.it.f||[]).join('\n'):'';
   $('#eDel').classList.toggle('hidden',!id);
   openModal('#mEdit');setTimeout(()=>$('#eQ').focus(),50);
 }
 $('#eCancel').onclick=()=>closeModal('#mEdit');
 $('#eSave').onclick=()=>{
   const q=$('#eQ').value.trim();if(!q){toast('질문을 입력하세요');return}
-  const tip=$('#eTip').value.trim(), f=$('#eF').value.split('\n').map(s=>s.trim()).filter(Boolean);
-  if(editing.id){const x=findItem(editing.id);Object.assign(x.it,{q,tip,f})}
-  else data.tabs[cur].sections[editing.si].items.push({id:uid(),q,tip,f});
+  const tip=$('#eTip').value.trim(), a=$('#eA').value.trim(), f=$('#eF').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  if(editing.id){const x=findItem(editing.id);Object.assign(x.it,{q,tip,a,f})}
+  else data.tabs[cur].sections[editing.si].items.push({id:uid(),q,tip,a,f});
   saveData();closeModal('#mEdit');render();toast('저장했습니다');
 };
 $('#eDel').onclick=()=>{if(!confirmDel('이 질문을 삭제할까요?'))return;const x=findItem(editing.id);x.s.items.splice(x.ii,1);saveData();closeModal('#mEdit');render();toast('삭제했습니다')};
@@ -398,6 +415,7 @@ function nextQ(){
   $('#pinfo').textContent=`${x.t.title} · ${pIdx+1}/${pool.length}`;
   $('#pq').textContent=x.it.q;$('#pfu').innerHTML='';
   $('#ptip').classList.add('hidden');$('#ptip').textContent=x.it.tip||'포인트 없음';
+  $('#pmodel').classList.add('hidden');$('#pmodel').innerHTML=x.it.a?fmtA(x.it.a):'모범답안이 없습니다.';
   $('#pans').classList.add('hidden');$('#pans').textContent=(answers[x.it.id]||'').trim()||'아직 작성한 답변이 없습니다.';
   $('#pNextFu').textContent=x.it.f&&x.it.f.length?`꼬리질문 ↓ (${x.it.f.length})`:'꼬리질문 없음';
   $('#pNext').textContent=pMode==='one'?'끝내기':'다음 질문 →';
@@ -408,6 +426,7 @@ $('#pNextFu').onclick=()=>{const x=pool[pIdx];if(!x.it.f||pFuShown>=x.it.f.lengt
   const li=document.createElement('li');li.innerHTML=`<b>꼬리 ${pFuShown+1}</b>${esc(x.it.f[pFuShown])}`;$('#pfu').appendChild(li);pFuShown++;li.scrollIntoView({behavior:'smooth',block:'nearest'});pStart=Date.now()};
 $('#pShowTip').onclick=()=>$('#ptip').classList.toggle('hidden');
 $('#pShowAns').onclick=()=>$('#pans').classList.toggle('hidden');
+$('#pShowModel').onclick=()=>$('#pmodel').classList.toggle('hidden');
 $('#pNext').onclick=nextQ;
 function closePractice(){$('#practice').classList.remove('show');clearInterval(pTimer);const i=openStack.lastIndexOf('#practice');if(i>=0)openStack.splice(i,1)}
 $('#pclose').onclick=closePractice;

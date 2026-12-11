@@ -13,8 +13,9 @@ for f in sorted(glob.glob(os.path.join(src, '*.txt'))):
         elif line.startswith('# '):
             sec = {'title': line[2:].strip(), 'items': []}; tab['sections'].append(sec)
         elif line.startswith('Q:'):
-            q = {'id': f"{tab['id']}-{len(tab['sections'])}-{len(sec['items'])+1}", 'q': line[2:].strip(), 'tip': '', 'f': []}; sec['items'].append(q)
+            q = {'id': f"{tab['id']}-{len(tab['sections'])}-{len(sec['items'])+1}", 'q': line[2:].strip(), 'tip': '', 'a': '', 'f': []}; sec['items'].append(q)
         elif line.startswith('T:'): q['tip'] = line[2:].strip()
+        elif line.startswith('A:'): q['a'] = line[2:].strip()
         elif line.startswith('F:'): q['f'].append(line[2:].strip())
         else: raise SystemExit(f'bad line in {f}: {line}')
 json.dump({'version': 1, 'tabs': tabs}, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
