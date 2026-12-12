@@ -29,7 +29,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp app/build/outputs/apk/release/app-release.apk KMLA-Questions.apk
+          python3 tools/build_single.py KMLA-Questions.html
           TAG="v1.${{ github.run_number }}"
-          gh release create "$TAG" KMLA-Questions.apk \
+          gh release create "$TAG" KMLA-Questions.apk KMLA-Questions.html \
             --title "민사고 면접 질문 앱 $TAG" \
             --notes "커밋: ${{ github.sha }} — 이 APK를 휴대폰에서 내려받아 설치하세요." --latest

@@ -197,7 +197,7 @@ function saveData(){store.set(K.data,data)}
 function allItems(d){const out=[];(d||data).tabs.forEach((t,ti)=>t.sections.forEach((s,si)=>s.items.forEach((it,ii)=>out.push({t,ti,s,si,it,ii}))));return out}
 
 async function boot(){
-  try{const r=await fetch('data.json',{cache:'no-store'});DEFAULT=await r.json()}
+  try{if(window.EMBEDDED_DATA)DEFAULT=window.EMBEDDED_DATA;else{const r=await fetch('data.json',{cache:'no-store'});DEFAULT=await r.json()}}
   catch(e){DEFAULT={version:1,tabs:[{id:'empty',title:'질문',note:'기본 질문을 불러오지 못했습니다.',sections:[]}]}}
   const baseHash=hash(JSON.stringify(DEFAULT));
   const saved=store.get(K.data,null);
