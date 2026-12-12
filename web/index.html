@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>민사고 면접 질문</title>
+<meta name="claude:search" content="민사고(민족사관고) 입학 면접 대비용 질문 은행 웹앱. 자기소개서·세특·행특·도서·동아리 및 AI 시사 주제별 탭에 질문, 꼬리질문, 답변 포인트, 모범답안이 있다. 질문을 고치고 내 답변을 적고, 무작위 연습 모드로 꼬리질문을 하나씩 열어 볼 수 있다. 플래시카드형 면접 연습 도구.">
 <style>
 :root{
   --bg:#f6f4ef; --card:#fff; --ink:#1d1d1f; --sub:#6b6b70; --line:#e4e0d6;
@@ -67,6 +68,7 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
 /* modal */
 .modal{position:fixed;inset:0;background:rgba(20,22,28,.45);z-index:50;display:none;align-items:flex-end;justify-content:center}
 .modal.show{display:flex}
+#mConfirm{z-index:70}
 .sheet{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
 .sheet h3{margin:0 0 10px;font-size:17px}
 .sheet label{display:block;font-size:13px;color:var(--sub);margin:10px 0 4px}
@@ -148,6 +150,11 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
   <textarea id="ioText" style="min-height:200px;font-size:12px;font-family:monospace"></textarea>
   <input type="file" id="ioFile" accept=".json,application/json,text/plain" class="hidden">
   <div class="row" id="ioRow"></div>
+</div></div>
+
+<div class="modal" id="mConfirm"><div class="sheet">
+  <h3 id="cMsg" style="font-size:16px;line-height:1.5"></h3>
+  <div class="row"><button class="btn" id="cNo">취소</button><button class="btn danger" id="cYes">확인</button></div>
 </div></div>
 
 <div id="practice">
@@ -310,7 +317,7 @@ $('#main').addEventListener('click',e=>{
   if(act==='up'||act==='down'){const x=findItem(id);const arr=x.s.items;const j=x.ii+(act==='up'?-1:1);if(j<0||j>=arr.length)return;[arr[x.ii],arr[j]]=[arr[j],arr[x.ii]];saveData();render();return}
   if(act==='addQ'){openEdit(null,+sec.dataset.si);return}
   if(act==='addSec'){askText('새 섹션','섹션 이름을 입력하세요','',v=>{data.tabs[cur].sections.push({title:v,items:[]});saveData();render()});return}
-  if(act==='renameSec'){const si=+sec.dataset.si;const s=data.tabs[cur].sections[si];askText('섹션 이름 바꾸기','삭제하면 이 섹션의 질문도 모두 지워집니다.',s.title,v=>{s.title=v;saveData();render()},()=>{if(confirmDel('이 섹션과 안의 질문 '+s.items.length+'개를 삭제할까요?')){data.tabs[cur].sections.splice(si,1);saveData();render()}});return}
+  if(act==='renameSec'){const si=+sec.dataset.si;const s=data.tabs[cur].sections[si];askText('섹션 이름 바꾸기','삭제하면 이 섹션의 질문도 모두 지워집니다.',s.title,v=>{s.title=v;saveData();render()},()=>ask('이 섹션과 안의 질문 '+s.items.length+'개를 삭제할까요?',()=>{data.tabs[cur].sections.splice(si,1);saveData();render()}));return}
 });
 let saveTimer=null;
 $('#main').addEventListener('input',e=>{
@@ -319,7 +326,10 @@ $('#main').addEventListener('input',e=>{
   const st=card.querySelector('.saved');st.textContent='저장 중…';
   clearTimeout(saveTimer);saveTimer=setTimeout(()=>{store.set(K.ans,answers);st.textContent='저장됨';const btn=card.querySelector('[data-act=ans]');const has=!!(answers[id]||'').trim();btn.classList.toggle('has',has);btn.textContent='✍ 내 답변'+(has?' ✓':'')},400);
 });
-function confirmDel(msg){return window.confirm(msg)}
+let cCb=null;
+function ask(msg,yes){$('#cMsg').textContent=msg;cCb=yes;openModal('#mConfirm')}
+$('#cNo').onclick=()=>{cCb=null;closeModal('#mConfirm')};
+$('#cYes').onclick=()=>{const f=cCb;cCb=null;closeModal('#mConfirm');f&&f()};
 
 /* modals */
 const openStack=[];
@@ -344,7 +354,7 @@ $('#eSave').onclick=()=>{
   else data.tabs[cur].sections[editing.si].items.push({id:uid(),q,tip,a,f});
   saveData();closeModal('#mEdit');render();toast('저장했습니다');
 };
-$('#eDel').onclick=()=>{if(!confirmDel('이 질문을 삭제할까요?'))return;const x=findItem(editing.id);x.s.items.splice(x.ii,1);saveData();closeModal('#mEdit');render();toast('삭제했습니다')};
+$('#eDel').onclick=()=>ask('이 질문을 삭제할까요?',()=>{const x=findItem(editing.id);x.s.items.splice(x.ii,1);saveData();closeModal('#mEdit');render();toast('삭제했습니다')});
 
 let textCb=null,textDel=null;
 function askText(title,hint,val,cb,onDel){
@@ -362,15 +372,15 @@ $('#mMenu').addEventListener('click',e=>{
   if(act==='export')doExport();
   if(act==='import')doImport();
   if(act==='addTab')askText('새 탭','탭 이름을 입력하세요','',v=>{data.tabs.push({id:uid(),title:v,note:'',sections:[{title:'질문',items:[]}]});cur=data.tabs.length-1;saveData();renderTabs();render();if(!editMode)$('#bEdit').click()});
-  if(act==='renameTab'){const t=data.tabs[cur];askText('탭 이름 바꾸기','삭제하면 이 탭의 질문이 모두 지워집니다.',t.title,v=>{t.title=v;saveData();renderTabs()},()=>{if(confirmDel('"'+t.title+'" 탭을 삭제할까요?')){data.tabs.splice(cur,1);cur=0;saveData();renderTabs();render()}})}
-  if(act==='reset'){if(confirmDel('질문 목록을 기본값으로 되돌릴까요? 내가 고치거나 추가한 질문은 사라집니다. (내 답변과 즐겨찾기는 유지)')){data=clone(DEFAULT);saveData();store.set(K.base,hash(JSON.stringify(DEFAULT)));banner=null;cur=0;renderTabs();render();toast('기본값으로 되돌렸습니다')}}
+  if(act==='renameTab'){const t=data.tabs[cur];askText('탭 이름 바꾸기','삭제하면 이 탭의 질문이 모두 지워집니다.',t.title,v=>{t.title=v;saveData();renderTabs()},()=>ask('"'+t.title+'" 탭을 삭제할까요?',()=>{data.tabs.splice(cur,1);cur=0;saveData();renderTabs();render()}))}
+  if(act==='reset')ask('질문 목록을 기본값으로 되돌릴까요? 내가 고치거나 추가한 질문은 사라집니다. (내 답변과 즐겨찾기는 유지)',()=>{data=clone(DEFAULT);saveData();store.set(K.base,hash(JSON.stringify(DEFAULT)));banner=null;cur=0;renderTabs();render();toast('기본값으로 되돌렸습니다')});
 });
 
 function doExport(){
   const payload=JSON.stringify({app:'minsago-interview',exportedAt:new Date().toISOString(),data,answers,stars},null,1);
-  $('#ioTitle').textContent='백업 내보내기';$('#ioHint').textContent='아래 내용을 공유(카톡·메일·메모 등)하거나 복사해 보관하세요. 나중에 [백업 가져오기]에 붙여 넣으면 복원됩니다.';
+  $('#ioTitle').textContent='백업 내보내기';$('#ioHint').textContent='아래 내용을 복사해 카톡·메일·메모 등에 보관하세요. 나중에 [백업 가져오기]에 붙여 넣으면 복원됩니다.';
   $('#ioText').value=payload;
-  $('#ioRow').innerHTML='<button class="btn" data-io="close">닫기</button><button class="btn" data-io="copy">복사</button>'+(window.Android&&Android.share?'<button class="btn primary" data-io="share">공유</button>':'<button class="btn primary" data-io="download">파일 저장</button>');
+  $('#ioRow').innerHTML='<button class="btn" data-io="close">닫기</button><button class="btn" data-io="copy">복사</button>'+(window.Android&&Android.share?'<button class="btn primary" data-io="share">공유</button>':(window.self===window.top?'<button class="btn primary" data-io="download">파일 저장</button>':''));
   openModal('#mIO');
 }
 function doImport(){
@@ -388,9 +398,9 @@ $('#ioRow').addEventListener('click',async e=>{
   if(a==='file')$('#ioFile').click();
   if(a==='apply'){
     try{const o=JSON.parse(txt);const d=o.data||o;if(!d.tabs||!Array.isArray(d.tabs))throw 0;
-      if(!confirmDel('현재 내용을 백업 내용으로 바꿀까요?'))return;
+      ask('현재 내용을 백업 내용으로 바꿀까요?',()=>{
       data=d;saveData();if(o.answers){answers=o.answers;store.set(K.ans,answers)}if(o.stars){stars=o.stars;store.set(K.star,stars)}
-      cur=0;closeModal('#mIO');renderTabs();render();toast('복원했습니다');
+      cur=0;closeModal('#mIO');renderTabs();render();toast('복원했습니다');});
     }catch(err){toast('올바른 백업 내용이 아닙니다')}
   }
 });
