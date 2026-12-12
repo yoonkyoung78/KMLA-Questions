@@ -271,6 +271,7 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
       <p class="mkdesc">면접관이 질문을 소리 내어 읽고, 마이크로 답하면 말한 내용이 글로 받아 적힙니다. 질문은 무작위로 섞지 않고 실제 면접처럼 <b>도입 → 자소서 심층 → 학업 → 공동체 → 시사 → 마무리</b> 순서로 이어지게 뽑으며, 매번 다른 질문이 나옵니다. 답변이 길어지면 꼬리질문을 줄이고, 시간이 남으면 추가 질문을 합니다.</p>
       <ol class="mkflow" id="mkFlow"></ol>
       <label class="mkopt"><input type="checkbox" id="mkOptTts"><span>면접관 음성으로 질문 듣기<small>휴대폰 소리를 켜 두세요</small></span></label>
+      <div class="mkopt"><span style="flex:1">면접관 말 속도<small>기본은 실제 면접에 가까운 '조금 빠르게'</small></span><select id="mkOptRate" style="font:inherit;padding:6px 8px;border-radius:8px"><option value="1">보통</option><option value="1.15">조금 빠르게</option><option value="1.3">빠르게</option></select><button class="mini" data-mk="testvoice" style="margin-left:6px">들어 보기</button></div>
       <label class="mkopt"><input type="checkbox" id="mkOptStt"><span>음성으로 답변하기 (마이크)<small>끄면 답변을 직접 입력합니다</small></span></label>
       <label class="mkopt"><input type="checkbox" id="mkOptShow"><span>질문을 글자로도 보여 주기<small>끄면 실제 면접처럼 듣기만 합니다(필요할 때 눌러서 보기)</small></span></label>
       <div id="mkVoiceInfo" class="hint"></div>
@@ -620,6 +621,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const clamp=v=>Math.max(0,Math.min(10,v));
 const fmtT=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 
+const mkOpt=Object.assign({tts:true,stt:true,show:true,rate:1.15},store.get(MK.opt,{}));
 /* --- 음성: 앱이면 안드로이드 기본 음성, 브라우저면 Web Speech API --- */
 const Voice=(()=>{
   const nat=!!(window.Android&&Android.speak&&Android.listen);
@@ -637,10 +639,10 @@ const Voice=(()=>{
   }
   function speak(text){return new Promise(res=>{
     let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(to);res()};
-    const to=setTimeout(fin,5000+text.length*220);
-    if(nat){ttsDone=fin;try{Android.speak(text)}catch(e){fin()}return}
+    const to=setTimeout(fin,5000+text.length*220/(mkOpt.rate||1.15));
+    if(nat){ttsDone=fin;try{if(Android.setRate)Android.setRate(mkOpt.rate||1.15);Android.speak(text)}catch(e){fin()}return}
     if(!window.speechSynthesis){fin();return}
-    try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';if(koVoice)u.voice=koVoice;u.rate=1.02;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u)}catch(e){fin()}
+    try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';if(koVoice)u.voice=koVoice;u.rate=mkOpt.rate||1.15;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u)}catch(e){fin()}
   })}
   function stopSpeak(){const f=ttsDone;ttsDone=null;if(nat){try{Android.stopSpeak()}catch(e){}}else if(window.speechSynthesis){try{speechSynthesis.cancel()}catch(e){}}f&&f()}
   function listen(upd,err){
@@ -659,7 +661,7 @@ const Voice=(()=>{
 
 /* --- 질문 고르기 --- */
 let M=null;
-const mkOpt=Object.assign({tts:true,stt:true,show:true},store.get(MK.opt,{}));
+
 function okQ(it){const q=(it.q||'').trim();return q&&!/^\(/.test(q)&&!/영어로|\(English\)|in English|칠판|써 보세요|그려 보세요|화면/i.test(q)}
 function pickItem(pools){
   const used=store.get(MK.used,{});const c=[];
@@ -698,13 +700,13 @@ function renderVoiceInfo(){
 }
 function renderSetup(){
   $('#mkFlow').innerHTML=PHASES.map((p,i)=>`<li><b>${p}</b><span>${PH_INFO[i][0]}</span><em>${PH_INFO[i][1]}</em></li>`).join('');
-  $('#mkOptTts').checked=mkOpt.tts;$('#mkOptStt').checked=mkOpt.stt;$('#mkOptShow').checked=mkOpt.show;
+  $('#mkOptTts').checked=mkOpt.tts;$('#mkOptRate').value=String(mkOpt.rate);$('#mkOptStt').checked=mkOpt.stt;$('#mkOptShow').checked=mkOpt.show;
   renderVoiceInfo();
   const h=store.get(MK.hist,[]);
   $('#mkHist').innerHTML=h.length?'<h4>지난 결과</h4>'+h.map((r,i)=>`<button data-mk="hist" data-i="${i}"><span>${esc(r.date)} · 질문 ${r.items.length}개</span><b>${totalOf(r).toFixed(1)} / 60</b></button>`).join(''):'';
 }
 function startMock(){
-  mkOpt.tts=$('#mkOptTts').checked;mkOpt.stt=$('#mkOptStt').checked;mkOpt.show=$('#mkOptShow').checked;store.set(MK.opt,mkOpt);
+  mkOpt.tts=$('#mkOptTts').checked;mkOpt.rate=+$('#mkOptRate').value||1.15;mkOpt.stt=$('#mkOptStt').checked;mkOpt.show=$('#mkOptShow').checked;store.set(MK.opt,mkOpt);
   const v=Voice.info();
   M={run:1,plan:SLOTS.map(s=>({...s})),si:0,items:[],elapsed:0,paused:false,last:Date.now(),usedNow:new Set(),bonus:0,
      tts:mkOpt.tts&&v.tts,stt:mkOpt.stt&&v.stt,cur:null,phase:'idle',resolve:null,ansT:0};
@@ -951,6 +953,7 @@ $('#mock').addEventListener('click',async e=>{
   const b=e.target.closest('[data-mk]');if(!b)return;const a=b.dataset.mk;
   if(a==='close'){if(M)quitMock();else closeMock()}
   if(a==='start')startMock();
+  if(a==='testvoice'){mkOpt.rate=+$('#mkOptRate').value||1.15;store.set(MK.opt,mkOpt);Voice.stopSpeak();Voice.speak('민사고에 지원한 이유는 무엇인가요? 다른 학교가 아니라 꼭 민사고여야 하는 이유도 말해 주세요.')}
   if(a==='quit')quitMock();
   if(a==='done')finishAnswer('done');
   if(a==='skip')finishAnswer('skip');

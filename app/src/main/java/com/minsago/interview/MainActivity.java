@@ -41,6 +41,7 @@ public class MainActivity extends Activity {
     private SpeechRecognizer sr;
     private boolean listening = false, pendingListen = false;
     private int uttId = 0;
+    private float rate = 1.15f;
     private final Handler main = new Handler(Looper.getMainLooper());
 
     @Override
@@ -87,6 +88,7 @@ public class MainActivity extends Activity {
             if (status == TextToSpeech.SUCCESS) {
                 int r = tts.setLanguage(Locale.KOREAN);
                 ttsReady = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED;
+                tts.setSpeechRate(rate);
                 tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
                     @Override public void onStart(String id) {}
                     @Override public void onDone(String id) { js("window.__ttsDone&&window.__ttsDone()"); }
@@ -205,9 +207,13 @@ public class MainActivity extends Activity {
             main.post(() -> {
                 if (tts == null || !ttsReady) { js("window.__ttsDone&&window.__ttsDone()"); return; }
                 Bundle p = new Bundle();
+                tts.setSpeechRate(rate);
                 tts.speak(text, TextToSpeech.QUEUE_FLUSH, p, "u" + (++uttId));
             });
         }
+
+        @JavascriptInterface
+        public void setRate(float r) { rate = Math.max(0.7f, Math.min(1.6f, r)); }
 
         @JavascriptInterface
         public void stopSpeak() { main.post(() -> { if (tts != null) tts.stop(); }); }
