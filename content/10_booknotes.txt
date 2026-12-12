@@ -1,0 +1,568 @@
+@@ booknotes | 책별 노트
+N: 독서활동상황의 모든 책(시리즈·같은 저자 연작은 한 섹션으로 묶어 80개 섹션)을 책마다 요약 노트 + 예상 질문 + 모범답안으로 정리했습니다. 요약은 면접 직전에 훑어볼 수 있게 핵심만 담았고, [빈칸]은 본인이 실제로 인상 깊었던 장면으로 채우세요. [확인 필요]는 책을 다시 펼쳐 사실을 확인해야 하는 부분입니다. 읽은 기억이 흐린 책은 아는 척하지 말고 "핵심 주장만 기억난다"고 솔직하게 말하는 편이 안전합니다.
+
+# [1학년 국어] 플라톤, 영화관에 가다 (조광제)
+S: 철학자 조광제가 영화를 통해 철학 개념을 풀어낸 청소년 철학 입문서. 영화 속 장면을 출발점으로 '진짜와 가짜', '나는 누구인가', '정의란 무엇인가' 같은 철학의 기본 질문을 던진다. 제목처럼 플라톤의 동굴의 비유(그림자를 진짜로 믿는 사람들) 같은 고전 개념을 현대 영화와 연결하는 방식이 핵심. 면접 연결: 화면 속 정보만 믿는 위험 → AI가 만든 정보를 검증해야 하는 이유.
+Q: 이 책에서 기억에 남는 영화와 철학 개념의 연결을 하나 설명해 보세요.
+A: [빈칸: 실제로 기억나는 영화] 예) 플라톤의 동굴의 비유가 인상 깊었습니다. 동굴 속 사람들은 벽에 비친 그림자만 보고 그것이 진짜라고 믿습니다. 영화 속 가상 세계를 현실로 믿는 인물들처럼, 우리도 보이는 것만으로 판단하면 진실을 놓칠 수 있다는 점을 배웠습니다.
+Q: 동굴의 비유를 오늘날 AI나 인터넷 환경에 적용해 본다면?
+A: 추천 알고리즘이 보여 주는 정보만 보면, 우리는 동굴 벽의 그림자만 보는 사람과 비슷해집니다. 그래서 정보의 출처를 직접 확인하고 다른 관점의 자료를 찾아보는 것이 동굴 밖으로 나가는 방법이라고 생각합니다. 제가 AI의 법률 정보를 원문으로 검증하려는 것도 같은 생각입니다.
+
+# [1학년 국어] 아몬드 (손원평)
+S: 뇌의 편도체(아몬드)가 작아 감정을 잘 느끼지 못하는 소년 윤재의 성장 소설. 할머니와 엄마가 묻지마 사고를 당한 뒤 홀로 남은 윤재가, 분노로 가득한 소년 곤이, 자유로운 소녀 도라를 만나며 조금씩 타인의 마음을 이해하게 된다. 주제: 공감은 타고나는 것인가 배우는 것인가, 괴물은 누구인가. 면접 연결: 과학토론 'AI는 자아를 가질 수 있는가'(반대 입장 승리).
+Q: 윤재와 곤이는 정반대처럼 보이는데, 두 사람이 서로에게 준 것은 무엇인가요?
+A: 윤재는 감정을 잘 느끼지 못하고, 곤이는 감정이 너무 커서 폭발하는 인물입니다. 윤재는 곤이를 겉모습으로 판단하지 않고 있는 그대로 대했고, 곤이는 윤재에게 감정이 무엇인지 몸으로 보여 주었다고 생각합니다. 서로의 부족한 부분을 채우며 둘 다 성장했습니다.
+Q: 감정을 느끼지 못하는 윤재와 AI는 무엇이 같고 무엇이 다른가요?
+A: 둘 다 감정을 직접 느끼기 어렵다는 점은 비슷해 보입니다. 하지만 윤재는 관계를 통해 스스로 변하고 타인을 이해하려는 의지를 가진 존재입니다. AI는 감정을 표현하는 말을 만들 수 있지만 스스로 경험하고 변하는 주체라는 증거가 없다는 점이 가장 큰 차이라고 생각합니다.
+Q: (꼬리) 책 속에서 진짜 '괴물'은 누구라고 생각하나요?
+A: 윤재를 '괴물'이라고 부르던 사람들, 즉 다른 사람의 사정을 모르면서 쉽게 판단하고 낙인찍은 사람들이라고 생각합니다. 감정을 못 느끼는 윤재보다 타인의 고통에 무관심한 사람이 더 무섭다는 것이 이 책의 메시지라고 봅니다.
+
+# [1학년 국어] 우리만의 편의점 레시피 (범유진)
+S: 아빠와 다툰 뒤 집을 나와 청소년 쉼터에 머물며 편의점에서 일하게 된 소녀 루다의 이야기. 편의점 주인 할아버지는 오래전 사라진 한 손님을 찾고 있고, 루다는 그 일을 돕는 대가로 돈을 받기로 한다. 편의점 음식 '레시피'를 매개로 서로 다른 사람들이 연결되고 위로받는 청소년 소설. [확인 필요: 결말과 할아버지가 찾던 손님의 정체]
+Q: 이 책에서 '편의점 레시피'는 어떤 의미라고 생각하나요?
+A: 편의점 음식은 누구나 쉽게 사 먹는 평범한 것이지만, 그것을 조합해 나만의 레시피를 만드는 순간 특별한 의미가 생깁니다. 저는 평범한 사람들이 서로 연결되어 서로에게 특별한 존재가 되는 과정을 상징한다고 생각했습니다.
+Q: 집을 나온 루다에게 필요했던 것은 무엇이었다고 보나요?
+A: 돈이나 잘 곳보다, 자신을 판단하지 않고 들어 주는 어른과 관계였다고 생각합니다. 루다가 편의점에서 사람들과 엮이며 조금씩 마음을 여는 모습을 보며, 누군가에게 '있어 주는 것'의 힘을 느꼈습니다.
+
+# [1학년 국어] 순례 주택 (유은실)
+S: 쫄딱 망한 수림이네 가족이 돌아가신 외할아버지의 옛 여자친구 김순례 씨(75세)가 운영하는 빌라 '순례 주택'으로 이사 오며 벌어지는 이야기. 평생 때밀이(세신사)로 일해 건물을 지은 순례 씨는 이름을 '순례자'의 순례로 바꾸고, 세입자들에게 싼 월세를 받으며 공동체를 꾸린다. 아파트 브랜드와 평수로 사람을 나누는 세상을 비판하며 '자기 힘으로 살아가는 사람이 진짜 어른'이라는 메시지를 전한다. 핵심 구절의 뜻: 관광객은 요구하고, 순례자는 감사한다.
+Q: 순례 씨가 말하는 '진짜 어른'은 어떤 사람인가요?
+A: 자기 힘으로 살아가고, 자기가 가진 것을 당연하게 여기지 않으며 다른 사람과 나누는 사람이라고 생각합니다. 반대로 수림이의 엄마 아빠는 나이는 어른이지만 부모에게 기대어 살면서 책임을 피했습니다. 나이가 아니라 책임지는 태도가 어른을 만든다는 것을 느꼈습니다.
+Q: '관광객은 요구하고, 순례자는 감사한다'는 말을 본인 생활에 적용해 보세요.
+A: 저는 학교나 동아리에서 무언가 부족할 때 불평만 하는 관광객이 되기보다, 그 공동체의 일원으로서 고마움을 느끼고 직접 바꾸려는 순례자가 되고 싶습니다. 문학토론반에서 불만을 말하는 대신 참여 방식을 제안한 것도 그런 태도였다고 생각합니다.
+
+# [1학년 국어] 체리새우: 비밀글입니다 (황영미)
+S: 제9회 문학동네청소년문학상 대상 수상작. 예전에 은따(은근한 따돌림)를 당한 적 있는 중학생 다현이는 '다섯 손가락' 친구 무리에 끼기 위해 자신의 취향과 생각을 숨기고 맞춰 준다. 그러다 무리가 싫어하는 은유와 모둠 과제를 하며 친해지고, 결국 무리와 갈등한다. 마지막에 다현이는 자신을 싫어하는 사람보다 좋아하는 사람에게 마음을 쓰기로 하고, 비공개 블로그 '체리새우'를 전체 공개로 바꾼다. 주제: '우리'에 속하기 위해 '나'를 감추는 관계의 피로.
+Q: 다현이가 블로그를 '전체 공개'로 바꾼 것은 어떤 의미인가요?
+A: 그동안 무리에 끼기 위해 숨겨 왔던 진짜 자신을 더 이상 숨기지 않겠다는 선언이라고 생각합니다. 다른 사람의 평가보다 자신을 있는 그대로 인정하기로 한 성장의 순간입니다.
+Q: 친구 무리에 맞추느라 자신을 숨긴 경험이 있나요?
+A: [빈칸: 실제 경험] 예) 친구들이 모두 좋아하는 것에 관심 없는 척하지 못하고 맞춘 적이 있습니다. 그런데 제 관심사인 수학과 코딩 이야기를 솔직하게 했을 때 오히려 마음이 맞는 친구를 만나게 되었습니다. 기숙사 생활에서도 저답게 지내되 다른 사람의 취향도 존중하고 싶습니다.
+
+# [1학년 국어] 맥베스 (윌리엄 셰익스피어)
+S: 스코틀랜드의 장군 맥베스가 '왕이 될 것'이라는 마녀의 예언과 아내의 부추김에 덩컨 왕을 살해하고 왕위에 오르지만, 죄책감과 불안 속에서 더 많은 살인을 저지르며 몰락하는 비극. 레이디 맥베스는 몽유병 속에서 손의 피를 씻으려 하다 죽고, 맥베스는 맥더프에게 죽는다. 주제: 권력욕과 야망이 양심을 무너뜨리는 과정, 예언(정보)이 행동을 만드는 자기실현적 예언.
+Q: 맥베스를 몰락시킨 것은 마녀의 예언인가요, 맥베스 자신인가요?
+A: 저는 맥베스 자신이라고 생각합니다. 마녀는 미래를 말했을 뿐, 왕을 죽이라고 하지 않았습니다. 예언을 듣고 그것을 이루기 위해 살인을 선택한 것은 맥베스의 야망이었습니다. 정보가 같아도 그것을 어떻게 받아들이고 행동하느냐는 사람의 책임이라고 생각합니다.
+Q: 마녀의 예언을 오늘날 AI의 예측과 비교해 보세요.
+A: AI가 '이 학생은 성적이 떨어질 것'이라고 예측하면, 사람들이 그 예측에 맞춰 행동해 실제로 그렇게 되는 자기실현적 예언이 생길 수 있습니다. 맥베스처럼 예측을 운명으로 받아들이지 않고, 참고 정보로만 쓰는 태도가 필요하다고 생각합니다.
+
+# [1학년 국어] 이반 데니소비치의 하루 (알렉산드르 솔제니친)
+S: 스탈린 시대 소련 강제노동수용소에 갇힌 농민 출신 죄수 슈호프의 '하루'를 아침 기상부터 잠들 때까지 담담하게 그린 소설. 영하의 추위 속 노동, 빵 한 조각과 수프 한 그릇을 둘러싼 생존 전략 속에서도 슈호프는 벽돌을 정성껏 쌓으며 자기 일에 자부심을 느낀다. 작가 자신의 수용소 경험이 바탕이며, 소련 체제의 억압을 세상에 알린 작품. 주제: 극한 상황 속 인간의 존엄.
+Q: 슈호프가 수용소에서도 벽돌을 정성껏 쌓은 이유는 무엇이라고 생각하나요?
+A: 모든 것을 빼앗긴 상황에서도 자기 일에 최선을 다하는 것이 슈호프가 스스로 지킬 수 있는 유일한 존엄이었기 때문이라고 생각합니다. 누가 보지 않아도 일을 제대로 하는 태도는 무감독 시험에서 양심을 지키는 것과도 닮았다고 느꼈습니다.
+Q: 이 소설이 '하루'만을 그린 이유는 무엇일까요?
+A: 특별한 사건 없이 반복되는 하루를 보여 줌으로써, 그런 하루가 몇 년 동안 계속된다는 수용소 생활의 끔찍함을 더 강하게 느끼게 하려는 것 같습니다. 마지막에 '거의 행복한 하루'라고 여기는 슈호프의 모습이 오히려 더 슬펐습니다.
+
+# [1학년 사회] 세계사톡 시리즈 (무적핑크) — 현대 이야기·4권
+S: 웹툰 작가 무적핑크가 세계사 속 인물들이 메신저로 대화하는 형식으로 풀어낸 만화 세계사 시리즈. 역사적 사건을 인물 간의 '톡'과 유머로 보여 주어 흐름을 쉽게 잡을 수 있다. 학생은 현대사 편과 4권을 읽음. [확인 필요: 4권이 다루는 시대와 기억나는 사건]
+Q: 세계사를 만화와 대화 형식으로 배우는 것의 장점과 한계는?
+A: 인물의 입장에서 사건을 보니 왜 그런 선택을 했는지 쉽게 이해되고 흐름이 잘 기억난다는 장점이 있었습니다. 하지만 재미를 위해 인물의 말을 단순화하다 보니 실제 사료와 다를 수 있어서, 중요한 내용은 교과서나 다른 책으로 다시 확인해야 한다고 생각했습니다.
+Q: 현대사 편에서 가장 기억에 남는 사건은?
+A: [빈칸: 실제 기억나는 사건] 예) 냉전 시기 미국과 소련의 대립이 기억에 남습니다. 직접 전쟁하지 않으면서도 우주 개발과 군비 경쟁으로 맞섰다는 점이 흥미로웠고, 오늘날 AI와 반도체 경쟁과도 닮았다고 느꼈습니다.
+
+# [1학년 사회] 선량한 차별주의자 (김지혜)
+S: 사회학자 김지혜가 '나는 차별하지 않는다'고 믿는 평범한 사람들이 어떻게 무의식적으로 차별에 가담하는지 분석한 책. '결정장애' 같은 일상 표현, '선량한' 의도의 칭찬과 배려가 차별이 될 수 있음을 보여 준다. 핵심 개념: 특권은 가진 사람 눈에 잘 보이지 않는다, 기울어진 운동장, 평등은 모두를 똑같이 대하는 것이 아니라 다른 조건을 고려하는 것. 면접 연결: AI 알고리즘 편향.
+Q: 이 책을 읽고 본인이 무의식적으로 했던 차별을 발견한 적이 있나요?
+A: '결정장애'라는 말을 아무렇지 않게 썼는데, 이 말이 장애를 부정적인 뜻으로 사용하는 표현이라는 것을 알게 되었습니다. 나쁜 의도가 없어도 차별이 될 수 있다는 점이 충격이었고, 이후 말을 고르는 습관이 생겼습니다.
+Q: '특권은 가진 사람에게 잘 보이지 않는다'는 말을 설명해 보세요.
+A: 계단만 있는 건물은 걸을 수 있는 사람에게는 아무 문제가 없어서, 그 불편을 느끼지 못합니다. 이처럼 내가 누리는 편리함이 누군가에게는 장벽일 수 있다는 것을 알아차리기 어렵다는 뜻입니다. 그래서 개발자로서 다양한 사용자를 직접 만나 확인하는 과정이 필요하다고 생각합니다.
+
+# [1학년 사회] 정조의 비밀편지 (안대회)
+S: 2009년 공개된 정조의 어찰(임금의 편지) 약 300통을 해설한 책. 수신자는 정조의 정적으로 알려졌던 노론 벽파의 영수 심환지. 정조는 '보고 나면 찢어 버려라' 같은 당부와 함께 비밀편지로 심환지에게 정국 운영을 미리 지시하는 막후정치를 펼쳤다. 편지에는 성군 이미지와 달리 감정적인 표현과 유머도 담겨 '인간 정조'를 보여 준다. 이 편지로 '정조 독살설' 논쟁도 다시 주목받았다.
+Q: 정조가 정적에게 비밀편지를 보낸 이유는 무엇이었을까요?
+A: 공식적인 자리에서 정적과 대립하는 모습을 보이면서도, 뒤에서는 미리 조율해 정국을 원하는 방향으로 이끌기 위해서였다고 생각합니다. 정적을 없애기보다 활용하는 정치 기술이라는 점이 흥미로웠습니다.
+Q: 지도자가 비공식 채널로 정치를 하는 것은 바람직한가요?
+A: 갈등을 줄이는 효과는 있었지만, 기록과 책임이 불분명해진다는 문제가 있다고 생각합니다. 공식 절차 밖에서 결정이 이루어지면 다른 사람이 견제하기 어렵기 때문입니다. 저는 투명한 절차 안에서 설득하는 것이 더 바람직하다고 봅니다.
+
+# [1학년 사회] 식탁 위의 세계사 (이영숙)
+S: 감자, 옥수수, 바나나, 차, 커피 등 식탁에 오르는 음식을 따라가며 세계사의 사건을 풀어낸 청소년 역사 교양서. 음식 하나에 담긴 교류, 전쟁, 식민지 착취, 노동의 역사를 보여 준다. 예) 프랑스 앙리 4세의 닭고기 수프 정책, 바나나와 중남미 플랜테이션, 차와 영국의 무역. [확인 필요: 실제로 기억나는 음식 챕터 1~2개]
+Q: 가장 기억에 남는 음식과 그 음식에 담긴 역사는?
+A: [빈칸: 실제 기억나는 챕터] 예) 바나나 이야기가 기억에 남습니다. 값싸고 흔한 바나나 뒤에 중남미의 대규모 농장과 그곳 노동자들의 착취가 있었다는 것을 알고, 우리가 소비하는 물건에도 역사와 책임이 담겨 있다는 것을 느꼈습니다.
+Q: 음식으로 역사를 보는 방식의 장점은?
+A: 왕이나 전쟁 중심의 역사가 아니라 평범한 사람들의 삶과 교류를 볼 수 있다는 점입니다. 매일 먹는 음식과 연결되니 역사가 멀게 느껴지지 않았습니다.
+
+# [1학년 사회] 십 대를 위한 영화 속 지리 인문학 여행 (성정원)
+S: 영화의 배경이 된 장소를 따라가며 기후, 지형, 문화, 도시 같은 지리 개념을 배우는 청소년 지리 교양서(팜파스 '십 대를 위한 영화 속 인문학 여행' 시리즈). 영화 장면 속 풍경이 왜 그렇게 생겼는지, 그 지역 사람들의 삶이 지리와 어떻게 연결되는지 설명한다. [확인 필요: 기억나는 영화와 지역 1개]
+Q: 기억나는 영화 한 편과, 그 영화를 통해 배운 지리 개념을 말해 보세요.
+A: [빈칸: 실제 기억나는 영화와 지역] 예) [영화]의 배경인 [지역]의 기후와 지형이 사람들의 생활 방식과 이야기 전개에 큰 영향을 준다는 것을 알게 되었습니다. 이후 영화를 볼 때 배경의 의미를 생각하게 되었습니다.
+Q: 지리를 알면 영화나 역사를 볼 때 무엇이 달라지나요?
+A: 사건이 왜 그곳에서 일어났는지 이유가 보입니다. 역사 세특에서 스위스의 알프스 지형을 근거로 추론했던 것처럼, 지리는 사람들의 선택을 이해하는 중요한 단서가 된다고 생각합니다.
+
+# [1학년 수학] 수학이 수군수군 (샤르탄 포스키트)
+S: 영국 작가 샤르탄(카르탄) 포스키트의 유머러스한 수학 교양 시리즈. 엉뚱한 캐릭터와 이야기, 퀴즈로 계산, 확률, 도형 같은 수학 개념을 재미있게 소개한다. 원작은 'Murderous Maths' 시리즈로 알려져 있다. [확인 필요: 읽은 권의 주제와 기억나는 개념]
+Q: 이 책에서 재미있게 배운 수학 개념 하나를 소개해 주세요.
+A: [빈칸: 실제 기억나는 개념] 예) 확률 부분이 기억에 납니다. 직관으로는 맞을 것 같은 답이 실제 계산하면 틀리는 예가 많아서, 수학은 느낌이 아니라 계산으로 확인해야 한다는 것을 배웠습니다.
+Q: 수학을 이야기나 유머로 배우는 것이 도움이 되었나요?
+A: 네. 공식만 외울 때보다 그 개념이 왜 필요한지 상황 속에서 이해할 수 있었습니다. 저도 수학 멘토 활동에서 친구에게 설명할 때 이야기나 예시를 먼저 드는 방법을 썼습니다.
+
+# [1학년 수학] 법정에 선 수학 (레일라 슈넵스·코랄리 콜메즈)
+S: 수학자 모녀가 수학, 특히 확률과 통계가 잘못 사용되어 판결을 그르친 실제 재판 10건을 분석한 책. 대표 사례: 영국 샐리 클라크 사건(두 아이의 영아 돌연사 확률을 독립 사건처럼 곱해 '7,300만분의 1'로 계산해 유죄 판결), 미국 콜린스 사건 등. 핵심 오류: 검사의 오류(증거가 나올 확률과 무죄일 확률을 혼동), 독립이 아닌 사건의 확률을 곱하는 오류. 면접 연결: 자소서 4번 법률 검증 프로그램, AI 탐지기 오탐.
+Q: 샐리 클라크 사건의 수학적 오류 두 가지를 설명해 보세요.
+A: 첫째, 한 가정에서 영아 돌연사가 두 번 일어날 확률을 계산할 때 두 사건을 독립으로 보고 확률을 곱했습니다. 하지만 유전이나 환경 때문에 같은 가정에서는 다시 일어날 가능성이 더 높아서 독립이 아니었습니다. 둘째, '이런 일이 우연히 일어날 확률이 매우 작다'를 '피고가 무죄일 확률이 매우 작다'로 착각한 검사의 오류입니다.
+Q: 이 책이 AI 시대에 주는 교훈은?
+A: 숫자는 객관적으로 보이기 때문에 더 쉽게 믿게 됩니다. AI가 '90% 확률'이라고 말할 때도 그것이 무엇에 대한 확률인지 정확히 따져야 합니다. AI 탐지기 판정만으로 학생을 처벌하면 이 책의 오류를 반복하는 것이라고 생각합니다.
+
+# [1학년 과학] 경이로운 꿀벌의 세계: 초개체 생태학 (위르겐 타우츠)
+S: 독일의 꿀벌 연구자 위르겐 타우츠가 꿀벌 군집 전체를 하나의 생명체, 즉 '초개체'로 보는 관점을 소개한 책. 개별 벌은 단순한 일을 하지만 역할 분담과 정보 교환(8자 춤으로 먹이 위치 전달), 집단 온도 조절 등을 통해 군집 전체가 하나의 몸처럼 움직인다. 사진이 풍부한 과학 교양서.
+Q: '초개체'란 무엇인지 꿀벌의 예로 설명해 보세요.
+A: 초개체는 여러 개체가 모여 마치 하나의 생명체처럼 움직이는 집단을 말합니다. 꿀벌은 먹이를 찾는 벌, 애벌레를 돌보는 벌처럼 역할이 나뉘어 있고, 춤으로 먹이 위치를 알려 주며 군집 전체가 함께 판단합니다. 한 마리의 벌은 혼자 살 수 없지만 군집은 하나의 몸처럼 살아갑니다.
+Q: 꿀벌의 협력 방식에서 인간 공동체나 AI가 배울 점은?
+A: 한 명의 지시 없이도 각자가 간단한 규칙을 따르며 정보를 나누면 전체가 똑똑하게 움직일 수 있다는 점입니다. 여러 AI가 역할을 나눠 협업하는 방식이나, 기숙사처럼 모두가 조금씩 책임을 나누는 공동체에도 적용할 수 있다고 생각합니다.
+
+# [1학년 과학] 궤도의 과학 허세 (궤도)
+S: 과학 커뮤니케이터 궤도(유튜브 '안될과학' 등)가 일상 언어와 유머로 풀어낸 과학 교양서. 다이어트, 연애, 먹방 같은 친숙한 주제에서 출발해 블랙홀, 힉스 입자, 양자역학 같은 진지한 과학으로 이어지고, 귀신이나 외계인처럼 과학으로 설명하기 어려워 보이는 것도 과학의 눈으로 들여다본다. 저자는 과학을 처음엔 두려웠지만 굴소스로 볶아 먹고 좋아하게 된 브로콜리에 비유한다.
+Q: 이 책의 제목처럼 '과학 허세'를 부려 본다면, 친구에게 어떤 과학 이야기를 하겠습니까?
+A: [빈칸: 책에서 기억나는 주제] 예) [주제]에 대해 이야기하겠습니다. 일상적인 질문 같지만 그 안에 [과학 원리]가 숨어 있다는 것이 재미있었기 때문입니다.
+Q: 과학을 쉽게 전달하는 '과학 커뮤니케이션'이 왜 중요하다고 생각하나요?
+A: 과학을 모르면 가짜 뉴스나 잘못된 정보에 쉽게 속기 때문입니다. 저도 소수 탐구를 친구들에게 설명하면서, 쉽게 설명할 수 있어야 정말 이해한 것이라는 걸 느꼈습니다. 개발자도 자신이 만든 기술을 사용자에게 쉽게 설명할 책임이 있다고 생각합니다.
+
+# [1학년 과학] 예술가의 손끝에서 과학자의 손길로 (김은진)
+S: 국립현대미술관 미술품 보존가 김은진이 쓴 '미술품 보존과학' 이야기. 그림과 조각, 현대미술 작품이 시간이 지나며 어떻게 손상되는지, 보존가가 과학적 분석(재료 분석, 엑스선 등)과 섬세한 손작업으로 작품을 진단하고 치료하는 과정을 소개한다. 원작의 의도를 지키면서 어디까지 고칠 것인지에 대한 윤리적 고민도 담겨 있다.
+Q: 보존과학자는 무슨 일을 하며, 과학과 예술이 어떻게 만나나요?
+A: 보존과학자는 시간이 지나 손상된 미술품을 진단하고 치료하는 사람입니다. 물감과 재료의 성분을 과학적으로 분석해 손상 원인을 찾고, 작가의 원래 의도를 해치지 않는 범위에서 복원합니다. 예술 작품도 결국 물질이기 때문에 과학이 필요하다는 점이 흥미로웠습니다.
+Q: 복원할 때 '원래 모습'과 '지금의 모습' 중 무엇을 지켜야 할까요?
+A: 작가의 의도를 최대한 지키되, 복원한 부분은 나중에 구별할 수 있게 하는 것이 맞다고 생각합니다. 다른 사람이 나중에 검토하고 되돌릴 수 있어야 하기 때문입니다. 제 프로그램에서도 원문과 AI의 해석을 구분해 보여 주려는 것과 같은 원리입니다.
+
+# [1학년 과학] 세계를 변화시킨 12명의 과학자 (스티브 파커)
+S: 갈릴레이, 뉴턴, 다윈, 퀴리, 아인슈타인 등 인류의 세계관을 바꾼 과학자 12명의 삶과 업적을 소개하는 과학 인물 교양서. 각 과학자가 어떤 시대적 배경 속에서 무엇을 발견했고, 그 발견이 세상을 어떻게 바꿨는지 보여 준다. [확인 필요: 책에 실린 12명의 명단]
+Q: 가장 존경하는 과학자는 누구이고, 그 이유는?
+A: [빈칸: 선택한 과학자] 예) 마리 퀴리입니다. 여성 과학자가 인정받기 어려운 시대에 방사능을 연구해 노벨상을 두 번 받았고, 라듐 정제법을 특허로 독점하지 않고 공개했습니다. 연구 성과를 사회와 나누는 태도를 존경합니다.
+Q: 위대한 과학자들의 공통점은 무엇이라고 생각하나요?
+A: 당연하다고 여겨지던 것에 '왜?'라고 질문하고, 그 답을 실험과 관찰로 끝까지 확인했다는 점이라고 생각합니다. 갈릴레이처럼 권위와 다른 결론이 나와도 증거를 따른 용기도 공통점입니다.
+
+# [1학년 과학] 진화와 협력, 고전으로 생각하다 (수유너머N)
+S: 진화와 협력에 관한 과학·사상 고전을 청소년 눈높이로 읽어 주는 책. 진화를 '약육강식의 경쟁'으로만 보던 시각에서 벗어나, 생물 세계에 널리 퍼진 협력과 공생을 다룬다. 다윈의 진화론과 함께 크로포트킨의 『상호부조론』처럼 협력이 진화의 중요한 요인이라는 관점을 소개한다. [확인 필요: 책에서 다룬 고전 목록]
+Q: 진화는 '경쟁'인가요, '협력'인가요?
+A: 둘 다라고 생각합니다. '적자생존'이라는 말 때문에 경쟁만 강조되지만, 실제로는 꿀벌 군집이나 공생 관계처럼 협력하는 생물이 더 잘 살아남는 경우도 많습니다. 경쟁과 협력이 함께 작용해 진화가 일어난다고 봅니다.
+Q: 협력이 진화할 수 있는 이유를 설명해 보세요.
+A: 한 번만 만나는 관계에서는 배신이 이득일 수 있지만, 같은 상대를 반복해서 만나면 협력하는 쪽이 장기적으로 더 큰 이익을 얻습니다. 죄수의 딜레마를 반복하면 협력 전략이 유리해진다는 게임이론 연구도 있습니다. 무감독 시험이 유지되는 원리도 이와 비슷하다고 생각합니다.
+
+# [1학년 과학] 운동화 신은 뇌 (존 레이티·에릭 헤이거먼)
+S: 하버드 의대 정신과 교수 존 레이티가 운동이 뇌에 미치는 영향을 과학적으로 설명한 책. 운동은 뇌세포의 성장과 연결을 돕는 물질(BDNF 등)을 늘려 학습 능력, 집중력, 기억력을 높이고 스트레스, 불안, 우울을 줄인다. 미국 네이퍼빌 고등학교에서 수업 전 체육 프로그램을 도입한 뒤 학생들의 성적이 오른 사례가 유명하다.
+Q: 이 책의 핵심 주장과 근거를 말해 보세요.
+A: 운동이 몸뿐 아니라 뇌를 좋게 만든다는 것입니다. 운동을 하면 뇌세포의 성장을 돕는 물질이 늘어나 학습과 기억이 좋아지고, 스트레스도 줄어듭니다. 수업 전에 운동 프로그램을 한 학교의 학생들이 성적이 오른 사례가 대표적인 근거입니다.
+Q: 본인 생활에 적용해 본 적이 있나요?
+A: [빈칸: 실제 경험] 예) 시험 기간에도 농구나 탁구를 짧게 하고 공부했더니 오히려 집중이 잘 되었습니다. 민사고 기숙사에서도 운동을 일과에 꼭 넣을 계획입니다.
+
+# [1학년 과학] 과학의 열쇠 (로버트 M. 헤이즌·제임스 트레필)
+S: 원제 'Science Matters'. 과학자가 아니어도 현대 사회를 살아가는 시민이라면 알아야 할 과학의 핵심 원리(에너지 보존, 원자, 상대성, 진화, DNA, 판 구조론 등)를 쉽게 정리한 과학 소양서. 과학 지식 자체보다 과학적 사고방식, 즉 '과학 문해력'을 기르는 것이 목적이다.
+Q: 이 책에서 말하는 '과학적 소양'이란 무엇인가요?
+A: 과학자처럼 모든 것을 알 필요는 없지만, 뉴스에 나오는 과학 이슈를 이해하고 판단할 수 있는 기본 원리를 아는 것입니다. 예를 들어 에너지 보존 법칙을 알면 '무한 동력 기계' 같은 거짓 광고를 바로 의심할 수 있습니다.
+Q: 가장 중요하다고 생각한 과학 원리 하나는?
+A: [빈칸: 선택한 원리] 예) 에너지 보존 법칙입니다. 에너지는 형태만 바뀔 뿐 새로 생기거나 사라지지 않는다는 원리인데, 이것 하나로 발전소부터 우리 몸의 에너지까지 설명할 수 있다는 점이 인상 깊었습니다.
+
+# [1학년 정보] 디지털 호신술 (한세희)
+S: IT 기자 한세희가 디지털 세상에서 자신을 지키는 방법을 알려 주는 청소년 교양서. 개인정보 유출, 피싱과 스미싱, 해킹, 사이버 폭력, 가짜 뉴스, 디지털 발자국 같은 위험과 대처법을 다룬다. 기술을 무조건 두려워하기보다 원리를 알고 현명하게 쓰는 것이 '호신술'이라는 메시지. 면접 연결: 도덕 세특 해킹 카드뉴스.
+Q: 책에서 배운 디지털 위험 하나와 대처법을 말해 보세요.
+A: 문자나 메일로 가짜 링크를 보내 개인정보를 빼내는 피싱입니다. 출처가 불분명한 링크는 누르지 않고, 공식 앱이나 주소로 직접 확인하며, 중요한 계정에는 2단계 인증을 설정하는 것이 대처법입니다. 이 내용을 도덕 시간 해킹 카드뉴스에 활용했습니다.
+Q: '디지털 발자국'이란 무엇이고 왜 조심해야 하나요?
+A: 인터넷에서 검색하고, 글을 쓰고, 사진을 올린 기록이 남는 것을 말합니다. 한 번 올린 정보는 지우기 어렵고, 나중에 다른 사람이 모아서 나를 판단하는 데 쓸 수 있어서 조심해야 합니다.
+
+# [1학년 체육] 모든 것은 기본에서 시작한다 (손웅정)
+S: 축구선수 손흥민의 아버지이자 코치인 손웅정이 자신의 축구 철학과 삶의 태도를 담은 에세이. 화려한 기술보다 기본기를 오랜 시간 반복하는 것이 실력의 바탕이며, 성공보다 과정과 겸손, 독서와 절제를 강조한다. 면접 연결: 탁구 기본기 연습(2학년 스포츠클럽).
+Q: 운동과 공부의 '기본기'는 어떤 점에서 같나요?
+A: 둘 다 화려한 기술보다 기본을 반복해야 실력이 쌓입니다. 탁구에서 스텝이 무너지면 스매싱도 안 되듯이, 수학에서도 정의와 개념이 약하면 어려운 문제를 풀 수 없습니다. 지루해도 기본을 반복하는 것이 결국 가장 빠른 길이라고 생각합니다.
+Q: 이 책에서 가장 공감한 태도는?
+A: [빈칸: 공감한 부분] 예) 결과보다 과정을 중시하는 태도입니다. 성적이 안 좋을 때도 매일 해야 할 기본을 지켰는지를 먼저 돌아보게 되었습니다.
+
+# [1학년 영어] Wonder (R. J. Palacio)
+S: Auggie Pullman is a 10-year-old boy born with a facial difference (Treacher Collins syndrome) who goes to a real school (Beecher Prep) for the first time in fifth grade. The story is told from several points of view: Auggie, his sister Via, his friends Jack and Summer, and others. Auggie faces bullying (especially from Julian) but also finds true friends. Key message: "Choose kind." Mr. Browne's monthly "precepts" are life rules for students.
+Q: (English) Why do you think the author told the story from several characters' points of view?
+A: (English) Because each character sees Auggie differently, and we can understand that everyone has their own struggles. For example, Via feels lonely because her parents focus on Auggie. It taught me that I should try to see a situation from other people's sides before I judge them.
+Q: (English) What does "Choose kind" mean to you?
+A: (English) It means that when I have to choose between being right and being kind, I should think about how my words affect others. In my literature club, I tried to give everyone a chance to speak, and that was my way of choosing kindness.
+
+# [1학년 영어] The Little Prince (Antoine de Saint-Exupéry)
+S: A pilot crashes in the Sahara Desert and meets a little prince from a tiny asteroid. The prince tells him about his rose, his journey to other planets (a king, a vain man, a businessman, a lamplighter, etc.) whose adults are foolish, and a fox who teaches him that "taming" means creating ties and that what is essential cannot be seen with the eyes. Themes: friendship, responsibility, and the difference between children's and adults' ways of seeing.
+Q: (English) What did the fox teach the little prince?
+A: (English) The fox taught him that "taming" means building a special relationship through time and care. Once you tame someone, they become unique to you, and you become responsible for them. That is why the prince realizes his rose is special, even though there are thousands of roses.
+Q: (English) Which adult on the other planets is most like people today?
+A: (English) I think the businessman is. He counts stars all day because he thinks owning them makes him rich, but he never enjoys them. Many people today focus on numbers, like money or followers, and forget what really matters.
+
+# [1학년 생활 중국어] 먼나라 이웃나라 중국 1·2 (이원복)
+S: 만화가 이원복의 '먼나라 이웃나라' 시리즈 중 중국 편. 만화로 중국의 역사(고대 왕조부터 근현대까지), 문화, 사상(유교 등), 사회를 소개한다. 중국 사람들의 사고방식과 우리나라와의 관계를 이해하는 데 도움을 준다. [확인 필요: 1·2권이 다루는 시대 범위]
+Q: 이 책을 읽고 중국에 대해 새롭게 알게 된 점은?
+A: [빈칸: 실제 기억나는 내용] 예) 중국이 넓은 땅과 많은 민족을 하나로 묶기 위해 오랜 시간 통일을 중요하게 여겨 왔다는 점입니다. 오늘날 중국 정부의 정책도 이런 역사적 배경을 알면 더 잘 이해된다고 느꼈습니다.
+Q: 이웃 나라의 역사를 알아야 하는 이유는?
+A: 이웃 나라와는 경제, 외교, 문화로 계속 영향을 주고받기 때문에, 그 나라의 입장을 이해해야 오해를 줄이고 협력할 수 있습니다. 다만 만화는 단순화된 부분이 있어서 다른 자료로 확인하는 것도 필요하다고 생각합니다.
+
+# [1학년 공통] 누구를 구할 것인가? (토머스 캐스카트)
+S: 철학 교수 토머스 캐스카트가 '트롤리 딜레마'를 하나의 가상 재판 형식으로 풀어 낸 책. 폭주하는 전차가 다섯 명을 향해 갈 때 선로를 바꿔 한 명을 희생시키는 것은 옳은가? 다리 위에서 뚱뚱한 사람을 밀어 전차를 멈추는 것은? 공리주의(결과), 칸트 윤리(의무), 이중효과의 원리 등 여러 윤리 이론이 이 딜레마에 어떻게 답하는지 보여 준다. 면접 연결: 자율주행차 사고 책임 토론.
+Q: 선로를 바꾸는 것과 사람을 다리에서 미는 것은 결과가 같은데, 왜 많은 사람이 다르게 판단할까요?
+A: 선로를 바꾸면 한 사람의 죽음은 다섯 명을 구하는 과정에서 생긴 부작용이지만, 사람을 미는 것은 그 사람을 직접 수단으로 쓰는 것이기 때문이라고 생각합니다. 칸트 윤리나 이중효과의 원리로 설명할 수 있고, 결과만 보는 공리주의로는 설명하기 어려운 직관입니다.
+Q: 자율주행차는 트롤리 딜레마 상황에서 어떻게 프로그래밍되어야 하나요?
+A: 프로그래머 한 사람의 가치로 정해서는 안 된다고 생각합니다. 누구를 보호할지는 사회가 법과 공개 토론을 통해 합의해야 하고, 그 기준을 투명하게 공개해야 합니다. 그리고 애초에 그런 딜레마 상황이 생기지 않도록 안전 설계를 하는 것이 먼저입니다.
+
+# [1학년 공통] 읽어야 풀리는 수학 (나가노 히로유키)
+S: 일본 수학 강사 나가노 히로유키가 수학 문제를 풀려면 먼저 문제를 정확히 '읽는' 독해력과 논리적 사고가 필요하다고 강조한 책. 수학을 계산이 아니라 논리와 언어의 학문으로 보고, 정의와 조건을 정확히 이해하는 습관을 기르도록 돕는다. [확인 필요: 책의 구체적 구성과 기억나는 예제]
+Q: 수학을 '읽어야' 풀린다는 말은 무슨 뜻일까요?
+A: 수학 문제는 계산보다 먼저 무엇을 묻는지, 어떤 조건이 주어졌는지 정확히 이해해야 풀 수 있다는 뜻이라고 생각합니다. 조건을 하나만 놓쳐도 전혀 다른 답이 나옵니다. 수학 세특에서 말한 '수학자에게 수학은 언어다'와도 통하는 생각입니다.
+Q: 문제를 잘못 읽어서 틀린 경험이 있나요?
+A: [빈칸: 실제 경험] 예) '자연수'를 '정수'로 착각해 답을 하나 더 쓴 적이 있습니다. 그 뒤로는 문제의 조건에 밑줄을 긋고, 답을 낸 뒤 조건에 맞는지 다시 확인하는 습관을 들였습니다.
+
+# [1학년 공통] 나는 풍요로웠고, 지구는 달라졌다 (호프 자런)
+S: 『랩 걸』의 저자인 지구생물학자 호프 자런이 자신이 태어난 1969년 이후 50년 동안 인류의 소비(식량, 에너지, 인구 등)가 얼마나 늘었고, 그 결과 지구가 어떻게 변했는지 데이터로 보여 주는 책. 원제 'The Story of More'. 풍요가 기후 변화와 불평등을 낳았다고 지적하며, 더 적게 쓰고 더 많이 나누는 삶을 제안한다.
+Q: 이 책의 핵심 메시지는 무엇인가요?
+A: 우리가 누리는 풍요가 지구 환경을 바꾸고 있고, 그 풍요가 모두에게 고르게 나뉘지도 않았다는 것입니다. 저자는 기술로만 해결하기보다 덜 쓰고 더 나누는 생활 방식의 변화가 필요하다고 말합니다.
+Q: 개발자로서 이 책의 메시지를 어떻게 적용할 수 있을까요?
+A: AI도 많은 전력과 물을 사용하는 기술이라서, 같은 결과를 더 적은 계산으로 내는 효율적인 설계가 중요하다고 생각합니다. 기술이 만드는 편리함 뒤의 비용까지 고려하는 개발자가 되고 싶습니다.
+
+# [1학년 공통] 디자인은 어떻게 세상을 만들어가는가 (스콧 버쿤)
+S: 마이크로소프트 출신 디자이너 스콧 버쿤이 쓴 디자인 교양서(원제 'How Design Makes the World'). 디자인은 예쁜 겉모습이 아니라 '사람들의 문제를 해결하는 것'이라고 정의하며, 좋은 디자인과 나쁜 디자인이 우리의 행동과 삶에 어떤 영향을 주는지 보여 준다. 디자인 결정 뒤에는 늘 누군가의 선택과 이해관계가 있다는 점을 강조한다. 면접 연결: 기술·가정 오픈 포트폴리오 사이트 UI/UX.
+Q: 이 책에서 말하는 '좋은 디자인'이란 무엇인가요?
+A: 겉모습이 아니라 사람들이 실제로 겪는 문제를 해결하는 디자인입니다. 사용자가 설명서 없이도 쉽게 쓸 수 있어야 하고, 그 디자인으로 누가 이익을 보고 누가 불편해지는지까지 고려해야 한다는 점이 인상 깊었습니다.
+Q: 본인이 만든 것에 이 책의 생각을 적용해 본 적이 있나요?
+A: 오픈 포트폴리오 사이트를 만들 때, 제가 보기 좋은 화면보다 처음 온 사람이 원하는 작품을 쉽게 찾을 수 있도록 메뉴를 줄이고 이름을 사용자의 말로 바꿨습니다. 친구들에게 직접 써 보게 하고 불편한 점을 고쳤습니다.
+
+# [1학년 공통] 어떻게 극단적 소수가 다수를 지배하는가 (스티븐 레비츠키·대니얼 지블랫)
+S: 『어떻게 민주주의는 무너지는가』의 저자들이 쓴 후속작(원제 'Tyranny of the Minority'). 미국처럼 오래된 민주주의에서도 선거인단, 상원, 종신직 대법관, 필리버스터 같은 '반(反)다수결 제도' 때문에 다수의 뜻보다 소수의 뜻이 더 강하게 반영될 수 있다고 지적한다. 원래 다수의 폭주를 막으려던 장치가 지나치면 소수가 다수를 막는 도구가 된다는 것. 민주주의를 지키려면 이런 제도를 개혁해야 한다고 주장한다.
+Q: 이 책의 핵심 주장을 설명해 보세요.
+A: 민주주의 국가에서도 일부 제도 때문에 소수가 다수의 결정을 계속 막을 수 있다는 것입니다. 원래는 다수가 소수의 권리를 침해하지 못하게 하려는 장치였지만, 너무 강해지면 오히려 소수가 다수를 지배하게 된다고 말합니다.
+Q: 다수결과 소수 보호 사이의 균형은 어떻게 맞춰야 할까요?
+A: 기본적인 인권처럼 다수결로도 침해할 수 없는 영역은 지키고, 나머지 정책은 다수의 뜻이 반영되도록 해야 한다고 생각합니다. 학교 자치에서도 중요한 결정은 전체 투표로 하고, 소수 의견을 들을 통로는 따로 만드는 것이 좋다고 봅니다.
+
+# [1학년 공통] 군주론 (니콜로 마키아벨리)
+S: 16세기 이탈리아 피렌체의 외교관 마키아벨리가 메디치 가문의 군주에게 바친 정치학 고전. 이상적인 도덕보다 현실에서 나라를 지키고 권력을 유지하는 방법을 다룬다. 핵심 주장: 군주는 필요하면 도덕을 벗어날 수 있어야 한다, 사랑받기와 두려움의 대상이 되기 중 하나만 골라야 한다면 두려움의 대상이 되는 편이 안전하다(단, 미움은 피해야 한다), 운명(포르투나)과 역량(비르투). '마키아벨리즘'이라는 말의 기원이지만, 근대 정치학의 출발점으로도 평가된다.
+Q: '군주는 사랑받기보다 두려움의 대상이 되는 편이 낫다'는 주장에 동의하나요?
+A: 혼란한 시대의 현실적인 조언으로는 이해하지만, 동의하지는 않습니다. 두려움으로 유지되는 권력은 견제받지 않아 쉽게 남용되기 때문입니다. 『Scythe』의 고더드가 존경 대신 두려움을 원했던 것과 같은 위험이 있다고 생각합니다. 저는 신뢰를 바탕으로 한 리더십이 더 오래간다고 봅니다.
+Q: 마키아벨리가 말한 '포르투나(운)'와 '비르투(역량)'는 무엇인가요?
+A: 포르투나는 사람이 통제할 수 없는 운명이나 상황이고, 비르투는 그 상황에 맞서 기회를 잡는 지도자의 능력과 결단력입니다. 운을 탓하기보다 준비된 역량으로 기회를 만들라는 메시지로 이해했습니다.
+
+# [1학년 공통] 수학 귀신 (한스 마그누스 엔첸스베르거)
+S: 수학을 싫어하는 소년 로베르트의 꿈에 12일 밤 동안 수학 귀신이 나타나 수학의 신비를 알려 주는 이야기. 0의 의미, 소수(소수는 '프리마 도나'처럼 다룸), 무리수(무를 닮은 '무리수'), 피보나치 수열, 파스칼의 삼각형, 무한, 증명 같은 개념을 놀이처럼 소개한다. 결국 로베르트는 수학의 아름다움을 깨닫는다.
+Q: 이 책에서 소수는 어떻게 소개되나요? 본인의 소수 탐구와 연결해 보세요.
+A: 수학 귀신은 소수를 다른 수로 나눠지지 않는 특별한 수로 소개하고, 소수가 어디에 나타날지 예측하기 어렵다는 점을 보여 줍니다. 저는 그 예측하기 어렵다는 점이 궁금해서 소수 분포를 식으로 나타내는 탐구를 했기 때문에, 이 책이 제 탐구의 출발점과 닮았다고 느꼈습니다.
+Q: 피보나치 수열을 설명하고, 자연에서 찾을 수 있는 예를 들어 보세요.
+A: 앞의 두 수를 더해 다음 수를 만드는 수열로 1, 1, 2, 3, 5, 8, 13…처럼 이어집니다. 해바라기 씨앗의 나선 수나 솔방울의 나선 배열에서 피보나치 수가 나타나는 경우가 많다고 알려져 있습니다.
+
+# [1학년 공통] 아Q정전 (루쉰)
+S: 중국 근대 작가 루쉰의 대표 중편. 날품팔이 아Q는 마을 사람들에게 맞고 무시당해도 '정신적으로는 내가 이겼다'고 생각하는 '정신승리법'으로 현실을 외면한다. 신해혁명의 혼란 속에서 혁명이 무엇인지도 모른 채 혁명당을 자처하다 결국 억울하게 처형당한다. 현실을 직시하지 못하는 당시 중국인의 태도와 겉모습만 바뀐 혁명을 비판한 작품.
+Q: '정신승리법'이란 무엇이고, 오늘날에도 볼 수 있나요?
+A: 패배나 모욕을 당해도 현실을 인정하지 않고 마음속으로 이겼다고 합리화하는 태도입니다. 오늘날에도 실패를 분석하지 않고 남 탓이나 핑계로 넘기는 모습에서 볼 수 있습니다. 저는 소수 탐구에서 과적합이라는 실패를 인정하고 원인을 분석하려 했습니다.
+Q: 루쉰이 아Q를 통해 비판하려 한 것은?
+A: 개인 아Q라기보다, 현실의 문제를 바로 보지 못하고 강자에게는 굴복하며 약자에게는 군림하는 당시 사회의 태도라고 생각합니다. 그리고 사람들의 의식은 그대로인 채 지배자만 바뀐 혁명의 한계도 비판했습니다.
+
+# [1학년 공통] 소크라테스의 변명 (플라톤)
+S: 신을 믿지 않고 젊은이들을 타락시켰다는 죄로 고발된 소크라테스가 아테네 법정에서 한 변론을 제자 플라톤이 기록한 책. 소크라테스는 '나는 내가 모른다는 것을 안다'(무지의 자각), '검토하지 않는 삶은 살 가치가 없다'고 말하며 철학적 대화를 멈추지 않겠다고 한다. 결국 사형 판결을 받지만 두려워하지 않는다.
+Q: 소크라테스가 말한 '무지의 자각'이란 무엇인가요?
+A: 자신이 모른다는 것을 아는 것이 오히려 진짜 지혜의 시작이라는 뜻입니다. 소크라테스는 스스로 안다고 믿는 사람들보다, 모른다는 것을 아는 자신이 조금 더 지혜롭다고 했습니다. 면접에서도 모르는 것을 아는 척하지 않는 태도가 중요하다고 생각합니다.
+Q: 소크라테스는 왜 목숨을 구하기 위해 철학을 그만두겠다고 하지 않았을까요?
+A: 진리를 탐구하며 사는 것이 자신에게 삶의 의미 그 자체였기 때문이라고 생각합니다. 살아남기 위해 신념을 버리면 그것은 소크라테스의 삶이 아니라고 본 것입니다. 저는 그 용기를 존경하지만, 신념을 지키면서도 사회를 설득하는 방법을 함께 고민해야 한다고 생각합니다.
+
+# [1학년 공통] Lord of the Flies (William Golding)
+S: During a war, a plane crashes on a deserted island, and a group of British schoolboys must survive without adults. Ralph is elected leader and uses a conch shell to hold meetings and keep order, with the help of the smart but mocked Piggy. Jack leads the hunters and gradually turns the boys into a violent tribe. Fear of "the beast" spreads, Simon (who realizes the beast is inside them) and Piggy are killed, and the conch is shattered. A naval officer finally rescues them. Theme: without rules and civilization, human savagery appears.
+Q: (English) What does the conch symbolize, and what happens when it breaks?
+A: (English) The conch symbolizes order, democracy, and the right to speak. Whoever holds it can talk, and others must listen. When it breaks and Piggy is killed, it shows that the last bit of civilization on the island is completely gone.
+Q: 이 소설을 무감독 시험과 연결해 본다면?
+A: 감시하는 어른이 없자 규칙이 무너진 것처럼, 감독이 없는 시험도 구성원이 규칙의 의미를 함께 지키지 않으면 무너질 수 있습니다. 그래서 무감독 시험이 유지되려면 규칙 자체보다 그 규칙을 지킬 이유를 모두가 공유하고, 어겼을 때 바로잡는 절차가 있어야 한다고 생각합니다.
+
+# [1학년 공통] The Witches (Roald Dahl)
+S: A boy who lives with his Norwegian grandmother learns that real witches exist: they look like ordinary women, wear wigs and gloves, and hate children. At a hotel, the boy discovers the Grand High Witch's plan to turn all children in England into mice using a magic potion, and he himself is turned into a mouse. Even as a mouse, he and his grandmother stop the witches by turning them into mice instead. They plan to destroy all witches in the world. Theme: courage, love between the boy and his grandmother, and not judging by appearance.
+Q: (English) How did the boy feel after he was turned into a mouse, and why is this surprising?
+A: (English) He was not very sad, because he said that he would live about as long as his grandmother and would not have to live without her. It is surprising because most stories would treat it as a tragedy, but the boy chooses to focus on love and what he still has.
+Q: (English) What lesson can we learn from the witches' appearance?
+A: (English) The witches look like normal, kind ladies, so we cannot judge people only by how they look. In the same way, information that looks trustworthy online can be fake, so we always need to check carefully.
+
+# [1학년 공통] 퀸의 대각선 1·2 (베르나르 베르베르)
+S: 같은 날 태어난 두 천재 소녀의 대결을 그린 소설. 영국의 모니카는 '개인'의 힘을 믿고, 미국 출신 니콜은 '집단'의 힘을 믿는다. 어릴 때 체스 대회에서 만난 두 사람은 평생 라이벌이 되어 테러, 정보기관, 세계 정치의 무대에서 대립한다. 체스에서 퀸이 대각선으로 움직이듯, 개인과 집단 중 무엇이 세상을 움직이는지 묻는다. [확인 필요: 두 인물의 국적과 결말]
+Q: 개인과 집단 중 무엇이 세상을 더 크게 바꾼다고 생각하나요?
+A: 둘 다 필요하다고 생각합니다. 새로운 생각은 개인에게서 시작되지만, 그 생각이 실제로 세상을 바꾸려면 집단이 함께 움직여야 합니다. 문학토론반에서도 제가 제안을 했지만 부원들이 투표로 받아들이고 함께 참여해서 변화가 생겼습니다.
+Q: 두 주인공 중 누구에게 더 공감했나요?
+A: [빈칸: 선택한 인물과 이유] 예) 개인의 판단을 중시하는 모니카에 더 가깝지만, 니콜이 집단의 힘을 믿는 이유도 이해되었습니다. 두 사람이 극단으로 갈수록 서로의 장점을 보지 못하는 모습이 아쉬웠습니다.
+
+# [1학년 공통] 지리의 힘 (팀 마샬)
+S: 영국 저널리스트 팀 마샬이 10장의 지도로 세계 정치를 설명한 지정학 입문서. 산맥, 강, 바다, 기후 같은 지리 조건이 국가의 전략과 외교를 제약한다고 주장한다. 예) 러시아는 넓은 평원 때문에 침략에 취약하고 얼지 않는 항구(부동항)를 원함, 중국은 내륙 중심 국가로 해양 진출을 원함, 미국은 두 대양과 풍부한 강으로 축복받은 나라, 한반도는 강대국 사이에 끼인 지리적 위치. 지리는 운명은 아니지만 선택의 폭을 정한다.
+Q: 러시아의 외교 정책을 지리로 설명해 보세요.
+A: 러시아는 서쪽에 넓은 평원이 펼쳐져 있어 역사적으로 침략을 많이 받았고, 그래서 완충 지대를 확보하려는 경향이 있습니다. 또 겨울에 얼지 않는 항구가 부족해 따뜻한 바다로 나가려 한다는 것이 이 책의 설명입니다.
+Q: 지리가 국가의 운명을 결정한다는 주장에 동의하나요?
+A: 지리가 선택의 범위를 정하는 중요한 조건이라는 데는 동의하지만, 모든 것을 결정한다고 보지는 않습니다. 같은 지리 조건에서도 지도자의 선택과 기술 발전에 따라 결과가 달라지기 때문입니다. 한반도도 지리적 위치는 같지만 시대마다 다른 길을 걸었습니다.
+
+# [2학년 국어] 하라의 세계가 열리면 (이은용)
+S: 고등학교 입학을 앞둔 하라는 엄마와 떠난 여행에서 열차 사고를 겪고, 눈을 떠 보니 낯선 독일의 한 마을에 있다. 그곳에서 자신과 닮았고 그림을 좋아하는 소년 리온을 만나고, 원래 세계로 돌아갈 방법을 알고 있을지 모르는 회색 눈의 남자를 찾아 나선다. 평행세계라는 SF 설정을 통해 입시와 진로, 진짜 원하는 꿈이 무엇인지 묻는 청소년 소설. [확인 필요: 결말과 하라가 내린 선택]
+Q: 하라가 다른 세계에서 리온을 만난 것은 어떤 의미가 있나요?
+A: 리온은 하라와 닮았지만 하고 싶은 그림을 마음껏 그리는 인물이라서, 하라가 입시 때문에 미뤄 둔 자신의 꿈을 비춰 보는 거울 같은 존재라고 생각합니다. 다른 세계에서 오히려 자기 자신을 다시 발견하게 된 것입니다.
+Q: 본인에게도 '다른 세계가 열리는' 경험이 있었나요?
+A: 처음 코딩으로 제가 상상한 것이 화면에서 움직였을 때가 그랬습니다. 수학 문제를 푸는 것과 달리 무언가를 직접 만들 수 있다는 것을 알게 되면서 진로를 생각하는 방식이 완전히 바뀌었습니다.
+
+# [2학년 국어] 캉디드 (볼테르)
+S: 18세기 계몽사상가 볼테르의 풍자 소설. 순진한 청년 캉디드는 스승 팡글로스에게 '이 세계는 가능한 모든 세계 중 최선의 세계'라고 배운다. 그러나 성에서 쫓겨난 뒤 전쟁, 지진(리스본 대지진), 종교재판, 노예제 등 끔찍한 일을 겪으며 그 낙관론이 현실과 맞지 않음을 깨닫는다. 마지막에 캉디드는 '우리는 우리의 밭을 가꾸어야 한다'고 말한다. 주제: 맹목적 낙관주의 비판, 실천하는 삶.
+Q: '우리의 밭을 가꾸어야 한다'는 마지막 말의 의미는?
+A: 세상이 왜 이렇게 되었는지 거창한 이론으로 설명하기보다, 지금 내가 할 수 있는 일을 성실하게 하며 삶을 바꿔 나가자는 뜻이라고 생각합니다. 저도 AI의 미래를 걱정만 하기보다 작은 프로그램이라도 직접 만들어 문제를 해결하는 쪽을 택하고 싶습니다.
+Q: 팡글로스의 낙관론이 위험한 이유는?
+A: 모든 일이 최선이라고 믿으면 불의나 고통을 바꾸려는 노력을 하지 않게 되기 때문입니다. 문제를 문제로 인식해야 해결할 수 있다고 생각합니다.
+
+# [2학년 국어] 우신예찬 (에라스뮈스)
+S: 르네상스 시대 인문주의자 에라스뮈스가 쓴 풍자 작품. '어리석음의 여신(우신)'이 직접 나와 자신을 찬양하는 연설을 하는 형식이다. 여신은 사람들이 행복한 이유가 사실 어리석음 덕분이라고 말하며, 학자, 성직자, 왕, 귀족의 허영과 위선을 비꼰다. 중세 교회의 부패를 풍자해 종교개혁의 사상적 배경이 되기도 했다.
+Q: 이 책이 '어리석음'이 스스로를 칭찬하는 형식을 택한 이유는?
+A: 직접 비판하면 권력자들의 반발을 살 수 있지만, 어리석음의 여신이 말하는 형식으로 하면 웃음 속에서 날카롭게 비판할 수 있었기 때문이라고 생각합니다. 독자도 웃다가 그것이 자신의 모습이라는 것을 깨닫게 됩니다.
+Q: 오늘날 풍자의 대상이 될 만한 '어리석음'은?
+A: AI가 말한 것을 확인하지 않고 그대로 믿는 것도 하나라고 생각합니다. 편하다는 이유로 스스로 생각하는 일을 맡겨 버리는 모습은 에라스뮈스가 비판한 맹목적 믿음과 비슷합니다.
+
+# [2학년 국어] 죄와 벌 (표도르 도스토옙스키)
+S: 가난한 대학생 라스콜니코프는 '비범한 사람은 더 큰 목적을 위해 도덕을 넘어설 수 있다'는 이론에 사로잡혀, 사회에 해로운 전당포 노파를 살해하고 우연히 그 동생까지 죽인다. 이후 극심한 죄책감과 불안에 시달리고, 수사관 포르피리와의 심리전 끝에 가족을 위해 몸을 파는 소녀 소냐의 사랑과 믿음에 이끌려 자수한다. 시베리아 유형지에서 진정한 갱생의 가능성을 보며 끝난다. 주제: 이성으로 정당화한 범죄, 양심, 속죄.
+Q: 라스콜니코프의 '비범인 이론'은 무엇이고, 왜 실패했나요?
+A: 비범한 사람은 더 큰 선을 위해 법이나 도덕을 넘을 권리가 있다는 생각입니다. 하지만 그는 살인 후 죄책감을 견디지 못했고, 결국 인간은 이론만으로 양심을 지울 수 없다는 것을 보여 줍니다. 계산으로 사람의 생명을 판단할 수 없다는 점에서 실패했다고 생각합니다.
+Q: 이 작품을 AI 윤리와 연결해 본다면?
+A: 라스콜니코프처럼 '전체 이익'이라는 계산만으로 개인의 권리를 침해하는 결정을 내리는 AI는 위험합니다. 그래서 AI에는 결과의 계산만이 아니라 넘으면 안 되는 원칙이 함께 설계되어야 한다고 생각합니다.
+
+# [2학년 역사] 곰브리치 세계사 (에른스트 H. 곰브리치)
+S: 미술사학자 곰브리치가 20대에 어린이를 위해 쓴 세계사 입문서(원제 '어린이를 위한 세계의 짧은 역사'). 선사 시대부터 제1차 세계대전 이후까지 인류의 역사를 할아버지가 손주에게 이야기하듯 쉽고 따뜻하게 들려준다. 사건의 나열보다 '사람들이 왜 그렇게 생각하고 행동했는지'를 보여 주며, 후기에서는 전쟁과 독재를 겪은 뒤의 반성과 관용의 중요성을 강조한다.
+Q: 이 책이 다른 역사책과 다른 점은?
+A: 연도와 사건을 외우게 하기보다, 이야기를 들려주듯 사람들의 생각과 시대의 분위기를 전한다는 점입니다. 그래서 역사의 흐름이 하나의 긴 이야기처럼 연결되어 기억에 남았습니다.
+Q: 이 책에서 가장 인상 깊은 시대나 장면은?
+A: [빈칸: 실제 기억나는 장면] 예) 인쇄술이 발명되어 지식이 빠르게 퍼진 장면입니다. 정보가 퍼지는 방식이 바뀌면 사회 전체가 바뀐다는 점에서 오늘날 AI의 등장과 비슷하다고 느꼈습니다.
+
+# [2학년 수학] 과학공화국 수학법정 6: 여러 가지 방정식 (정완상)
+S: 가상의 '과학공화국'에서 일어나는 생활 속 다툼을 수학법정에서 재판하며 수학 개념으로 판결하는 형식의 시리즈. 6권은 방정식(일차·이차·연립방정식 등)을 활용해 사건을 해결한다. 각 사건마다 문제 상황, 양측 주장, 수학적 판결, 개념 정리 순서로 구성된다. [확인 필요: 기억나는 사건 하나]
+Q: 기억나는 사건 하나와 그 사건을 해결한 수학 개념을 소개해 주세요.
+A: [빈칸: 실제 기억나는 사건] 예) [사건]에서 두 사람의 주장이 엇갈렸는데, 조건을 미지수로 놓고 연립방정식을 세워 풀자 누구의 말이 맞는지 명확해졌습니다.
+Q: 수학이 판결의 근거가 되는 것의 장점과 한계는?
+A: 감정이 아닌 조건과 논리로 판단할 수 있어 공정하다는 장점이 있습니다. 하지만 『법정에 선 수학』처럼 식을 세우는 가정이 틀리면 계산이 정확해도 결론이 틀릴 수 있어서, 어떤 가정을 했는지 검토하는 것이 중요합니다.
+
+# [2학년 수학] 이런 수학은 처음이야 (최영기)
+S: 서울대 수학교육과 최영기 교수가 중학생들과 수업하듯 대화하며 수학의 원리를 설명한 책. 1권은 평면도형을 주로 다루며, 공식을 외우기보다 '왜 그렇게 되는지'를 학생 스스로 발견하도록 이끈다(시리즈 후속권은 수, 입체도형, 방정식 등). 수학은 계산이 아니라 생각하는 방법이라는 메시지.
+Q: 이 책에서 '왜'를 알게 된 공식이 있나요?
+A: [빈칸: 실제 기억나는 내용] 예) 삼각형 넓이 공식이 왜 '밑변 × 높이 ÷ 2'인지, 같은 삼각형 두 개로 평행사변형을 만들어 보면 알 수 있다는 설명이 기억에 남습니다. 원리를 알고 나니 공식을 잊어도 다시 만들 수 있었습니다.
+Q: 공식을 외우는 것과 이해하는 것의 차이는?
+A: 외운 공식은 문제 형태가 조금만 바뀌어도 쓰지 못하지만, 이해한 공식은 새로운 상황에 응용할 수 있습니다. 소수 탐구에서도 기존 식의 의미를 이해해야 제 식을 수정할 수 있었습니다.
+
+# [2학년 수학] 아주 이상한 수학책 (벤 올린)
+S: 수학 교사이자 블로거 벤 올린이 직접 그린 엉성하지만 재치 있는 그림과 함께 수학의 다양한 주제(기하, 확률, 통계, 수론 등)를 풀어낸 수학 교양서(원제 'Math with Bad Drawings'). 수학이 실생활(복권, 선거, 데이터, 게임 등)과 어떻게 연결되는지, 그리고 수학적 사고가 무엇인지 유머로 보여 준다.
+Q: 이 책에서 수학과 실생활이 연결된 예 하나를 설명해 보세요.
+A: [빈칸: 실제 기억나는 장] 예) 통계 부분에서 같은 데이터라도 평균을 어떻게 내느냐에 따라 전혀 다른 결론이 나올 수 있다는 내용이 기억에 남습니다. 숫자를 볼 때 그 숫자가 어떻게 계산되었는지 먼저 물어야 한다는 것을 배웠습니다.
+Q: 이 책의 제목처럼 '그림을 못 그려도' 수학을 설명할 수 있는 이유는?
+A: 수학은 예쁜 그림보다 핵심 구조를 보여 주는 것이 중요하기 때문입니다. 엉성한 그림이라도 개념의 핵심만 담으면 충분히 이해될 수 있다는 것을 보여 주는 책이라고 생각합니다.
+
+# [2학년 수학] 도도한 도형의 세계 (안나 체라솔리)
+S: 이탈리아의 수학 교사이자 작가 안나 체라솔리가 쓴 기하학 이야기책. 이야기 형식으로 점, 선, 면, 다각형, 원, 입체도형 등 도형의 성질과 기하학의 역사(유클리드 등)를 소개한다. [확인 필요: 등장인물과 이야기 구성, 기억나는 도형 이야기]
+Q: 이 책에서 가장 흥미로웠던 도형 이야기는?
+A: [빈칸: 실제 기억나는 내용] 예) 정다면체가 다섯 개밖에 없다는 이야기가 흥미로웠습니다. 한 꼭짓점에 모이는 정다각형 각의 합이 360°보다 작아야 하기 때문이라는 이유를 알고 나니, 수학은 '왜 더 없는지'까지 증명한다는 점이 놀라웠습니다.
+Q: 유클리드 기하학이 수학에서 중요한 이유는?
+A: 몇 개의 공리에서 출발해 논리적으로 수많은 정리를 증명하는 방식을 처음 체계적으로 보여 주었기 때문입니다. 오늘날 수학의 증명 방식과 컴퓨터 프로그램의 논리 구조도 이런 사고 방식에 바탕을 둔다고 생각합니다.
+
+# [2학년 수학] 수학대백과사전 (구라모토 다카후미)
+S: 일본 저자 구라모토 다카후미가 중고등 수학부터 대학 수학까지 핵심 개념과 공식, 정리를 한 권에 정리한 수학 사전형 책. 필요한 개념을 찾아보며 정의와 증명의 흐름을 확인하는 용도로 쓰기 좋다. [확인 필요: 실제로 찾아본 항목]
+Q: 사전형 수학책을 어떻게 활용했나요?
+A: [빈칸: 실제 활용 경험] 예) 소수 탐구를 할 때 로그 함수와 소수 정리 관련 항목을 찾아보며 정의를 정확히 확인했습니다. 처음부터 끝까지 읽기보다 궁금한 것이 생길 때마다 펼쳐 보는 책이었습니다.
+Q: 수학 개념을 찾아볼 때 AI 대신 책을 쓰는 이유가 있나요?
+A: AI는 빠르지만 가끔 그럴듯하게 틀린 설명을 하기 때문에, 정의나 정리처럼 정확해야 하는 내용은 검증된 책으로 확인하는 것이 안전하다고 생각합니다. 저는 AI로 방향을 잡고 책으로 확인하는 방식을 씁니다.
+
+# [2학년 과학] 탐정이 된 과학자들 (마릴리 피터스)
+S: 캐나다 작가 마릴리 피터스가 쓴 청소년 과학 교양서(원제 'Patient Zero'로 추정). 1665년 런던 대역병, 1854년 런던 소호의 콜레라(존 스노의 지도), 쿠바의 황열병과 모기, 뉴욕의 '장티푸스 메리', 1918년 스페인 독감, 에볼라, 에이즈 등 전염병의 원인을 추적한 '질병 탐정(역학자)'들의 이야기를 다룬다. [확인 필요: 한국어판에 실린 장 구성]
+Q: 존 스노가 콜레라의 원인을 밝혀낸 방법을 설명해 보세요.
+A: 당시에는 콜레라가 나쁜 공기 때문에 생긴다고 믿었지만, 존 스노는 사망자가 생긴 집을 지도에 표시해 특정 물 펌프 주변에 몰려 있다는 것을 발견했습니다. 그 펌프 손잡이를 떼어 내자 환자가 줄었다는 이야기가 유명합니다. 데이터를 시각화해 원인을 찾은 대표적인 사례입니다.
+Q: 질병 탐정의 방법과 개발자의 디버깅은 어떤 점이 닮았나요?
+A: 둘 다 증상에서 출발해 가설을 세우고, 데이터를 모아 원인을 좁혀 갑니다. 제가 AI의 법조문 오류를 추적할 때도 어떤 질문에서 오류가 났는지 기록하고 공통점을 찾는 방식으로 원인을 좁혔습니다.
+
+# [2학년 과학] 세상의 모든 과학 (이준호)
+S: 문과 출신 아나운서였던 저자가 과학 방송을 5년간 진행하며 과학에 빠져든 경험을 바탕으로, '문과인'을 위해 쓴 교양 과학서. 입문자가 알아야 할 기초 과학 상식부터 에너지, 바이오, 반도체, 인공지능 같은 최신 과학 이슈까지 한 권에 담고, 과학에 인문학적 감성을 더했다. 뉴스 속 과학 이슈를 이해할 배경지식을 주는 것이 목표.
+Q: 이 책에서 새로 알게 된 과학 이슈 하나를 설명해 보세요.
+A: [빈칸: 실제 기억나는 주제] 예) 반도체가 어떻게 0과 1을 만들어 내는지에 대한 설명이 기억에 남습니다. 제가 쓰는 코드가 결국 반도체 속 전기 신호로 바뀐다는 것을 알고 소프트웨어와 하드웨어의 연결이 와닿았습니다.
+Q: 문과·이과를 나누지 않고 과학을 알아야 하는 이유는?
+A: AI, 에너지, 바이오처럼 사회의 중요한 결정이 과학 기술과 연결되어 있어서, 시민 모두가 기본 원리를 알아야 올바른 판단을 할 수 있기 때문입니다. 저자처럼 문과 출신도 과학을 즐길 수 있다는 것이 이 책의 메시지라고 생각합니다.
+
+# [2학년 과학] 위험한 과학책 시리즈 (랜들 먼로) — 아주 위험한 과학책·How To
+S: 전 NASA 로봇공학자이자 웹툰 'xkcd' 작가 랜들 먼로의 시리즈. 『아주 위험한 과학책』(원제 What If? 2)은 '터무니없는 가정'에 대한 독자들의 질문에 진지하게 물리 법칙과 계산으로 답한다. 『How To』는 일상적인 일(이사, 셀카 찍기, 파일 보내기 등)을 일부러 가장 과학적이고 터무니없는 방법으로 해결하는 법을 보여 준다. 핵심: 황당한 질문도 단위를 맞추고, 근사하고, 계산하면 답할 수 있다(페르미 추정). 3학년 『위험한 과학책』(What If? 1)과 이어진다.
+Q: 이 책에서 기억에 남는 질문과 그 답을 설명해 보세요.
+A: [빈칸: 실제 기억나는 질문] 예) [질문]에 대해 저자는 [어떤 물리 법칙]을 이용해 대략적인 값을 계산했습니다. 정확한 숫자보다 어떤 순서로 가정을 세우고 근사하는지가 흥미로웠습니다.
+Q: 황당한 질문에 진지하게 답하는 것이 왜 의미 있을까요?
+A: 정답이 없는 질문이라도 가정을 세우고 계산해 보는 과정에서 과학적 사고력이 길러지기 때문입니다. 소수 탐구에서 '이 그래프를 식으로 나타내려면?'이라는 엉뚱한 질문으로 시작해 계산해 본 것과 비슷하다고 생각합니다.
+Q: (꼬리) 페르미 추정으로 '민사고 학생 전체가 1년 동안 먹는 밥의 양'을 추정해 보세요.
+A: 학생 수를 약 450명, 하루 세 끼, 한 끼 밥 약 200g, 학교에서 먹는 날을 1년 약 250일로 가정하면, 450 × 3 × 0.2kg × 250 ≈ 67,500kg, 즉 약 70톤입니다. 숫자는 모두 가정이라 실제와 다를 수 있지만, 어떤 가정을 했는지 밝히는 것이 핵심입니다.
+
+# [2학년 영어] The Chocolate Touch (Patrick Skene Catling)
+S: John Midas loves chocolate more than anything. After buying a magic box of chocolate with a strange coin, everything he puts in his mouth turns into chocolate: toothpaste, orange juice, even his trumpet mouthpiece. At first it is fun, but soon he cannot eat or drink normally, and when he kisses his mother, she turns into a chocolate statue. John realizes his greed and asks to undo the magic. Based on the myth of King Midas. Theme: greed and self-control.
+Q: (English) How is John's story similar to the myth of King Midas?
+A: (English) Both characters get what they want too much, and their wish becomes a curse. King Midas turns everything into gold, and John turns everything into chocolate. In the end, both learn that the people they love are more valuable than what they wanted.
+Q: (English) Is there something in your life that you want too much?
+A: (English) [빈칸] For example, sometimes I spend too much time coding and forget to sleep or exercise. Like John, I learned that even good things need balance.
+
+# [2학년 영어] Into the Wild (Jon Krakauer)
+S: A nonfiction book about Christopher McCandless, a young American who, after graduating from college in 1990, gave away his savings, abandoned his car, and traveled across America under the name "Alexander Supertramp." In 1992, he walked into the Alaskan wilderness alone and died about four months later in an abandoned bus. Krakauer investigates why he went and how he died, using his journals and interviews. Themes: freedom, rejection of materialism, and the danger of idealism without preparation. McCandless wrote that happiness is only real when shared.
+Q: Do you think McCandless was brave or reckless?
+A: 둘 다였다고 생각합니다. 물질 중심의 삶을 버리고 자신이 믿는 자유를 실천한 것은 용감했지만, 충분한 준비와 정보 없이 혼자 극한 환경에 들어간 것은 무모했습니다. 이상을 실현하려면 열정과 함께 철저한 준비가 필요하다는 것을 배웠습니다.
+Q: (English) What did McCandless realize at the end, according to his notes?
+A: (English) He wrote that happiness is only real when it is shared. After running away from people for freedom, he realized that relationships are what make life meaningful. I think it is the most important message of the book.
+
+# [2학년 영어] Stories of Your Life and Others (Ted Chiang)
+S: A collection of science fiction short stories by Ted Chiang. The title story, "Story of Your Life" (adapted as the film Arrival), follows linguist Louise Banks, who learns the written language of aliens called heptapods. Because their language sees time all at once, learning it lets her know her future, including her daughter's early death, and she still chooses to live it. Other stories include "Tower of Babylon," "Understand," and "Division by Zero" (a mathematician discovers that arithmetic is inconsistent). Themes: language and thought, free will, and the meaning of knowledge.
+Q: (English) If you knew your future, like Louise, would you still choose it?
+A: (English) I think I would. Louise knows there will be pain, but she also knows there will be love and joy. A life is not only about the ending, but also about every moment. I believe the experience itself has value.
+Q: 「Division by Zero(0으로 나누면)」를 읽었다면, 수학이 모순이라는 것이 증명된다면 어떤 일이 생길까요?
+A: [빈칸: 이 단편을 읽었는지 확인] 이 단편에서 수학자 르네는 산술 체계가 모순이라는 것을 증명하고 큰 충격을 받습니다. 수학을 절대적인 진리로 믿던 사람에게는 세계가 무너지는 경험입니다. 저는 증명을 통해 확신을 얻는 수학의 힘과 동시에, 그 확신이 무너졌을 때의 두려움을 함께 느꼈습니다.
+
+# [2학년 영어] When You Reach Me (Rebecca Stead)
+S: Set in New York in 1978-79, twelve-year-old Miranda starts receiving mysterious notes that seem to know the future. At the same time, her best friend Sal stops talking to her after being punched by a boy, and a strange "laughing man" lives on her street. Miranda's favorite book is A Wrinkle in Time, and the story deals with time travel. In the end, the notes turn out to be from a future version of someone she knows, who traveled back in time to save Sal. Newbery Medal winner. Themes: friendship, time, and noticing other people.
+Q: (English) How is time travel used in the story?
+A: (English) The notes come from someone who travels back from the future to save Sal's life. So the mysterious events Miranda sees all connect at the end. It shows that small actions and kindness can change other people's lives in ways we don't understand at first.
+Q: (English) What did Miranda learn about friendship?
+A: (English) She learned that she should pay attention to other people, not only to her own feelings. At first, she only thought about losing Sal, but later she started to understand others, like Annemarie and Marcus.
+
+# [2학년 영어] The House on Mango Street (Sandra Cisneros)
+S: A series of short vignettes told by Esperanza Cordero, a young Mexican-American girl growing up in a poor Latino neighborhood of Chicago. Her family moves to a small, run-down house on Mango Street, not the dream house she wanted. Through stories of her neighbors, especially women trapped by poverty and men, Esperanza decides to leave one day and write, but also promises to come back for those who cannot leave. Themes: identity, belonging, gender roles, and the power of writing.
+Q: (English) What does the house on Mango Street mean to Esperanza?
+A: (English) At first, it is a symbol of shame, because it is not the house she dreamed of. But it is also part of her identity. In the end, she realizes that she will leave, but she will come back for the people who cannot leave by themselves.
+Q: (English) Why is writing important for Esperanza?
+A: (English) Writing gives her a way to escape and to express who she is. It is her own power. For me, coding is a similar tool, because it lets me create something that can help others.
+
+# [2학년 영어] The Catcher in the Rye (J. D. Salinger)
+S: Sixteen-year-old Holden Caulfield is expelled from his prep school, Pencey, and wanders around New York City for a few days before going home. He sees most adults as "phony" and feels lonely and depressed, still grieving his younger brother Allie's death. He dreams of being "the catcher in the rye," someone who catches children before they fall off a cliff, meaning protecting their innocence. Watching his sister Phoebe on the carousel, he realizes he must let children grow up. Themes: alienation, loss of innocence, and growing up.
+Q: (English) What does "the catcher in the rye" mean for Holden?
+A: (English) Holden wants to protect children from falling off a cliff, which means protecting them from losing their innocence and becoming phony adults. It shows that he is afraid of growing up himself.
+Q: (English) What changes at the end when he watches Phoebe on the carousel?
+A: (English) He realizes that he cannot stop children from reaching for the gold ring, even if they might fall. He accepts that growing up includes risks. It is the first moment he feels truly happy in the book.
+
+# [2학년 영어] Scythe (Neal Shusterman)
+S: In a future world where an AI called the Thunderhead has solved disease, hunger, and even death, the only way to control population is "gleaning" by Scythes, an order of humans allowed to kill. Teenagers Citra and Rowan become apprentices to Scythe Faraday. While Faraday and Curie glean with compassion, Scythe Goddard and his followers enjoy killing and seek power. Rowan secretly becomes "Scythe Lucifer" who gleans corrupt Scythes, and Citra becomes Scythe Anastasia. Themes: power, morality, and the role of AI and humans. 면접 연결: 자소서 6번 『Scythe』, 고더드와 군주론.
+Q: Thunderhead는 왜 Scythe의 일에 간섭하지 않나요? 그것은 옳은 선택인가요?
+A: Thunderhead는 생명을 빼앗는 일만큼은 인간이 책임져야 한다고 보고 Scythe 조직에 관여하지 않습니다. 저는 그 판단의 무게를 인간에게 남긴 점은 옳다고 생각하지만, 인간 조직이 부패해도 견제할 장치가 없었다는 점은 문제라고 봅니다. 인간의 결정에도 견제가 필요합니다.
+Q: (English) Compare Scythe Faraday and Scythe Goddard.
+A: (English) Faraday gleans with compassion and feels the weight of every life he takes. Goddard enjoys killing and uses his power for himself. The same power can be used responsibly or abused, depending on the person. That is why systems need rules and checks, not only good people.
+
+# [2학년 영어] The Hitchhiker's Guide to the Galaxy (Douglas Adams)
+S: Seconds before Earth is destroyed to make way for a hyperspace bypass, Arthur Dent is rescued by his friend Ford Prefect, who turns out to be an alien researcher for the travel guide The Hitchhiker's Guide to the Galaxy (its cover says "DON'T PANIC"). They travel with Zaphod Beeblebrox, Trillian, and Marvin the depressed robot. A supercomputer, Deep Thought, calculated for 7.5 million years that the Answer to the Ultimate Question of Life, the Universe, and Everything is 42, but no one knows the actual question. Comic science fiction satire.
+Q: (English) Why is the answer "42" funny and meaningful?
+A: (English) It is funny because after millions of years of calculation, the answer is just a simple number. But it is meaningful because it shows that an answer is useless if you don't know the right question. With AI, too, asking the right question is often more important than getting an answer.
+Q: 이 책의 'DON'T PANIC'은 면접에서 어떤 교훈이 될까요?
+A: 예상하지 못한 질문을 받아도 당황하지 말고, 질문을 다시 정리해 보고 아는 것부터 차근차근 말하면 된다는 교훈입니다. 모르면 모른다고 솔직히 말하는 것도 침착함이라고 생각합니다.
+
+# [2학년 영어] Mr. Popper's Penguins (Richard & Florence Atwater)
+S: Mr. Popper, a house painter in a small town who dreams of polar exploration, receives a penguin named Captain Cook from Admiral Drake. Soon there are twelve penguins in his house, so he trains them to perform and goes on tour to earn money. In the end, he lets the penguins go with an Arctic expedition, and he goes with them. Theme: following your dream, and responsibility for animals.
+Q: (English) Why did Mr. Popper decide to send the penguins to the North Pole?
+A: (English) He realized that the penguins could not live happily in a hot theater. Even though he loved them, he chose what was best for them. It shows that real love sometimes means letting go.
+Q: (English) What can we learn from Mr. Popper's dream?
+A: (English) He was an ordinary painter, but he kept his dream of polar exploration by reading and learning. In the end, his curiosity gave him a chance to make his dream real. It taught me that interest and steady learning can open unexpected doors.
+
+# [2학년 공통] 심리학으로 읽는 그리스 신화 (김상준)
+S: 그리스 신화 속 신과 영웅들의 이야기를 심리학 개념으로 해석하는 교양서. 나르키소스(자기애), 오이디푸스(콤플렉스), 프로메테우스, 판도라 등 신화 속 인물들의 행동과 감정을 통해 인간의 욕망, 질투, 불안을 설명한다. 신화가 오늘날 심리학 용어의 기원이 된 경우가 많다는 점을 보여 준다. [확인 필요: 책에서 다룬 신화 목록]
+Q: 신화 속 인물 하나를 골라 심리학적으로 설명해 보세요.
+A: [빈칸: 선택한 인물] 예) 나르키소스는 물에 비친 자기 모습에 빠져 죽음에 이릅니다. 지나친 자기애를 뜻하는 '나르시시즘'이라는 말이 여기서 나왔습니다. SNS에서 다른 사람의 반응에 집착하는 모습도 비슷하다고 생각했습니다.
+Q: 수천 년 전 신화가 오늘날에도 의미가 있는 이유는?
+A: 기술과 환경은 바뀌었지만 사랑, 질투, 욕망 같은 인간의 감정은 크게 바뀌지 않았기 때문입니다. 신화는 그 감정을 이야기로 보여 주어서 지금의 나를 이해하는 데에도 도움이 됩니다.
+
+# [2학년 공통] 맥도날드 그리고 맥도날드화 (조지 리처)
+S: 사회학자 조지 리처가 막스 베버의 '합리화' 개념을 발전시켜, 패스트푸드 레스토랑의 원리가 사회 전체로 퍼지는 현상을 '맥도날드화'라고 부른 책(국내 번역판 제목은 다를 수 있음). 맥도날드화의 네 가지 특징: 효율성, 계산 가능성(양으로 질을 평가), 예측 가능성, 통제(사람을 기계와 규칙으로 통제). 이런 합리성이 오히려 비인간화 같은 '합리성의 비합리성'을 낳는다고 비판한다.
+Q: 맥도날드화의 네 가지 특징을 학교 생활에서 찾아보세요.
+A: 효율성은 정해진 시간에 많은 내용을 가르치는 수업, 계산 가능성은 점수와 등급으로 학생을 평가하는 것, 예측 가능성은 정해진 정답이 있는 시험, 통제는 규칙과 시간표로 학생의 생활을 관리하는 것에서 볼 수 있습니다.
+Q: AI 교육은 맥도날드화를 더 심하게 만들까요, 극복하게 할까요?
+A: 둘 다 가능하다고 생각합니다. AI가 정답만 빨리 주고 점수로만 평가하는 데 쓰이면 맥도날드화가 심해집니다. 하지만 학생마다 다른 질문과 속도에 맞춰 주는 데 쓰이면, 획일화된 교육을 개인 맞춤형으로 바꿀 수도 있습니다. 어떻게 설계하느냐가 중요합니다.
+
+# [2학년 공통] 자유로부터의 도피 (에리히 프롬)
+S: 정신분석학자이자 사회심리학자 에리히 프롬이 1941년에 쓴 책. 근대인은 중세의 신분과 공동체에서 벗어나 자유를 얻었지만, 그 대가로 고독과 불안을 느끼게 되었다. 그래서 사람들은 자유를 견디지 못하고 권위주의(강한 지도자에게 복종), 파괴성, 기계적 순응으로 '도피'한다. 프롬은 이것으로 나치즘의 등장을 설명하며, 진정한 자유는 사랑과 창조적 활동을 통한 '적극적 자유'라고 말한다.
+Q: 사람들이 자유로부터 도피하는 이유는 무엇인가요?
+A: 자유에는 스스로 선택하고 책임져야 하는 부담과 고독이 따르기 때문입니다. 그 불안을 견디기 어려워 강한 권위에 복종하거나 다수의 생각에 그냥 따라가면서 마음의 안정을 얻으려 한다고 프롬은 설명합니다.
+Q: 판단을 AI에게 모두 맡기는 것도 '자유로부터의 도피'일까요?
+A: 그렇다고 생각합니다. 스스로 판단하는 부담을 피하려고 AI의 답을 그대로 따르는 것은 권위에 복종하는 것과 비슷합니다. 프롬이 말한 적극적 자유처럼, AI를 도구로 쓰되 최종 판단과 책임은 내가 지는 것이 필요합니다. 제가 AI의 답을 원문으로 검증하는 것도 그런 태도입니다.
+
+# [2학년 공통] 팩트풀니스 (한스 로슬링)
+S: 스웨덴의 의사이자 통계학자 한스 로슬링이 아들 부부와 함께 쓴 책. 사람들이 세계를 실제보다 훨씬 나쁘게 생각하는 이유를 10가지 본능(간극 본능, 부정 본능, 직선 본능, 공포 본능, 크기 본능, 일반화 본능, 운명 본능, 단일 관점 본능, 비난 본능, 다급함 본능)으로 설명한다. 극빈층 비율, 기대수명, 여아 교육 등 데이터는 세계가 꾸준히 나아지고 있음을 보여 준다. 핵심: '나쁨'과 '나아짐'은 동시에 존재할 수 있다. 데이터에 근거해 세상을 보라.
+Q: 10가지 본능 중 가장 공감한 것과 그 이유는?
+A: 직선 본능입니다. 그래프가 지금처럼 계속 올라가거나 내려갈 것이라고 착각하는 것인데, 제가 소수 탐구에서 범위 밖으로 갈수록 식이 틀어진 것도 비슷한 문제였습니다. 데이터의 추세를 무작정 늘려서 예측하면 안 된다는 것을 다시 느꼈습니다.
+Q: 이 책의 관점으로 AI 위험론을 바라본다면?
+A: 공포 본능과 다급함 본능 때문에 AI의 위험을 과장하거나 반대로 무시할 수 있습니다. 실제 사례와 데이터를 확인하며 어떤 위험이 얼마나 큰지 차분히 따져 보는 것이 필요하다고 생각합니다.
+
+# [2학년 공통] 파이돈 (플라톤)
+S: 소크라테스가 독배를 마시고 죽는 날, 감옥에서 제자들과 나눈 '영혼 불멸'에 관한 대화를 기록한 플라톤의 대화편. 소크라테스는 철학은 죽음을 연습하는 것이라 말하며, 상반되는 것은 서로에게서 생겨난다는 논증, 상기설(배움은 영혼이 이미 알던 것을 기억해 내는 것), 이데아론 등을 통해 영혼이 불멸한다고 주장한다. 마지막에 담담하게 독배를 마시는 장면으로 끝난다. 『소크라테스의 변명』과 이어진다.
+Q: 소크라테스가 죽음을 두려워하지 않은 이유는 무엇인가요?
+A: 영혼은 몸과 달리 죽지 않고, 철학자는 평생 몸의 욕망에서 벗어나 진리를 추구해 왔기 때문에 죽음은 영혼이 몸에서 해방되는 것이라고 보았기 때문입니다. 그래서 철학을 '죽음을 연습하는 것'이라고 말했습니다.
+Q: '배움은 상기다'라는 주장에 동의하나요?
+A: 그대로 동의하지는 않지만, 수학을 배울 때는 비슷한 느낌을 받습니다. 증명을 이해하는 순간 '원래 그럴 수밖에 없었구나' 하고 깨닫는 느낌이 들기 때문입니다. 수학의 진리는 누가 만든 것이 아니라 발견하는 것이라는 생각과 연결된다고 봅니다.
+
+# [2학년 공통] 죽은 경제학자의 살아있는 아이디어 (토드 부크홀츠)
+S: 경제학자 토드 부크홀츠가 애덤 스미스, 맬서스, 리카도, 밀, 마르크스, 마셜, 케인스, 프리드먼 등 위대한 경제학자들의 생애와 핵심 아이디어를 쉽고 재치 있게 소개한 경제사상사 입문서. 이들의 생각이 오늘날 경제 정책과 논쟁에 여전히 살아 있음을 보여 준다.
+Q: 가장 인상 깊었던 경제학자와 그 아이디어는?
+A: [빈칸: 선택한 경제학자] 예) 애덤 스미스입니다. 각자가 자기 이익을 추구해도 시장의 '보이지 않는 손'을 통해 사회 전체의 이익이 커질 수 있다는 생각이 인상적이었습니다. 다만 스미스는 도덕과 공감도 중요하게 여겼다는 점을 함께 기억해야 한다고 생각합니다.
+Q: 죽은 경제학자의 아이디어가 AI 시대에도 유효할까요?
+A: 네, 예를 들어 리카도의 비교우위는 AI와 인간이 각자 잘하는 일에 집중하는 분업으로 생각해 볼 수 있습니다. 케인스가 걱정한 기술 실업도 오늘날 AI 논쟁과 이어집니다. 기술은 바뀌어도 사람들의 선택과 분배 문제는 남아 있습니다.
+
+# [2학년 공통] 지도로 보아야 보인다 (에밀리 오브리 외)
+S: 프랑스의 지정학 전문가들이 120개의 지도로 5대륙 28개국의 지정학적 현황을 설명하는 책. 러시아의 우크라이나 집착, 중국의 영토 확장, 북한의 핵무기, 미국의 신뢰 회복, 인도의 지역 강국 한계 등 현재 국제 정세를 나라별로 정리한다. 핵심 메시지: 지도로 볼 때 세계가 더 명료해지며, 어떤 나라도 나머지 세계를 무시할 수 없다. 1학년 『지리의 힘』과 연결된다.
+Q: 이 책에서 다룬 나라 하나를 골라 그 지정학적 상황을 설명해 보세요.
+A: [빈칸: 선택한 나라] 예) 러시아는 우크라이나를 서방과의 완충 지대이자 흑해로 나가는 통로로 중요하게 여깁니다. 지도를 보면 러시아가 왜 우크라이나를 쉽게 포기하지 못하는지 이해할 수 있었습니다.
+Q: 『지리의 힘』과 비교해 이 책의 특징은?
+A: 『지리의 힘』이 지형과 같은 변하지 않는 조건을 중심으로 설명한다면, 이 책은 최근 전쟁과 경제 상황까지 포함해 현재의 국제 정세를 지도로 보여 준다는 점이 다르다고 느꼈습니다. 두 책을 함께 읽으니 오래된 조건과 최근의 변화가 함께 보였습니다.
+
+# [2학년 공통] 십대를 위한 미래사회 이야기 (박경수)
+S: 인공지능, 로봇, 기후 변화, 미래 직업, 바이오 기술 등 미래 사회를 바꿀 주요 변화를 청소년 눈높이로 소개하고, 그 속에서 어떤 능력과 태도를 길러야 하는지 묻는 책. [확인 필요: 책의 실제 장 구성과 저자 정보]
+Q: 이 책에서 그린 미래 사회 중 가장 걱정되는 점과 기대되는 점은?
+A: [빈칸: 책 속 실제 내용] 예) 걱정되는 점은 AI 기술을 잘 다루는 사람과 그렇지 않은 사람 사이의 격차가 커지는 것입니다. 기대되는 점은 AI가 반복 업무를 맡아 사람이 더 창의적인 일에 집중할 수 있게 되는 것입니다.
+Q: 미래 사회에서 가장 필요한 능력은 무엇이라고 생각하나요?
+A: 좋은 질문을 던지고, 정보를 검증하며, 다른 사람과 협력하는 능력이라고 생각합니다. 답은 AI가 빠르게 줄 수 있지만, 무엇을 물을지와 그 답이 맞는지 판단하는 것은 사람의 몫이기 때문입니다.
+
+# [2학년 공통] 10대를 위한 총균쇠 수업 (김정진)
+S: 재레드 다이아몬드의 『총, 균, 쇠』를 청소년이 이해하기 쉽게 풀어 쓴 해설서. 원서의 핵심 질문은 '왜 유라시아 사람들이 다른 대륙을 정복했는가?'이며, 그 답은 인종의 우열이 아니라 지리와 환경의 차이라는 것이다. 작물화·가축화에 적합한 동식물, 동서로 긴 유라시아 대륙의 축(같은 위도라 기술과 작물이 잘 퍼짐), 가축에서 비롯된 전염병(균)에 대한 면역 등이 총·균·쇠의 격차를 낳았다. 대표 사례: 피사로가 소수 병력으로 잉카 황제 아타우알파를 사로잡은 사건.
+Q: 『총, 균, 쇠』의 핵심 주장을 설명해 보세요.
+A: 문명의 차이는 사람들의 능력이나 인종이 아니라 지리적 환경의 차이에서 비롯되었다는 것입니다. 유라시아는 길들이기 좋은 동식물이 많았고, 대륙이 동서로 길어 농업과 기술이 빨리 퍼졌으며, 가축에서 온 병에 면역을 갖게 되어 다른 대륙을 정복하는 데 유리했다는 설명입니다.
+Q: 이 주장에 대한 비판에는 어떤 것이 있나요?
+A: 지리를 지나치게 강조해서 인간의 선택이나 제도, 문화의 역할을 작게 본다는 '환경 결정론'이라는 비판이 있습니다. 저는 지리가 출발 조건을 정했지만, 그 뒤의 선택은 사람과 제도가 만든다고 생각합니다.
+
+# [2학년 공통] 그냥, 사람 (홍은전)
+S: 노들장애인야학에서 13년간 교사와 활동가로 일한 홍은전이 야학을 그만둔 뒤 5년 동안 쓴 산문을 모은 책. 장애인, 세월호 참사 유가족, 동물권 활동 등 차별받고 저항하는 사람들의 곁에서 보고 들은 이야기를 기록한다. 그들을 불쌍한 존재나 영웅이 아니라 '그냥, 사람'으로 바라보고 함께 살아가는 것이 무엇인지 묻는다. 『선량한 차별주의자』와 연결된다.
+Q: 제목 '그냥, 사람'에 담긴 의미는 무엇인가요?
+A: 장애인이나 피해자를 특별히 불쌍한 사람이나 대단한 사람으로 보지 말고, 나와 똑같이 존엄한 한 사람으로 바라보자는 뜻이라고 생각합니다. 동정보다 동등한 관계에서 함께 사는 것이 중요하다는 메시지입니다.
+Q: 이 책을 읽고 개발자로서 생각하게 된 것은?
+A: 기술이 '평균적인 사용자'만 기준으로 만들어지면 장애인이나 노인 같은 사람들은 배제됩니다. 개발할 때 처음부터 다양한 사람이 사용할 수 있도록 접근성을 고려해야 한다고 생각하게 되었습니다.
+
+# [2학년 공통] 리바이어던 (토머스 홉스)
+S: 영국 내전 시기에 홉스가 쓴 근대 정치철학의 고전(1651). 국가가 없는 '자연 상태'에서 인간은 자기 보존을 위해 서로 싸우는 '만인의 만인에 대한 투쟁' 상태에 놓이고, 삶은 고독하고 가난하고 험악하고 짧다. 그래서 사람들은 사회계약을 맺어 자신의 권리를 강력한 주권자(리바이어던, 성경 속 거대한 바다 괴물)에게 넘기고 평화와 안전을 얻는다. 사회계약론의 출발점(이후 로크, 루소와 비교).
+Q: 홉스가 강력한 국가가 필요하다고 본 이유는?
+A: 국가가 없으면 모두가 자기 생존을 위해 서로를 의심하고 싸우는 상태가 되어, 누구도 안전하게 살 수 없다고 보았기 때문입니다. 그래서 사람들이 권리를 주권자에게 넘기고 그 대신 질서와 안전을 보장받는다고 설명했습니다.
+Q: 홉스의 사회계약과 로크의 사회계약은 어떻게 다른가요?
+A: 홉스는 주권자에게 거의 절대적인 권력을 주어야 한다고 보았지만, 로크는 국가가 생명, 자유, 재산 같은 자연권을 지키지 못하면 국민이 저항할 수 있다고 보았습니다. 저는 질서도 중요하지만 권력을 견제할 수 있어야 한다는 로크의 관점에 더 가깝습니다.
+Q: (꼬리) 무감독 시험에 홉스의 관점을 적용하면?
+A: 홉스라면 감독(강한 감시자)이 없으면 모두가 부정행위를 할 것이라고 볼 수 있습니다. 하지만 민사고의 무감독 시험은 감시자 대신 학생들이 명예 규율이라는 약속을 내면화해서 질서를 유지한다는 점에서, 홉스의 전제와는 다른 가능성을 보여 준다고 생각합니다.
+
+# [3학년 사회] 강자의 조건 (이주희)
+S: EBS 다큐프라임 '강대국의 비밀'을 연출한 이주희 PD가 쓴 책. 로마, 몽골, 네덜란드, 영국, 미국 등 세계를 이끈 강대국들의 공통 조건을 '관용(톨레랑스)'에서 찾는다. 로마는 정복지 사람들에게 시민권을 주고 인재를 받아들였으며, 몽골은 종교와 문화를 존중했고, 네덜란드와 영국은 종교적·사회적으로 박해받던 사람들을 받아들여 경제력을 키웠다. 반대로 관용을 잃었을 때 쇠퇴가 시작되었다고 본다. [확인 필요: 각 장에서 다룬 나라 순서]
+Q: 이 책에서 말하는 강대국의 조건은 무엇인가요?
+A: 관용, 즉 나와 다른 사람과 문화를 받아들여 그들의 능력을 활용하는 힘입니다. 로마는 정복한 지역 사람들에게도 시민권을 주었고, 몽골은 다양한 종교를 존중했으며, 네덜란드는 박해받던 사람들을 받아들여 상업 강국이 되었습니다.
+Q: 이 '관용'의 원리를 학교나 기업에 적용한다면?
+A: 다양한 배경과 생각을 가진 사람을 받아들이고 그들이 의견을 낼 수 있도록 하는 조직이 더 창의적이고 강해진다고 생각합니다. 제가 문학토론반에서 소수 의견을 들을 수 있는 방식을 제안한 것도, 같은 생각을 하는 사람들만으로는 좋은 토론이 되기 어렵다고 느꼈기 때문입니다.
+
+# [3학년 사회] 행동경제학 에세이 (한진수)
+S: 경제학 교수 한진수가 사람들이 늘 합리적으로 행동한다는 전통 경제학의 가정과 달리, 실제로는 감정과 편향 때문에 비합리적인 선택을 한다는 행동경제학의 주요 개념을 일상 사례로 설명한 책. 손실 회피, 기준점 효과(앵커링), 현재 편향, 프레이밍 효과, 매몰 비용, 넛지 등을 다룬다. [확인 필요: 책 속 기억나는 사례]
+Q: 행동경제학 개념 하나를 골라 일상의 예로 설명해 보세요.
+A: 손실 회피입니다. 사람들은 같은 크기라도 얻는 것보다 잃는 것을 더 크게 느낍니다. 그래서 '1만 원 할인'보다 '안 사면 1만 원 손해'라는 문구에 더 쉽게 반응합니다. 저도 이미 산 문제집을 맞지 않아도 끝까지 붙잡았던 적이 있는데, 매몰 비용에 휘둘린 것이었습니다.
+Q: '넛지'는 좋은 것인가요, 조종인가요?
+A: 선택의 자유를 남겨 두면서 더 좋은 선택을 하도록 돕는다면 좋은 도구라고 생각합니다. 하지만 사용자가 모르게 회사의 이익만 위해 설계된다면 조종에 가깝습니다. 그래서 넛지를 설계하는 사람은 그 목적을 투명하게 밝혀야 한다고 봅니다.
+
+# [3학년 수학] 더 이상한 수학책 (벤 올린)
+S: 『아주 이상한 수학책』의 저자 벤 올린의 후속작(원제 'Change Is the Only Constant'). 엉뚱한 그림과 이야기로 미적분학의 핵심 개념인 변화율(미분)과 누적(적분)을 소개한다. 미적분이 물리, 경제, 생물, 문학 등 세상의 '변화'를 설명하는 언어라는 것을 보여 준다.
+Q: 미분과 적분을 한 문장씩으로 설명해 보세요.
+A: 미분은 어떤 순간의 변화하는 정도, 예를 들어 자동차의 순간 속력을 구하는 것이고, 적분은 작은 변화를 모두 더해 전체 양, 예를 들어 이동한 거리를 구하는 것입니다. 두 개념은 서로 반대 방향의 연산입니다.
+Q: 소수 탐구와 미적분은 어떻게 연결되나요?
+A: 소수 정리의 x/ln x는 x 주변에서 소수가 나타나는 밀도가 대략 1/ln x라는 뜻으로 볼 수 있습니다. 이 밀도를 적분하면 더 정확한 근사인 로그 적분 함수 Li(x)가 됩니다. 이 책을 통해 미적분이 소수의 분포를 설명하는 도구도 된다는 것을 알게 되었습니다.
+
+# [3학년 과학] 위험한 과학책 (랜들 먼로)
+S: 랜들 먼로의 'What If?' 1권. 독자들이 보낸 황당한 질문(예: 야구공을 빛의 속도에 가깝게 던지면? 모든 사람이 한 번에 레이저 포인터를 달에 쏘면?)에 물리학, 화학, 생물학 지식과 계산으로 진지하게 답한다. 답이 대개 '모두 죽는다'로 끝나는 유머가 특징. 2학년 『아주 위험한 과학책』(What If? 2), 『How To』와 같은 시리즈.
+Q: 같은 저자의 책을 여러 권 읽은 이유는?
+A: 황당한 질문에도 가정을 세우고 계산해서 답을 찾아가는 방식이 재미있었고, 제 탐구 방식과 비슷하다고 느꼈기 때문입니다. 정답이 없는 질문도 논리적으로 접근하면 의미 있는 답을 얻을 수 있다는 것을 배웠습니다.
+Q: 이 책에서 기억에 남는 질문 하나를 말해 보세요.
+A: [빈칸: 실제 기억나는 질문] 예) '빛의 속도의 90%로 던진 야구공을 치면 어떻게 될까?'라는 질문입니다. 공이 공기 분자와 부딪혀 핵융합이 일어나고 경기장이 사라진다는 답이 황당하면서도 물리적으로 설명된다는 점이 재미있었습니다.
+
+# [3학년 과학] 세상에서 가장 쉬운 양자역학 수업 (리먀오)
+S: 중국의 과학 커뮤니케이터 리먀오가 수식 없이 양자역학의 핵심 개념을 쉽게 설명한 입문서. 빛의 이중성(입자이면서 파동), 이중 슬릿 실험, 불확정성 원리, 슈뢰딩거의 고양이와 중첩, 양자 얽힘, 양자 컴퓨터 등을 다룬다. [확인 필요: 책의 실제 장 구성]
+Q: 이중 슬릿 실험이 보여 주는 것은 무엇인가요?
+A: 전자 같은 입자를 두 개의 틈으로 하나씩 쏘아도, 관측하지 않으면 파동처럼 간섭 무늬가 나타납니다. 그런데 어느 틈으로 지나갔는지 관측하면 간섭 무늬가 사라지고 입자처럼 행동합니다. 관측이 결과에 영향을 준다는 양자역학의 신기한 성질을 보여 주는 실험입니다.
+Q: 양자 컴퓨터가 일반 컴퓨터와 다른 점은?
+A: 일반 컴퓨터의 비트는 0 또는 1 중 하나지만, 양자 컴퓨터의 큐비트는 0과 1이 중첩된 상태를 가질 수 있습니다. 이 성질 덕분에 특정 문제에서는 훨씬 빠르게 계산할 수 있습니다. 예를 들어 큰 수의 소인수분해를 빠르게 할 수 있어서, 소수에 기반한 현재 암호 체계에 영향을 줄 수 있다는 점이 제 관심사와 연결됩니다.
+
+# [3학년 영어] Justice: What's the Right Thing to Do? (Michael Sandel)
+S: Harvard professor Michael Sandel explores what justice means through three main approaches: maximizing welfare (utilitarianism, Bentham and Mill), respecting freedom (libertarianism and Kant, Rawls), and promoting virtue and the common good (Aristotle). He uses real cases like price gouging after a hurricane, the trolley problem, military service, affirmative action, and paying for surrogate pregnancy. Sandel argues that justice cannot be separated from questions of moral values and the common good.
+Q: 샌델이 제시하는 정의의 세 가지 관점을 설명해 보세요.
+A: 첫째는 행복의 총량을 최대화하는 공리주의, 둘째는 개인의 자유와 권리를 존중하는 관점(자유지상주의, 칸트, 롤스), 셋째는 미덕과 공동선을 키우는 것을 정의로 보는 아리스토텔레스의 관점입니다. 샌델은 세 번째 관점처럼 무엇이 좋은 삶인지에 대한 논의 없이는 정의를 말하기 어렵다고 주장합니다.
+Q: (English) Which approach to justice do you agree with most, and why?
+A: (English) I partly agree with Rawls. He says that we should design rules as if we did not know our own position in society, behind a "veil of ignorance." I think AI systems should also be designed this way, so that they are fair to everyone, not only to the people who design them.
+
+# [3학년 영어] Hamlet (William Shakespeare)
+S: Prince Hamlet of Denmark learns from his father's ghost that his uncle Claudius murdered the king, married his mother Gertrude, and took the throne. Hamlet pretends to be mad and uses a play ("The Mousetrap") to confirm Claudius's guilt, but he hesitates to take revenge. He accidentally kills Polonius, Ophelia goes mad and drowns, and in a final duel with Laertes, almost everyone dies, including Hamlet, who finally kills Claudius. Famous line: "To be, or not to be." Themes: revenge, indecision, madness, and corruption.
+Q: (English) Why does Hamlet hesitate to take revenge?
+A: (English) He wants to be sure that the ghost is telling the truth, and he thinks deeply about life, death, and morality. His careful thinking is a strength, but because he thinks too long, it leads to tragedy for many people.
+Q: 햄릿이 연극으로 클로디어스의 죄를 확인한 것을 검증의 관점에서 본다면?
+A: 햄릿은 유령의 말만 믿고 행동하지 않고, 연극으로 클로디어스의 반응을 직접 확인해 증거를 얻으려 했습니다. 정보를 그대로 믿지 않고 검증하는 태도라는 점에서 공감했습니다. 다만 검증 후에도 결단하지 못해 비극이 커진 점은, 검증과 행동의 균형도 중요하다는 것을 보여 줍니다.
+
+# [3학년 영어] Surely You're Joking, Mr. Feynman! (Richard Feynman)
+S: A collection of funny and surprising stories from the life of Nobel Prize-winning physicist Richard Feynman, told to Ralph Leighton. Feynman fixes radios as a boy, picks locks and cracks safes at Los Alamos during the Manhattan Project, learns to play bongo drums and draw, and criticizes Brazilian physics education for memorizing without understanding. In the final chapter, "Cargo Cult Science," he warns that scientists must be absolutely honest, and that "the first principle is that you must not fool yourself."
+Q: (English) What is "Cargo Cult Science," and why is it dangerous?
+A: (English) It is science that looks like real science on the outside but does not follow the honest method inside. Like people who built fake runways hoping planes would land, some researchers copy the form but not the substance. Feynman says the first principle is not to fool yourself, which means you must report results that disagree with your idea, too.
+Q: 파인만이 브라질 물리 교육을 비판한 이유와 본인의 경험을 연결해 보세요.
+A: 학생들이 공식과 정의는 외웠지만 그것이 실제 현상에 어떻게 적용되는지 몰랐기 때문입니다. 이해 없이 외운 지식은 쓸 수 없다는 것입니다. 저도 소수 정리를 외우는 데서 멈추지 않고 직접 데이터를 계산하고 식을 세워 보면서 그 의미를 이해할 수 있었습니다. 그리고 과적합이라는 결과도 숨기지 않고 보고서에 적었는데, 그것이 파인만이 말한 '자신을 속이지 않는 것'이라고 생각합니다.

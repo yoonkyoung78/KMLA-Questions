@@ -31,6 +31,9 @@ main{padding:12px 12px 90px;max-width:820px;margin:0 auto}
 .banner button{color:var(--accent);font-weight:700;margin-right:10px}
 .note{background:var(--accent-soft);border-radius:12px;padding:10px 12px;font-size:14px;color:#21374d;margin-bottom:10px}
 .note summary{font-weight:700;cursor:pointer}
+.secnote{background:#fff8e6;color:#3d3220;border:1px solid #f0dfb4;line-height:1.6}
+.secnote .nt{margin-top:6px;white-space:pre-wrap}
+#tArea{width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:10px;border:1px solid #ccd;min-height:160px}
 .filters{display:flex;gap:6px;margin:4px 0 12px;flex-wrap:wrap;align-items:center}
 .chip{padding:6px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;color:var(--sub)}
 .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -132,7 +135,7 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
 <div class="modal" id="mText"><div class="sheet">
   <h3 id="tTitle"></h3>
   <p class="hint" id="tHint"></p>
-  <input type="text" id="tInput">
+  <input type="text" id="tInput"><textarea id="tArea" class="hidden"></textarea>
   <div class="row"><button class="btn danger hidden" id="tDel">삭제</button><button class="btn" id="tCancel">취소</button><button class="btn primary" id="tOk">확인</button></div>
 </div></div>
 
@@ -212,6 +215,8 @@ async function boot(){
     const dmap={};allItems(DEFAULT).forEach(x=>dmap[x.it.id]=x.it);let filled=0;
     allItems().forEach(x=>{const d=dmap[x.it.id];if(!d)return;if(d.a&&!x.it.a){x.it.a=d.a;filled++}
       if(d.fa&&!(x.it.fa||[]).some(Boolean)&&JSON.stringify(d.f)===JSON.stringify(x.it.f)){x.it.fa=d.fa.slice();filled++}});
+    DEFAULT.tabs.forEach(dt=>{const t=data.tabs.find(x=>x.id===dt.id);if(!t)return;
+      dt.sections.forEach(ds=>{if(!ds.note)return;const s=t.sections.find(x=>x.title===ds.title);if(s&&s.note===undefined){s.note=ds.note;filled++}})});
     if(filled)saveData();
   }
   const prevBase=store.get(K.base,null);
@@ -231,7 +236,7 @@ function mergeDefaults(){
     if(dt.note)t.note=dt.note;
     dt.sections.forEach(ds=>{
       let s=t.sections.find(x=>x.title===ds.title);
-      if(!s){s={title:ds.title,items:[]};t.sections.push(s)}
+      if(!s){s={title:ds.title,note:ds.note||'',items:[]};t.sections.push(s)}else if(ds.note&&!s.note)s.note=ds.note;
       ds.items.forEach(it=>{if(!have.has(it.id)){s.items.push(clone(it));added++}});
     });
   });
@@ -279,7 +284,8 @@ function render(){
   if(query){
     const ql=query.toLowerCase();
     const hits=allItems().filter(x=>passes(x.it)&&[x.it.q,x.it.tip,x.it.a||'',(x.it.f||[]).join(' '),(x.it.fa||[]).join(' '),answers[x.it.id]||''].join(' ').toLowerCase().includes(ql));
-    h+=filtersHTML(hits.length);
+    const nh=[];data.tabs.forEach(t=>t.sections.forEach(s=>{if(s.note&&(s.title+' '+s.note).toLowerCase().includes(ql))nh.push(`<details class="note secnote" open><summary>📖 ${esc(s.title)} <span style="font-weight:400;opacity:.7">· ${esc(t.title)}</span></summary><div class="nt">${esc(s.note)}</div></details>`)}));
+    h+=filtersHTML(hits.length)+nh.join('');
     h+=hits.length?hits.map((x,i)=>cardHTML(x.it,'Q'+(i+1),x.t.title)).join(''):`<div class="empty">'${esc(query)}' 검색 결과가 없습니다.</div>`;
     m.innerHTML=h;return;
   }
@@ -289,7 +295,8 @@ function render(){
   t.sections.forEach((s,si)=>{
     const items=s.items.map((it,ii)=>({it,ii,num:++num})).filter(x=>passes(x.it));n+=items.length;
     if(!items.length&&!editMode)return;
-    secs.push(`<section class="sec" data-si="${si}"><div class="sechead"><h2>${esc(s.title)}</h2>${editMode?`<button class="mini" data-act="renameSec">✎</button>`:''}</div>
+    secs.push(`<section class="sec" data-si="${si}"><div class="sechead"><h2>${esc(s.title)}</h2>${editMode?`<button class="mini" data-act="renameSec">✎</button><button class="mini" data-act="editNote">📖 요약</button>`:''}</div>
+      ${s.note?`<details class="note secnote" ${store.get('mi_sn_'+t.id+'_'+si,true)?'open':''} data-snote="${esc(t.id)}_${si}"><summary>📖 요약 노트</summary><div class="nt">${esc(s.note)}</div></details>`:''}
       ${items.map(x=>cardHTML(x.it,'Q'+x.num)).join('')}
       ${editMode?`<button class="add" data-act="addQ">＋ 이 섹션에 질문 추가</button>`:''}</section>`);
   });
@@ -308,7 +315,7 @@ $('#bEdit').onclick=()=>{editMode=!editMode;$('#bEdit').classList.toggle('on',ed
 $('#bMenu').onclick=()=>openModal('#mMenu');
 $('#bPractice').onclick=()=>startPractice('tab');
 
-$('#main').addEventListener('toggle',e=>{const d=e.target.closest('details[data-note]');if(d)store.set('mi_note_'+d.dataset.note,d.open)},true);
+$('#main').addEventListener('toggle',e=>{const d=e.target.closest('details[data-note]');if(d)store.set('mi_note_'+d.dataset.note,d.open);const n=e.target.closest('details[data-snote]');if(n)store.set('mi_sn_'+n.dataset.snote,n.open)},true);
 $('#main').addEventListener('click',e=>{
   const f=e.target.closest('[data-filter]');if(f){filter=f.dataset.filter;render();return}
   const b=e.target.closest('[data-act]');if(!b)return;
@@ -325,6 +332,7 @@ $('#main').addEventListener('click',e=>{
   if(act==='up'||act==='down'){const x=findItem(id);const arr=x.s.items;const j=x.ii+(act==='up'?-1:1);if(j<0||j>=arr.length)return;[arr[x.ii],arr[j]]=[arr[j],arr[x.ii]];saveData();render();return}
   if(act==='addQ'){openEdit(null,+sec.dataset.si);return}
   if(act==='addSec'){askText('새 섹션','섹션 이름을 입력하세요','',v=>{data.tabs[cur].sections.push({title:v,items:[]});saveData();render()});return}
+  if(act==='editNote'){const s=data.tabs[cur].sections[+sec.dataset.si];askText('요약 노트','이 섹션 위에 보이는 요약입니다. 비우면 요약이 사라집니다.',s.note||'',v=>{s.note=v;saveData();render()},null,true);return}
   if(act==='renameSec'){const si=+sec.dataset.si;const s=data.tabs[cur].sections[si];askText('섹션 이름 바꾸기','삭제하면 이 섹션의 질문도 모두 지워집니다.',s.title,v=>{s.title=v;saveData();render()},()=>ask('이 섹션과 안의 질문 '+s.items.length+'개를 삭제할까요?',()=>{data.tabs[cur].sections.splice(si,1);saveData();render()}));return}
 });
 let saveTimer=null;
@@ -366,11 +374,13 @@ $('#eSave').onclick=()=>{
 $('#eDel').onclick=()=>ask('이 질문을 삭제할까요?',()=>{const x=findItem(editing.id);x.s.items.splice(x.ii,1);saveData();closeModal('#mEdit');render();toast('삭제했습니다')});
 
 let textCb=null,textDel=null;
-function askText(title,hint,val,cb,onDel){
-  $('#tTitle').textContent=title;$('#tHint').textContent=hint||'';$('#tInput').value=val||'';textCb=cb;textDel=onDel||null;
-  $('#tDel').classList.toggle('hidden',!onDel);openModal('#mText');setTimeout(()=>$('#tInput').focus(),50);
+let textMulti=false;
+function askText(title,hint,val,cb,onDel,multi){
+  textMulti=!!multi;$('#tInput').classList.toggle('hidden',textMulti);$('#tArea').classList.toggle('hidden',!textMulti);
+  $('#tTitle').textContent=title;$('#tHint').textContent=hint||'';$(textMulti?'#tArea':'#tInput').value=val||'';textCb=cb;textDel=onDel||null;
+  $('#tDel').classList.toggle('hidden',!onDel);openModal('#mText');setTimeout(()=>$(textMulti?'#tArea':'#tInput').focus(),50);
 }
-$('#tOk').onclick=()=>{const v=$('#tInput').value.trim();if(!v){toast('이름을 입력하세요');return}closeModal('#mText');textCb&&textCb(v)};
+$('#tOk').onclick=()=>{const v=$(textMulti?'#tArea':'#tInput').value.trim();if(!v&&!textMulti){toast('이름을 입력하세요');return}closeModal('#mText');textCb&&textCb(v)};
 $('#tCancel').onclick=()=>closeModal('#mText');
 $('#tDel').onclick=()=>{closeModal('#mText');textDel&&textDel()};
 

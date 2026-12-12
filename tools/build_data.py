@@ -10,6 +10,7 @@ for f in sorted(glob.glob(os.path.join(src, '*.txt'))):
             tid, title = [x.strip() for x in line[2:].split('|')]
             tab = {'id': tid, 'title': title, 'note': '', 'sections': []}; tabs.append(tab)
         elif line.startswith('N:'): tab['note'] = line[2:].strip()
+        elif line.startswith('S:'): sec['note'] = line[2:].strip()
         elif line.startswith('# '):
             sec = {'title': line[2:].strip(), 'items': []}; tab['sections'].append(sec)
         elif line.startswith('Q:'):
