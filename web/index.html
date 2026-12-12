@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>민사고 면접 질문</title>
-<meta name="claude:search" content="민사고(민족사관고) 입학 면접 대비용 질문 은행 웹앱. 자기소개서·세특·행특·도서·동아리 및 AI 시사 주제별 탭에 질문, 꼬리질문, 답변 포인트, 모범답안이 있다. 질문을 고치고 내 답변을 적고, 무작위 연습 모드로 꼬리질문을 하나씩 열어 볼 수 있다. 플래시카드형 면접 연습 도구.">
+<meta name="claude:search" content="민사고(민족사관고) 입학 면접 대비용 질문 은행 웹앱. 자기소개서·세특·행특·도서·동아리 및 AI 시사 주제별 탭에 질문, 꼬리질문, 답변 포인트, 모범답안이 있다. 질문을 고치고 내 답변을 적고, 무작위 연습 모드로 꼬리질문을 하나씩 열어 볼 수 있다. 플래시카드형 면접 연습 도구. 음성으로 질문을 읽고 답을 받아 적는 20분 모의면접과 60점 만점 자동 평가 기능도 있다.">
 <style>
 :root{
   --bg:#f6f4ef; --card:#fff; --ink:#1d1d1f; --sub:#6b6b70; --line:#e4e0d6;
@@ -106,12 +106,92 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
 .toast.show{opacity:.92}
 .fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;background:var(--accent);color:#fff;border-radius:999px;padding:13px 18px;font-weight:800;box-shadow:0 6px 18px rgba(31,78,121,.35)}
 .empty{text-align:center;color:var(--sub);padding:40px 0}
+/* mock interview */
+#mock{position:fixed;inset:0;z-index:60;display:none;flex-direction:column}
+#mock.show{display:flex}
+.mkview{flex:1;display:flex;flex-direction:column;min-height:0;padding:16px 18px calc(18px + env(safe-area-inset-bottom))}
+#mkSetup,#mkRun{background:#10233a;color:#fff}
+#mkReport{background:var(--bg);color:var(--ink);padding:0}
+.mkx{color:#fff;font-size:22px;margin-left:10px}
+.mkdesc{font-size:14.5px;color:#cfdbe9;line-height:1.6;margin:14px 0 10px}
+.mkflow{list-style:none;padding:0;margin:0 0 14px;counter-reset:f}
+.mkflow li{counter-increment:f;display:flex;gap:10px;align-items:baseline;background:rgba(255,255,255,.07);border-radius:11px;padding:9px 11px;margin-bottom:6px;font-size:14px}
+.mkflow li:before{content:counter(f);flex:none;width:20px;height:20px;border-radius:50%;background:#9cc3ff;color:#10233a;font-weight:800;font-size:12px;display:grid;place-items:center}
+.mkflow li b{flex:none;min-width:84px}
+.mkflow li span{color:#b9c7d8;font-size:13px}
+.mkflow li em{margin-left:auto;font-style:normal;color:#9cc3ff;font-size:12.5px;flex:none}
+.mkopt{display:flex;align-items:center;gap:10px;padding:9px 2px;font-size:15px;border-bottom:1px solid rgba(255,255,255,.08)}
+.mkopt input{width:20px;height:20px;accent-color:#9cc3ff}
+.mkopt small{display:block;color:#9fb0c4;font-size:12px}
+#mkVoiceInfo{color:#b9c7d8;margin:10px 0}
+.mkhist{margin-top:14px}
+.mkhist h4{margin:0 0 6px;font-size:14px;color:#b9c7d8}
+.mkhist button{display:flex;width:100%;justify-content:space-between;background:rgba(255,255,255,.07);border-radius:10px;padding:9px 12px;margin-bottom:5px;font-size:14px;color:#fff}
+.mkhist button b{color:#9cc3ff}
+#mkSteps{display:flex;gap:4px;margin:10px 0 0}
+#mkSteps i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.15)}
+#mkSteps i.done{background:#6f9fd8}
+#mkSteps i.on{background:#fff}
+#mkClock{font-variant-numeric:tabular-nums;font-size:15px;color:#fff}
+#mkClock.late{color:#ffcf6e}
+.mkwho{margin-top:22px;font-size:13px;color:#9cc3ff;font-weight:700}
+#mkQ{font-size:21px;font-weight:700;line-height:1.5;margin:6px 0 12px;min-height:30px}
+#mkQ.blur{filter:blur(7px);user-select:none}
+#mkStatus{font-size:14px;color:#cfdbe9;display:flex;align-items:center;gap:8px;min-height:22px}
+#mkStatus .dot{width:10px;height:10px;border-radius:50%;background:#ff6b6b;animation:mkp 1s infinite}
+@keyframes mkp{50%{opacity:.25}}
+.mkbar{height:6px;border-radius:3px;background:rgba(255,255,255,.12);margin:8px 0 12px;overflow:hidden}
+.mkbar i{display:block;height:100%;width:0;background:#8fd19e;transition:width .25s linear}
+.mkbar i.warn{background:#ffcf6e}
+.mkbar i.over{background:#ff6b6b}
+#mkAns{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.15);min-height:130px;font-size:15.5px}
+#mkAns::placeholder{color:#8ea2b9}
+#mkInt{color:#9fb0c4;font-size:14.5px;min-height:20px;margin-top:4px;font-style:italic}
+.pbtns button:disabled{opacity:.35}
+/* report */
+.rp{max-width:820px;margin:0 auto;padding:14px 14px calc(30px + env(safe-area-inset-bottom));overflow:auto;flex:1;width:100%}
+.rphead{display:flex;align-items:center;gap:8px;position:sticky;top:0;background:var(--accent);color:#fff;padding:12px 14px;z-index:2}
+.rphead h3{margin:0;font-size:17px;flex:1}
+.rphead button{color:#fff;font-size:22px}
+.rpscore{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center;margin-bottom:12px}
+.rpscore .big{font-size:46px;font-weight:800;color:var(--accent);line-height:1.1}
+.rpscore .big small{font-size:20px;color:var(--sub);font-weight:600}
+.rpscore .grade{font-weight:700;margin-top:4px}
+.rpscore .meta{font-size:12.5px;color:var(--sub);margin-top:6px}
+.rpcrit{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.crow{padding:9px 0;border-bottom:1px solid #f0ede5}
+.crow:last-child{border:0}
+.ctop{display:flex;align-items:center;gap:8px}
+.ctop b{flex:1;font-size:14.5px}
+.ctop .v{font-variant-numeric:tabular-nums;font-weight:800;color:var(--accent);min-width:58px;text-align:right}
+.ctop button{width:28px;height:28px;border-radius:8px;background:#f1eee6;font-weight:800}
+.cbar{height:7px;border-radius:4px;background:#eee;margin:6px 0 5px;overflow:hidden}
+.cbar i{display:block;height:100%;background:var(--accent)}
+.cfb{font-size:13px;color:#444;line-height:1.55}
+.cadj{font-size:11.5px;color:var(--star);margin-left:4px}
+.rpsum{background:var(--accent-soft);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.6;margin-bottom:12px}
+.rpsum b{color:var(--accent)}
+.rpq{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:9px}
+.rpq summary{cursor:pointer;list-style:none}
+.rpq summary::-webkit-details-marker{display:none}
+.rpq .ph{font-size:11.5px;color:#fff;background:#7a8899;border-radius:6px;padding:1px 6px;margin-right:6px}
+.rpq .ph.fu{background:#5b7fb0}.rpq .ph.pr{background:#b3261e}
+.rpq .qq{font-weight:600;margin-top:4px}
+.rpq .st{font-size:12px;color:var(--sub);margin-top:4px}
+.rpq .my{background:#fffdf8;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:14.5px;white-space:pre-wrap}
+.rpq .kw{font-size:12.5px;margin-top:6px;color:#444}
+.rpq .kw span{display:inline-block;border-radius:6px;padding:0 5px;margin:2px 2px 0 0}
+.rpq .kw .h{background:#e6f2e7;color:var(--ok)}
+.rpq .kw .m{background:#fbe9e7;color:var(--danger)}
+.rpbtns{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.rpbtns .btn{flex:1 1 40%}
 </style>
 </head>
 <body>
 <header>
   <div class="toprow">
     <h1>민사고 면접 질문</h1>
+    <button class="iconbtn" id="bMock" aria-label="20분 모의면접">🎤</button>
     <button class="iconbtn" id="bSearch" aria-label="검색">🔍</button>
     <button class="iconbtn" id="bEdit" aria-label="편집 모드">✏️</button>
     <button class="iconbtn" id="bMenu" aria-label="메뉴">☰</button>
@@ -141,6 +221,7 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
 
 <div class="modal" id="mMenu"><div class="sheet">
   <h3>메뉴</h3>
+  <button class="menuitem" data-act="mock">🎤 20분 모의면접 (음성 · 60점 평가)</button>
   <button class="menuitem" data-act="practiceAll">▶ 전체 탭에서 무작위 연습</button>
   <button class="menuitem" data-act="practiceStar">★ 즐겨찾기만 연습</button>
   <button class="menuitem" data-act="export">⤴ 백업 내보내기 (질문 + 내 답변)</button>
@@ -181,6 +262,43 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
     <button id="pShowAns">내 답변</button>
     <button id="pShowModel">모범답안</button>
     <button id="pNext" class="main">다음 질문 →</button>
+  </div>
+</div>
+<div id="mock">
+  <div id="mkSetup" class="mkview">
+    <div class="ptop"><b style="color:#fff;font-size:16px">🎤 20분 모의면접</b><span class="sp"></span><button class="mkx" data-mk="close" aria-label="닫기">✕</button></div>
+    <div class="pbody">
+      <p class="mkdesc">면접관이 질문을 소리 내어 읽고, 마이크로 답하면 말한 내용이 글로 받아 적힙니다. 질문은 무작위로 섞지 않고 실제 면접처럼 <b>도입 → 자소서 심층 → 학업 → 공동체 → 시사 → 마무리</b> 순서로 이어지게 뽑으며, 매번 다른 질문이 나옵니다. 답변이 길어지면 꼬리질문을 줄이고, 시간이 남으면 추가 질문을 합니다.</p>
+      <ol class="mkflow" id="mkFlow"></ol>
+      <label class="mkopt"><input type="checkbox" id="mkOptTts"><span>면접관 음성으로 질문 듣기<small>휴대폰 소리를 켜 두세요</small></span></label>
+      <label class="mkopt"><input type="checkbox" id="mkOptStt"><span>음성으로 답변하기 (마이크)<small>끄면 답변을 직접 입력합니다</small></span></label>
+      <label class="mkopt"><input type="checkbox" id="mkOptShow"><span>질문을 글자로도 보여 주기<small>끄면 실제 면접처럼 듣기만 합니다(필요할 때 눌러서 보기)</small></span></label>
+      <div id="mkVoiceInfo" class="hint"></div>
+      <div class="mkhist" id="mkHist"></div>
+    </div>
+    <div class="pbtns"><button class="main" data-mk="start">면접 시작</button></div>
+  </div>
+  <div id="mkRun" class="mkview hidden">
+    <div class="ptop"><span id="mkPhase"></span><span class="sp"></span><span id="mkClock">00:00 / 20:00</span><button class="mkx" data-mk="quit" aria-label="면접 끝내기">✕</button></div>
+    <div id="mkSteps"></div>
+    <div class="pbody">
+      <div class="mkwho">면접관 · <span id="mkQn"></span></div>
+      <div id="mkQ"></div>
+      <div id="mkStatus"></div>
+      <div class="mkbar"><i id="mkBarFill"></i></div>
+      <textarea id="mkAns" placeholder="말하면 여기에 받아 적힙니다. 직접 입력하거나 고칠 수도 있어요."></textarea>
+      <div id="mkInt"></div>
+    </div>
+    <div class="pbtns">
+      <button data-mk="replay" id="mkReplay">다시 듣기</button>
+      <button data-mk="pause" id="mkPause">일시정지</button>
+      <button data-mk="skip" id="mkSkip">건너뛰기</button>
+      <button class="main" data-mk="done" id="mkDone">답변 완료</button>
+    </div>
+  </div>
+  <div id="mkReport" class="mkview hidden">
+    <div class="rphead"><h3>모의면접 결과</h3><button data-mk="close" aria-label="닫기">✕</button></div>
+    <div class="rp" id="mkRp"></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -386,6 +504,7 @@ $('#tDel').onclick=()=>{closeModal('#mText');textDel&&textDel()};
 
 $('#mMenu').addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const act=b.dataset.act;closeModal('#mMenu');
+  if(act==='mock')openMock();
   if(act==='practiceAll')startPractice('all');
   if(act==='practiceStar')startPractice('star');
   if(act==='export')doExport();
@@ -460,9 +579,402 @@ $('#pNext').onclick=nextQ;
 function closePractice(){$('#practice').classList.remove('show');clearInterval(pTimer);const i=openStack.lastIndexOf('#practice');if(i>=0)openStack.splice(i,1)}
 $('#pclose').onclick=closePractice;
 
+/* ===== 20분 모의면접 ===== */
+const MK={hist:'mi_mock_v1',used:'mi_mockused_v1',opt:'mi_mockopt_v1'};
+const MOCK_TOTAL=1200;
+const PHASES=['도입','자소서 심층','학업 역량','인성·공동체','시사·사고력','마무리'];
+const PH_INFO=[['자기소개, 지원 동기','약 3분'],['소수 탐구 → 압박 → AI 법률 검증','약 6분'],['세특 수업, 독서','약 3분'],['공동체 경험, 무감독 시험','약 3분'],['AI 이슈, 함정 질문','약 3분'],['마지막 할 말','약 1분']];
+const FIXED={
+  intro:{q:'먼저 1분 동안 자기소개를 해 주세요.',tip:'키워드 하나 → 그 키워드를 보여 주는 경험 하나 → 민사고에서 이어 갈 계획. 60초 이내.',
+    a:"안녕하세요. 저는 '검증하는 개발자'가 되고 싶은 [이름]입니다. 소수의 분포가 궁금해 파이썬과 기호 회귀로 소수의 개수를 나타내는 식을 직접 찾아보았고, 과적합이라는 실패를 겪으며 결과를 끝까지 확인하는 태도를 배웠습니다. 또 AI가 법조문을 틀리게 알려 주는 문제를 보고 AI의 답을 원문과 대조하는 프로그램을 만들고 있습니다. 민사고에서는 수학과 정보 과학을 깊이 공부하면서, 친구들과 AI를 책임 있게 쓰는 방법을 함께 고민하고 싶습니다.",
+    ref:'검증 개발자 소수 수학 파이썬 기호 회귀 과적합 실패 AI 법조문 원문 대조 프로그램 민사고 공부 책임'},
+  motive:{q:'민사고에 지원한 이유는 무엇인가요? 다른 학교가 아니라 꼭 민사고여야 하는 이유도 말해 주세요.',tip:'학교의 특징(자기주도 탐구, 기숙사 공동체, 무감독 시험 같은 명예 제도) 중 1~2개를 내 경험과 연결하고, 거기서 무엇을 하겠다는 것까지 말하기.',
+    a:"제가 지금까지 해 온 공부는 궁금한 것을 스스로 끝까지 파고드는 방식이었습니다. 소수 탐구도 누가 시킨 것이 아니라 제가 시작했습니다. 민사고는 학생이 스스로 주제를 정해 깊이 탐구할 수 있고, 기숙사에서 다양한 친구들과 생활하며 서로 배울 수 있는 학교라서 저에게 꼭 맞는다고 생각했습니다. 특히 무감독 시험처럼 학생을 믿고 책임을 맡기는 문화 속에서, AI 시대에 정직하게 공부하는 법을 직접 실천해 보고 싶습니다. [빈칸: 민사고에서 해 보고 싶은 구체적인 활동이나 수업]",
+    ref:'스스로 탐구 자기주도 기숙사 공동체 친구 무감독 시험 명예 책임 정직 AI 소수 민사고'},
+  closing:{q:'수고했습니다. 마지막으로 하고 싶은 말이 있으면 해 주세요.',tip:'15~30초. 오늘 답변의 핵심 키워드 하나로 마무리하고 감사 인사. 새로운 이야기는 꺼내지 않기.',
+    a:'오늘 면접을 준비하며 제가 왜 검증하는 개발자가 되고 싶은지 다시 정리할 수 있었습니다. 민사고에서 그 질문을 더 깊이 파고들고 싶습니다. 들어 주셔서 감사합니다.',ref:''}
+};
+const SLOTS=[
+  {ph:0,kind:'intro',fixed:'intro',limit:60,say:'안녕하세요. 지금부터 민족사관고등학교 입학 면접을 시작하겠습니다. 긴장 풀고 편하게 답해 주세요.'},
+  {ph:0,kind:'main',fixed:'motive',limit:90},
+  {ph:1,kind:'main',pools:[['jasoseo',[1,2]]],limit:90,say:'좋습니다. 자기소개서를 잘 읽어 보았는데요, 소수 탐구 이야기부터 조금 더 자세히 들어 볼게요.'},
+  {ph:1,kind:'main',pools:[['jasoseo',[3,4]]],limit:90,fu:1},
+  {ph:1,kind:'pressure',pools:[['pressure',[1,2]]],limit:60,opt:true,lead:'잠깐만요, 하나 짚고 넘어가죠.'},
+  {ph:1,kind:'main',pools:[['jasoseo',[9]]],limit:90,fu:1,say:'이번에는 4번 문항, AI 법률 검증 프로그램 이야기를 해 보죠.'},
+  {ph:2,kind:'main',pools:[['seteuk',[4,5]]],limit:90,fu:.5,say:'학교 수업 이야기로 넘어가겠습니다.'},
+  {ph:2,kind:'main',pools:[['books',[2,3,4,5]]],limit:90,opt:true,say:'독서 목록도 살펴봤습니다.'},
+  {ph:3,kind:'main',pools:[['jasoseo',[6]],['haengteuk',[1,3]],['club',[3]]],limit:90,fu:1,say:'민사고는 모두가 기숙사에서 함께 생활하는 학교입니다. 그래서 공동체 생활에 대해서도 묻고 싶어요.'},
+  {ph:3,kind:'main',pools:[['honor',[1,2,3]]],limit:90},
+  {ph:4,kind:'main',pools:[['ai_cheating',null],['riemann',null]],limit:90,fu:1,say:'요즘 이슈에 대한 생각도 들어 보겠습니다.'},
+  {ph:4,kind:'pressure',pools:[['pressure',[3]]],limit:60,opt:true},
+  {ph:5,kind:'closing',fixed:'closing',limit:30}
+];
+const BONUS=[{pools:[['booknotes',null]],book:true,say:'시간이 조금 남아서 독서 목록에 있는 책을 하나 더 물어볼게요.'},
+  {pools:[['riemann',null],['haengteuk',[3]],['pressure',[4]],['club',[1,4]]],say:'하나만 더 묻겠습니다.'}];
+const EXP={intro:70,main:85,pressure:60,closing:40,fu:55};
+const ACKS=['네, 잘 들었습니다.','알겠습니다.','좋습니다.','네.','그렇군요.'];
+const FU_LEADS=['그렇다면,','조금 더 묻겠습니다.','방금 답변과 관련해서요,','그 부분을 조금 더 들어 볼게요.'];
+const IDEAL={intro:[40,65],main:[35,90],fu:[20,60],pressure:[15,60],closing:[10,30]};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const clamp=v=>Math.max(0,Math.min(10,v));
+const fmtT=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+
+/* --- 음성: 앱이면 안드로이드 기본 음성, 브라우저면 Web Speech API --- */
+const Voice=(()=>{
+  const nat=!!(window.Android&&Android.speak&&Android.listen);
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  let ttsDone=null,onUpd=null,onErr=null,rec=null,want=false,koVoice=null;
+  function pickVoice(){try{const vs=speechSynthesis.getVoices();koVoice=vs.find(v=>/^ko/i.test(v.lang))||null}catch(e){}}
+  if(!nat&&window.speechSynthesis){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
+  window.__ttsDone=()=>{const f=ttsDone;ttsDone=null;f&&f()};
+  window.__sttPartial=t=>{onUpd&&onUpd('',t)};
+  window.__sttFinal=t=>{onUpd&&onUpd(t,'')};
+  window.__sttError=e=>{want=false;onErr&&onErr(String(e))};
+  function info(){
+    if(nat){try{return JSON.parse(Android.voiceInfo())}catch(e){return{tts:true,stt:true}}}
+    return{tts:!!window.speechSynthesis,stt:!!SR};
+  }
+  function speak(text){return new Promise(res=>{
+    let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(to);res()};
+    const to=setTimeout(fin,5000+text.length*220);
+    if(nat){ttsDone=fin;try{Android.speak(text)}catch(e){fin()}return}
+    if(!window.speechSynthesis){fin();return}
+    try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';if(koVoice)u.voice=koVoice;u.rate=1.02;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u)}catch(e){fin()}
+  })}
+  function stopSpeak(){const f=ttsDone;ttsDone=null;if(nat){try{Android.stopSpeak()}catch(e){}}else if(window.speechSynthesis){try{speechSynthesis.cancel()}catch(e){}}f&&f()}
+  function listen(upd,err){
+    onUpd=upd;onErr=err;want=true;
+    if(nat){try{Android.listen()}catch(e){err('bridge')}return}
+    if(!SR){err('unsupported');return}
+    rec=new SR();rec.lang='ko-KR';rec.continuous=true;rec.interimResults=true;
+    rec.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)upd(r[0].transcript,'');else interim+=r[0].transcript}upd('',interim)};
+    rec.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;want=false;err(e.error)};
+    rec.onend=()=>{if(want){try{rec.start()}catch(e){}}};
+    try{rec.start()}catch(e){err('start')}
+  }
+  function stopListen(){want=false;onUpd=null;if(nat){try{Android.stopListen()}catch(e){}}else if(rec){try{rec.onend=null;rec.stop()}catch(e){}rec=null}}
+  return{info,speak,stopSpeak,listen,stopListen,nat};
+})();
+
+/* --- 질문 고르기 --- */
+let M=null;
+const mkOpt=Object.assign({tts:true,stt:true,show:true},store.get(MK.opt,{}));
+function okQ(it){const q=(it.q||'').trim();return q&&!/^\(/.test(q)&&!/영어로|\(English\)|in English|칠판|써 보세요|그려 보세요|화면/i.test(q)}
+function pickItem(pools){
+  const used=store.get(MK.used,{});const c=[];
+  pools.forEach(([tid,secs])=>{const t=data.tabs.find(x=>x.id===tid);if(!t)return;
+    const idx=secs||t.sections.map((_,i)=>i+1);
+    idx.forEach(si=>{const s=t.sections[si-1];if(!s)return;s.items.forEach(it=>{if(okQ(it)&&!M.usedNow.has(it.id))c.push({it,t,s,w:1/(1+(used[it.id]||0)*2)})})});
+    if(!c.length)t.sections.forEach(s=>s.items.forEach(it=>{if(okQ(it)&&!M.usedNow.has(it.id))c.push({it,t,s,w:.3})}));
+  });
+  if(!c.length)return null;
+  let r=Math.random()*c.reduce((a,x)=>a+x.w,0);for(const x of c){r-=x.w;if(r<=0)return x}return c[c.length-1];
+}
+function resolveSlot(sl){
+  if(sl.fixed){const f=FIXED[sl.fixed];return{q:f.q,tip:f.tip,model:f.a,ref:f.ref,id:'',it:null,ph:sl.ph,kind:sl.kind,limit:sl.limit}}
+  const x=pickItem(sl.pools);if(!x)return null;M.usedNow.add(x.it.id);
+  let q=x.it.q,ref=(x.it.a||'')+' '+(x.it.tip||'');
+  if(sl.book){const title=x.s.title.replace(/^\[[^\]]*\]\s*/,'').replace(/\s*\([^)]*\)\s*$/,'').replace(/\s*—.*$/,'');q=`『${title}』에 대해 묻겠습니다. ${q}`;ref+=' '+(x.s.note||'')}
+  return{q,tip:x.it.tip||'',model:x.it.a||'',ref,id:x.it.id,it:x.it,tab:x.t.title,ph:sl.ph,kind:sl.kind,limit:sl.limit};
+}
+const remain=()=>MOCK_TOTAL-M.elapsed;
+function reserveAfter(i){let s=0;for(let j=i+1;j<M.plan.length;j++){const sl=M.plan[j];if(!sl.opt)s+=EXP[sl.kind]}return s}
+
+/* --- 진행 --- */
+function openMock(){
+  renderSetup();$('#mkSetup').classList.remove('hidden');$('#mkRun').classList.add('hidden');$('#mkReport').classList.add('hidden');
+  $('#mock').classList.add('show');openStack.push('#mock');
+  setTimeout(renderVoiceInfo,800);
+}
+function closeMock(){
+  if(M){M.run++;clearInterval(M.timer);Voice.stopListen();Voice.stopSpeak()}M=null;
+  $('#mock').classList.remove('show');const i=openStack.lastIndexOf('#mock');if(i>=0)openStack.splice(i,1);
+}
+function renderVoiceInfo(){
+  const v=Voice.info();
+  $('#mkVoiceInfo').textContent=`이 기기: 질문 읽어 주기 ${v.tts?'가능':'불가(글자로만 표시)'} · 음성 인식 ${v.stt?'가능':'불가(직접 입력)'}`+(Voice.nat?' · 앱 기본 음성 사용':'');
+  return v;
+}
+function renderSetup(){
+  $('#mkFlow').innerHTML=PHASES.map((p,i)=>`<li><b>${p}</b><span>${PH_INFO[i][0]}</span><em>${PH_INFO[i][1]}</em></li>`).join('');
+  $('#mkOptTts').checked=mkOpt.tts;$('#mkOptStt').checked=mkOpt.stt;$('#mkOptShow').checked=mkOpt.show;
+  renderVoiceInfo();
+  const h=store.get(MK.hist,[]);
+  $('#mkHist').innerHTML=h.length?'<h4>지난 결과</h4>'+h.map((r,i)=>`<button data-mk="hist" data-i="${i}"><span>${esc(r.date)} · 질문 ${r.items.length}개</span><b>${totalOf(r).toFixed(1)} / 60</b></button>`).join(''):'';
+}
+function startMock(){
+  mkOpt.tts=$('#mkOptTts').checked;mkOpt.stt=$('#mkOptStt').checked;mkOpt.show=$('#mkOptShow').checked;store.set(MK.opt,mkOpt);
+  const v=Voice.info();
+  M={run:1,plan:SLOTS.map(s=>({...s})),si:0,items:[],elapsed:0,paused:false,last:Date.now(),usedNow:new Set(),bonus:0,
+     tts:mkOpt.tts&&v.tts,stt:mkOpt.stt&&v.stt,cur:null,phase:'idle',resolve:null,ansT:0};
+  $('#mkSetup').classList.add('hidden');$('#mkRun').classList.remove('hidden');
+  $('#mkSteps').innerHTML=PHASES.map(()=>'<i></i>').join('');
+  M.timer=setInterval(mkTick,250);
+  runMock(M.run);
+}
+function mkTick(){
+  if(!M)return;const now=Date.now(),dt=(now-M.last)/1000;M.last=now;if(M.paused)return;
+  M.elapsed+=dt;
+  const c=$('#mkClock');c.textContent=fmtT(M.elapsed)+' / 20:00';c.classList.toggle('late',M.elapsed>MOCK_TOTAL);
+  if(M.phase==='answer'&&M.cur){
+    M.ansT+=dt;const r=M.cur,lim=r.limit,left=lim-M.ansT;
+    const b=$('#mkBarFill');b.style.width=Math.min(100,M.ansT/lim*100)+'%';b.classList.toggle('warn',left<=10&&left>0);b.classList.toggle('over',left<=0);
+    setStatus('answer',left);
+    if(left<=0)finishAnswer('cut');
+  }
+}
+function setPhaseUI(ph){
+  $('#mkPhase').textContent=PHASES[ph];
+  [...$('#mkSteps').children].forEach((el,i)=>{el.className=i<ph?'done':i===ph?'on':''});
+}
+function setStatus(kind,left){
+  const s=$('#mkStatus');
+  if(kind==='speak')s.innerHTML='🔊 면접관이 질문하는 중…';
+  else if(kind==='paused')s.innerHTML='⏸ 일시정지됨 · 다시 누르면 이어서 답합니다';
+  else if(kind==='answer')s.innerHTML=(M.stt&&M.listening?'<span class="dot"></span> 듣는 중 · ':'✍ 답변을 입력하세요 · ')+'남은 시간 '+fmtT(left);
+  else s.textContent=kind||'';
+}
+function setBtns(answering){['#mkReplay','#mkPause','#mkSkip','#mkDone'].forEach(id=>$(id).disabled=!answering)}
+async function runMock(run){
+  for(M.si=0;M.si<M.plan.length;M.si++){
+    if(!M||run!==M.run)return;
+    let sl=M.plan[M.si];
+    if(sl.kind==='closing'&&remain()>170&&M.bonus<2){const b=BONUS[M.bonus++];M.plan.splice(M.si,0,{ph:4,kind:'main',limit:90,...b});sl=M.plan[M.si]}
+    if(sl.kind!=='closing'){
+      const room=remain()-reserveAfter(M.si);
+      if(room<45)continue;
+      if(sl.opt&&room<EXP[sl.kind])continue;
+    }
+    const q=resolveSlot(sl);if(!q)continue;
+    q.limit=Math.round(Math.min(sl.limit,Math.max(sl.kind==='closing'?20:40,remain()-reserveAfter(M.si)-15)));
+    let pre=sl.say||'';
+    if(!pre&&M.items.length&&sl.kind!=='pressure')pre=rnd(ACKS);
+    if(sl.lead)pre=(pre?pre+' ':'')+sl.lead;
+    await askQ(q,pre,run);
+    if(!M||run!==M.run)return;
+    if(q.it&&q.it.f&&q.it.f.length&&sl.fu&&!M.items[M.items.length-1].skipped){
+      const spare=remain()-EXP.fu-reserveAfter(M.si)-10;
+      if(spare>=(sl.fu<1?120:0)){
+        const k=Math.floor(Math.random()*q.it.f.length);const fa=(q.it.fa||[])[k]||'';
+        await askQ({q:q.it.f[k],tip:'',model:fa,ref:fa||q.it.tip||'',id:q.id+'#f'+k,it:null,ph:q.ph,kind:'fu',limit:60,parent:q.q},rnd(FU_LEADS),run);
+        if(!M||run!==M.run)return;
+      }
+    }
+  }
+  if(!M||run!==M.run)return;
+  setBtns(false);$('#mkQ').textContent='이것으로 면접을 마치겠습니다. 수고 많으셨습니다.';$('#mkQ').classList.remove('blur');setStatus('speak');
+  if(M.tts)await Voice.speak('이것으로 면접을 마치겠습니다. 수고 많으셨습니다.');else await sleep(900);
+  if(!M||run!==M.run)return;
+  finishMock();
+}
+async function askQ(q,pre,run){
+  const r={ph:q.ph,phase:PHASES[q.ph],kind:q.kind,q:q.q,id:q.id,tab:q.tab||'',tip:q.tip,model:q.model,ref:q.ref,parent:q.parent||'',limit:q.limit,ans:'',dur:0,speak:0,cut:false,skipped:false,voice:false};
+  M.items.push(r);M.cur=r;M.ansT=0;M.first=0;M.lastSp=0;
+  setPhaseUI(q.ph);
+  $('#mkQn').textContent=`질문 ${M.items.length}`+(q.kind==='fu'?' (꼬리질문)':q.kind==='pressure'?' (압박)':'');
+  const qe=$('#mkQ');qe.textContent=(pre?pre+' ':'')+q.q;qe.classList.toggle('blur',!mkOpt.show);
+  $('#mkAns').value='';$('#mkInt').textContent='';$('#mkBarFill').style.width='0';$('#mkBarFill').className='';
+  setBtns(false);setStatus('speak');M.phase='speak';
+  if(M.tts)await Voice.speak((pre?pre+' ':'')+speakable(q.q));else await sleep(700);
+  if(!M||run!==M.run)return;
+  await new Promise(res=>{M.resolve=res;beginAnswer()});
+  if(!M||run!==M.run)return;
+  if(r.cut&&M.tts){setStatus('speak');await Voice.speak('네, 시간 관계상 다음으로 넘어가겠습니다.')}
+}
+function speakable(s){return s.replace(/[『』「」《》]/g,'').replace(/\s*\([^)]*\)\s*/g,' ').replace(/\//g,' 또는 ')}
+function beginAnswer(){
+  M.phase='answer';setBtns(true);$('#mkPause').textContent='일시정지';
+  if(M.stt)startListen();
+  setStatus('answer',M.cur.limit-M.ansT);
+  if(!M.stt)setTimeout(()=>{try{$('#mkAns').focus()}catch(e){}},50);
+}
+function startListen(){
+  M.listening=true;
+  Voice.listen((fin,interim)=>{
+    if(!M||M.phase!=='answer')return;
+    const now=M.ansT;if(!M.first&&(fin||interim))M.first=now||.01;if(fin||interim)M.lastSp=now;
+    if(fin){const a=$('#mkAns');a.value=(a.value+' '+fin.trim()).trim();M.cur.voice=true;a.scrollTop=a.scrollHeight}
+    $('#mkInt').textContent=interim||'';
+  },err=>{
+    if(!M)return;M.listening=false;
+    if(err==='perm'||err==='not-allowed'||err==='service-not-allowed'||err==='unsupported'||err==='bridge'){M.stt=false;toast('마이크를 쓸 수 없어 직접 입력으로 바꿉니다');}
+    else toast('음성 인식 오류('+err+') · 직접 입력하거나 다시 시도하세요');
+    if(M.phase==='answer')setStatus('answer',M.cur.limit-M.ansT);
+  });
+}
+function finishAnswer(reason){
+  if(!M||M.phase!=='answer')return;
+  M.phase='done';Voice.stopListen();M.listening=false;setBtns(false);
+  const r=M.cur;const pend=$('#mkInt').textContent.trim();
+  r.ans=($('#mkAns').value+(pend?' '+pend:'')).trim();r.dur=Math.round(M.ansT*10)/10;r.cut=reason==='cut';r.skipped=reason==='skip';
+  r.speak=M.first?Math.max(0,M.lastSp-M.first):0;
+  if(r.id&&!r.skipped){const u=store.get(MK.used,{});const base=r.id.split('#')[0];u[base]=(u[base]||0)+1;store.set(MK.used,u)}
+  const f=M.resolve;M.resolve=null;f&&f();
+}
+async function replayQ(){
+  if(!M||M.phase!=='answer')return;
+  M.phase='replay';Voice.stopListen();M.listening=false;setBtns(false);setStatus('speak');
+  const keepT=M.ansT;
+  if(M.tts)await Voice.speak(speakable(M.cur.q));else{$('#mkQ').classList.remove('blur');await sleep(400)}
+  if(!M||M.phase!=='replay')return;
+  M.ansT=keepT;beginAnswer();
+}
+function togglePause(){
+  if(!M)return;
+  if(!M.paused&&M.phase==='answer'){M.paused=true;M.phase='paused';Voice.stopListen();M.listening=false;setStatus('paused');$('#mkPause').textContent='이어서';['#mkReplay','#mkSkip','#mkDone'].forEach(id=>$(id).disabled=true);}
+  else if(M.paused){M.paused=false;M.last=Date.now();beginAnswer()}
+}
+function quitMock(){
+  if(!M)return;
+  const answered=M.items.filter(r=>r.ans).length+(($('#mkAns').value||'').trim()?1:0);
+  if(!answered){ask('면접을 끝낼까요? 아직 답변한 질문이 없어 평가하지 않습니다.',closeMock);return}
+  ask('면접을 여기서 끝내고 지금까지의 답변으로 평가할까요?',()=>{
+    if(M.phase==='answer'||M.phase==='paused'||M.phase==='replay'){M.paused=false;M.phase='answer';finishAnswer('quit')}
+    M.run++;Voice.stopSpeak();finishMock();
+  });
+}
+function finishMock(){
+  clearInterval(M.timer);Voice.stopListen();
+  const items=M.items.filter(r=>!(r===M.cur&&M.phase==='speak'));
+  const res={date:new Date().toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}),total:Math.round(M.elapsed),items,adj:[0,0,0,0,0,0],voice:M.stt};
+  evaluate(res);
+  const h=store.get(MK.hist,[]);h.unshift(res);store.set(MK.hist,h.slice(0,15));
+  M.run++;M=null;showReport(0);
+}
+
+/* --- 채점 (6항목 × 10점) --- */
+const SUFFIX=['으로서','으로써','에서는','에게서','이라는','이라고','습니다','입니다','합니다','했습니다','됩니다','이라면','에서','으로','에게','까지','부터','처럼','보다','하고','이나','이며','이고','라는','라고','하는','했던','하면','해서','하여','적인','적으로','들은','들이','들을','들의','하게','했다','한다','은','는','이','가','을','를','에','의','로','와','과','도','만','요','고','며','서','게','다','한','할','된','될','인','죠'];
+const STOP=new Set('생각 있습 있는 없는 것이 것을 것은 수도 저는 제가 저도 그리고 하지만 그래서 때문 이런 그런 어떤 정말 가장 통해 위해 대한 같은 이것 그것 본인 질문 답변 사람 우리 정도 경우 이번 여러 다른 많이 하나 모두 함께 또한 바로 그때 그냥 빈칸 예를 들어 실제 기억 실제로 직접 이렇게 그렇게 무엇 어떻게 왜냐 처음 지금 이후 다시 계속 조금 아주 너무 매우 항상 자신 스스로 뜻입 의미 경험 생각했 생각합 배웠 느꼈 했습 합니 입니 됩니 있었 없었 이라 것입 것이라 점에서 점이 점을 부분 이야기 내용 방법 이유 중요 필요 결과 과정 문제 처럼 대해 관련 정리 예시 선택 실제 사용 가능 이상 이하 하는 했던 보고 않도록 않고 않는 않은 아니라 아닌 만약 만큼 어느 누구'.split(' '));
+function stem(w){w=w.toLowerCase();for(let k=0;k<2;k++){const s=SUFFIX.find(x=>w.length-x.length>=2&&w.endsWith(x));if(!s)break;w=w.slice(0,-s.length)}return w}
+function toks(s){return(String(s||'').replace(/\[[^\]]*\]/g,' ').match(/[가-힣A-Za-z0-9]+/g)||[]).map(stem).filter(w=>w.length>=2&&!STOP.has(w)&&!/^\d+$/.test(w)&&!/(습니|니까|었|았|했|겠|습|니)$/.test(w)&&!/^(것|있|없|하|되|했|됐|그렇|이렇)/.test(w))}
+function keyTerms(ref){const f={};toks(ref).forEach(w=>f[w]=(f[w]||0)+1);return Object.keys(f).sort((a,b)=>(f[b]*2+Math.min(b.length,5))-(f[a]*2+Math.min(a.length,5))).slice(0,10)}
+function hasTerm(ns,t){return ns.includes(t)||(t.length>=3&&ns.includes(t.slice(0,-1)))}
+const FILLER=/(^|\s)(음+|어+|으+|그그+|저기|약간|뭔가|그냥|아무튼|일단|뭐랄까)(?=\s|$|[,.])/g;
+const CONN=['첫째','둘째','셋째','먼저','다음으로','마지막으로','왜냐하면','때문','그래서','따라서','그 결과','결과적으로','결론적으로','정리하면','요약하면','즉','하지만','반면','그러나','예를 들'];
+function analyze(r){
+  const a=r.ans||'',ns=a.replace(/\s/g,'').toLowerCase(),n=ns.length,m={chars:n};
+  const keys=r.ref?keyTerms(r.ref):[];m.hit=keys.filter(k=>hasTerm(ns,k));m.miss=keys.filter(k=>!m.hit.includes(k));
+  m.cov=keys.length>=3?m.hit.length/keys.length:null;
+  const need=r.kind==='closing'?35:(r.kind==='fu'||r.kind==='pressure')?80:140;m.lf=Math.min(1,n/need);
+  m.rel=m.cov==null?null:n?clamp(m.cov/.4*10)*(.5+.5*m.lf):0;
+  const ex=(a.match(/예를 들|예컨대|실제로|직접|당시|그때|처음에|경험|사례/g)||[]).length;
+  const dig=(a.match(/\d+|(한|두|세|네|다섯|여섯|열|백|천)\s?(번|개|명|시간|년|달|주|권|줄|차례|가지)/g)||[]).length;
+  const past=(a.match(/(었|았|했|였)(습니다|어요|고|는데|던|지만)/g)||[]).length;
+  const quote=(a.match(/『|「|"|'/g)||[]).length?1:0;
+  m.spec=n?clamp(2+ex*2+Math.min(3,dig)*1.2+Math.min(4,past)*.8+quote)*m.lf:0;
+  const used=CONN.filter(c=>a.includes(c)).length;
+  const sents=a.split(/(?<=니다|어요|아요|해요|에요|예요|거든요|[.?!])\s+/).filter(s=>s.trim().length>3);
+  const cf=sents.length>=2&&sents[0].replace(/\s/g,'').length<=70?2:0;
+  const wrap=/(정리하면|그래서 저는|결국|앞으로|그렇기 때문에|이런 이유로)/.test(sents.slice(-2).join(' '))?1:0;
+  m.logic=n?clamp(3+used*1.4+cf+wrap)*m.lf:0;m.conn=used;
+  const [lo]=IDEAL[r.kind]||IDEAL.main;
+  m.time=r.skipped||!n?0:r.cut?7:r.dur<lo?clamp(10*r.dur/lo):10;
+  m.fill=(a.match(FILLER)||[]).length;
+  const reps=(a.match(/(^|\s)(\S{1,6})\s+\2(?=\s|$)/g)||[]).length;
+  m.rate=r.voice&&r.speak>4?n/r.speak:null;
+  let ratePen=0;if(m.rate!=null){if(m.rate<2.8)ratePen=Math.min(3,(2.8-m.rate)*2);else if(m.rate>7.5)ratePen=Math.min(3,(m.rate-7.5)*1.5)}
+  m.deliv=n?clamp(10-Math.min(5,m.fill/Math.max(n,1)*100*1.5)-Math.min(2,reps*.5)-ratePen)*(.6+.4*m.lf):0;
+  m.fu=(r.kind==='fu'||r.kind==='pressure')?(n?clamp(m.lf*5+(m.rel!=null?m.rel/2:m.logic/2)):0):null;
+  return m;
+}
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const half=v=>Math.round(v*2)/2;
+const CRIT=['질문 이해·핵심','구체성(경험·근거)','논리 구조','시간 활용','전달력(말버릇·속도)','꼬리·압박 대응과 일관성'];
+function evaluate(res){
+  const it=res.items;it.forEach(r=>r.m=analyze(r));
+  const pick=(f,flt)=>it.filter(flt||(()=>true)).map(r=>f(r.m)).filter(v=>v!=null);
+  const notClose=r=>r.kind!=='closing';
+  const s=[];const fb=[];
+  const rel=pick(m=>m.rel,notClose);s[0]=half(avg(rel));
+  const missCnt={};it.forEach(r=>(r.m.miss||[]).forEach(k=>missCnt[k]=(missCnt[k]||0)+1));
+  const topMiss=Object.keys(missCnt).sort((a,b)=>missCnt[b]-missCnt[a]).slice(0,6);
+  const covs=pick(m=>m.cov,notClose);
+  fb[0]=covs.length?`모범답안의 핵심어를 평균 ${Math.round(avg(covs)*100)}% 담았습니다.`+(topMiss.length?` 자주 빠진 말: ${topMiss.join(', ')}.`:'')+(s[0]<6?' 질문이 묻는 핵심을 첫 문장에서 바로 답해 보세요.':''):'비교할 모범답안이 있는 질문이 없었습니다.';
+  s[1]=half(avg(pick(m=>m.spec,r=>r.kind==='main'||r.kind==='intro')));
+  fb[1]=s[1]>=7?'경험·숫자·책 제목 같은 구체적 근거가 잘 드러났습니다.':s[1]>=5?'근거는 있지만 "언제, 무엇을, 얼마나"가 더 들어가면 좋습니다.':'주장만 있고 실제 경험이나 숫자가 부족합니다. "예를 들어 제가 ~했을 때"로 사례를 붙이세요.';
+  s[2]=half(avg(pick(m=>m.logic,r=>r.kind==='main'||r.kind==='intro')));
+  fb[2]=s[2]>=7?'결론 → 이유 → 사례의 흐름이 보입니다.':s[2]>=5?'연결어(왜냐하면, 그래서, 정리하면)를 조금 더 쓰면 구조가 분명해집니다.':'말이 이어지기만 하고 구조가 약합니다. 첫 문장에 결론, 이어서 "왜냐하면", 마지막에 "정리하면"을 넣어 보세요.';
+  s[3]=half(avg(it.map(r=>r.m.time)));
+  const cuts=it.filter(r=>r.cut).length,shorts=it.filter(r=>r.ans&&!r.cut&&r.dur<(IDEAL[r.kind]||IDEAL.main)[0]*.6).length,skips=it.filter(r=>r.skipped||!r.ans).length;
+  fb[3]=`시간 초과로 끊긴 답변 ${cuts}개, 너무 짧은 답변 ${shorts}개, 건너뛰거나 비운 답변 ${skips}개.`+(cuts?' 결론을 먼저 말하면 끊겨도 핵심은 전달됩니다.':'')+(shorts?' 짧은 답에는 이유나 사례를 한 가지 더 붙이세요.':'');
+  s[4]=half(avg(it.filter(r=>r.ans).map(r=>r.m.deliv))*(it.length?it.filter(r=>r.ans).length/it.length:0));
+  const fills=it.reduce((a,r)=>a+r.m.fill,0),rates=pick(m=>m.rate);
+  fb[4]=`말버릇(음, 어, 약간, 그냥, 뭔가 등) ${fills}회`+(rates.length?`, 말 속도 평균 초당 ${avg(rates).toFixed(1)}자(적당한 속도: 3~7자)`:'')+'.'+(res.voice?' 음성 인식은 "음, 어"를 지우는 경우가 많아 실제보다 적게 셀 수 있습니다.':' 직접 입력한 답변이라 말 속도는 평가하지 않았습니다.');
+  const fus=pick(m=>m.fu,r=>r.kind==='fu'||r.kind==='pressure');
+  const introR=it.find(r=>r.kind==='intro');const theme=new Set([...(introR&&introR.ans?keyTerms(introR.ans).slice(0,6):[]),'소수','검증','ai','인공지능','프로그램','수학','공동체','책임','과적합','법률']);
+  const body=it.filter(r=>r.ans&&r.kind!=='closing'&&r.kind!=='intro');
+  const withTheme=body.filter(r=>{const ns=r.ans.replace(/\s/g,'').toLowerCase();return[...theme].some(t=>ns.includes(t))}).length;
+  const cons=body.length?Math.min(1,withTheme/(body.length*.5))*10:0;
+  s[5]=half(fus.length?.6*avg(fus)+.4*cons:cons);
+  fb[5]=(fus.length?`꼬리·압박 질문 ${fus.length}개에 평균 ${avg(fus).toFixed(1)}점으로 대응했습니다. `:'꼬리·압박 질문이 없었습니다. ')+`본인의 핵심 주제(소수·검증·AI 등)가 답변 ${body.length}개 중 ${withTheme}개에서 이어졌습니다.`+(cons<6?' 여러 질문에서 같은 키워드로 돌아오면 일관된 사람으로 보입니다.':'');
+  res.scores=s;res.fb=fb;
+}
+function totalOf(r){return(r.scores||[]).reduce((a,v,i)=>a+Math.max(0,Math.min(10,v+((r.adj||[])[i]||0))),0)}
+function gradeOf(t){return t>=54?['A+','합격권에서도 돋보이는 수준']:t>=48?['A','합격권 수준, 세부만 다듬기']:t>=42?['B','기본은 탄탄, 근거와 구조 보강']:t>=36?['C','보완이 필요한 부분이 뚜렷함']:['D','답변 분량과 구조부터 연습']}
+
+/* --- 결과 화면 --- */
+let rpIdx=0;
+function showReport(i){
+  rpIdx=i;const h=store.get(MK.hist,[]);const r=h[i];if(!r)return;
+  $('#mkSetup').classList.add('hidden');$('#mkRun').classList.add('hidden');$('#mkReport').classList.remove('hidden');
+  const tot=totalOf(r),[g,gd]=gradeOf(tot);
+  const fin=r.scores.map((v,k)=>Math.max(0,Math.min(10,v+(r.adj[k]||0))));
+  const order=fin.map((v,k)=>k).sort((a,b)=>fin[b]-fin[a]);
+  let x=`<div class="rpscore"><div class="big">${tot.toFixed(1)}<small> / 60</small></div><div class="grade">${g} · ${gd}</div>
+    <div class="meta">${esc(r.date)} · 면접 시간 ${fmtT(r.total)} · 질문 ${r.items.length}개(꼬리 ${r.items.filter(q=>q.kind==='fu').length}개)</div></div>
+    <div class="rpsum"><b>잘한 점</b> ${CRIT[order[0]]}, ${CRIT[order[1]]}<br><b>먼저 고칠 점</b> ${CRIT[order[5]]}${fin[order[4]]<7?', '+CRIT[order[4]]:''}</div>
+    <div class="rpcrit">`+CRIT.map((c,k)=>`<div class="crow"><div class="ctop"><b>${c}</b><button data-mk="adj" data-k="${k}" data-d="-0.5">−</button><span class="v">${fin[k].toFixed(1)}/10</span><button data-mk="adj" data-k="${k}" data-d="0.5">＋</button></div>
+      <div class="cbar"><i style="width:${fin[k]*10}%"></i></div><div class="cfb">${esc(r.fb[k])}${r.adj[k]?`<span class="cadj">(자동 ${r.scores[k].toFixed(1)}에서 직접 ${r.adj[k]>0?'+':''}${r.adj[k]} 조정)</span>`:''}</div></div>`).join('')+
+    `<p class="hint" style="margin:8px 0 0">자동 평가는 답변 글자(음성 인식 결과)를 모범답안 핵심어·연결어·시간·말버릇 기준으로 센 추정치입니다. 실제 면접관과 다를 수 있으니 −/＋로 직접 고치거나, 아래 버튼으로 Claude에게 정밀 평가를 받아 보세요.</p></div>
+    <div class="rpbtns"><button class="btn primary" data-mk="claude">Claude 정밀 평가용 복사</button>${window.Android&&Android.share?'<button class="btn" data-mk="share">결과 공유</button>':''}<button class="btn" data-mk="again">다시 면접 보기</button></div>
+    <h3 style="font-size:15px;margin:16px 2px 8px;color:var(--accent)">질문별 기록</h3>`;
+  x+=r.items.map((q,j)=>{const m=q.m||{};const cls=q.kind==='fu'?'fu':q.kind==='pressure'?'pr':'';
+    return`<details class="rpq"><summary><span class="ph ${cls}">${esc(q.phase)}${q.kind==='fu'?' · 꼬리':q.kind==='pressure'?' · 압박':''}</span><span class="st" style="display:inline">${fmtT(q.dur)} / ${fmtT(q.limit)}${q.cut?' · 시간 초과':''}${q.skipped?' · 건너뜀':''}</span><div class="qq">Q${j+1}. ${esc(q.q)}</div></summary>
+      <div class="my">${q.ans?esc(q.ans):'<span class="hint">(답변 없음)</span>'}</div>
+      ${(m.hit||[]).length+(m.miss||[]).length?`<div class="kw">핵심어 ${m.hit.map(k=>`<span class="h">✓ ${esc(k)}</span>`).join('')}${m.miss.map(k=>`<span class="m">${esc(k)}</span>`).join('')}</div>`:''}
+      <div class="st">말버릇 ${m.fill||0}회 · 연결어 ${m.conn||0}개${m.rate?` · 초당 ${m.rate.toFixed(1)}자`:''}</div>
+      <div class="acts">${q.model?`<button class="mini" data-mk="model" data-j="${j}">📝 모범답안</button>`:''}${q.id&&!q.id.includes('#')&&q.ans?`<button class="mini" data-mk="saveans" data-j="${j}">✍ 내 답변에 저장</button>`:''}</div>
+      <div class="model" id="mkm${j}">${q.model?'<b>모범답안</b>'+fmtA(q.model):''}</div></details>`}).join('');
+  $('#mkRp').innerHTML=x;$('#mkRp').scrollTop=0;
+}
+function claudePrompt(r){
+  const fin=r.scores.map((v,k)=>Math.max(0,Math.min(10,v+(r.adj[k]||0))));
+  let t=`너는 민족사관고등학교 입학 면접관이야. 아래는 지원자(중학교 3학년)의 20분 모의면접 기록이야. 답변은 음성 인식 결과라 띄어쓰기나 오타가 있을 수 있으니 말한 내용 기준으로 봐 줘.\n\n`+
+  `다음 6개 항목을 각 10점, 총 60점으로 채점하고 항목마다 근거를 2~3문장으로 써 줘.\n`+CRIT.map((c,k)=>`${k+1}. ${c}`).join('\n')+
+  `\n\n그다음 질문마다 ① 잘한 점 1개 ② 고칠 점 1개 ③ 더 나은 답변 예시(2~3문장)를 써 주고, 마지막에 다음 연습 때 집중할 것 3가지를 정리해 줘. 참고 모범답안은 방향만 참고하고 그대로 외운 듯한 답을 높게 치지는 마.\n\n`+
+  `(참고: 앱의 자동 추정 점수 ${fin.map(v=>v.toFixed(1)).join(' / ')} = ${totalOf(r).toFixed(1)}점)\n\n`;
+  r.items.forEach((q,j)=>{t+=`[Q${j+1} · ${q.phase}${q.kind==='fu'?' · 꼬리질문':q.kind==='pressure'?' · 압박질문':''} · 답변 ${fmtT(q.dur)}/${fmtT(q.limit)}${q.cut?' · 시간 초과로 끊김':''}]\n질문: ${q.q}\n답변: ${q.ans||'(답변 없음)'}\n`+(q.model?`참고 모범답안: ${q.model.slice(0,350)}${q.model.length>350?'…':''}\n`:'')+'\n'});
+  return t;
+}
+$('#mock').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-mk]');if(!b)return;const a=b.dataset.mk;
+  if(a==='close'){if(M)quitMock();else closeMock()}
+  if(a==='start')startMock();
+  if(a==='quit')quitMock();
+  if(a==='done')finishAnswer('done');
+  if(a==='skip')finishAnswer('skip');
+  if(a==='replay')replayQ();
+  if(a==='pause')togglePause();
+  if(a==='hist')showReport(+b.dataset.i);
+  if(a==='again'){openMock()}
+  if(a==='adj'){const h=store.get(MK.hist,[]);const r=h[rpIdx];const k=+b.dataset.k,d=+b.dataset.d;const nv=Math.max(0,Math.min(10,r.scores[k]+(r.adj[k]||0)+d));r.adj[k]=Math.round((nv-r.scores[k])*2)/2;store.set(MK.hist,h);const y=$('#mkRp').scrollTop;showReport(rpIdx);$('#mkRp').scrollTop=y}
+  if(a==='model'){$('#mkm'+b.dataset.j).classList.toggle('show')}
+  if(a==='saveans'){const r=store.get(MK.hist,[])[rpIdx];const q=r.items[+b.dataset.j];const old=(answers[q.id]||'').trim();
+    const put=()=>{answers[q.id]=q.ans;store.set(K.ans,answers);toast('내 답변에 저장했습니다');render()};
+    if(old&&old!==q.ans)ask('이미 적어 둔 내 답변이 있습니다. 이 모의면접 답변으로 바꿀까요?',put);else put()}
+  if(a==='claude'||a==='share'){const r=store.get(MK.hist,[])[rpIdx];const t=claudePrompt(r);
+    if(a==='share'){Android.share(t,'모의면접_'+new Date().toISOString().slice(0,10)+'.txt');return}
+    try{await navigator.clipboard.writeText(t);toast('복사했습니다. Claude에게 붙여 넣으세요')}catch(err){$('#ioTitle').textContent='Claude 정밀 평가용 기록';$('#ioHint').textContent='아래 내용을 모두 복사해 Claude 대화창에 붙여 넣으세요.';$('#ioText').value=t;$('#ioRow').innerHTML='<button class="btn" data-io="close">닫기</button><button class="btn primary" data-io="copy">복사</button>';openModal('#mIO')}}
+});
+$('#mkQ').addEventListener('click',()=>$('#mkQ').classList.remove('blur'));
+$('#mkAns').addEventListener('input',()=>{if(M&&M.cur&&!M.first)M.first=M.ansT||.01});
+$('#bMock').onclick=openMock;
+function mockBack(){if(M)quitMock();else closeMock()}
+
 /* Android back button */
 window.onBack=function(){
-  if(openStack.length){const top=openStack[openStack.length-1];if(top==='#practice')closePractice();else closeModal(top);return true}
+  if(openStack.length){const top=openStack[openStack.length-1];if(top==='#practice')closePractice();else if(top==='#mock')mockBack();else closeModal(top);return true}
   if(query){query='';$('#q').value='';$('#searchbox').classList.remove('show');$('#bSearch').classList.remove('on');renderTabs();render();return true}
   if(editMode){$('#bEdit').click();return true}
   return false;
