@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>민사고 면접 질문</title>
-<meta name="claude:search" content="민사고(민족사관고) 입학 면접 대비용 질문 은행 웹앱. 자기소개서·세특·행특·도서·동아리 및 AI 시사 주제별 탭에 질문, 꼬리질문, 답변 포인트, 모범답안이 있다. 질문을 고치고 내 답변을 적고, 무작위 연습 모드로 꼬리질문을 하나씩 열어 볼 수 있다. 플래시카드형 면접 연습 도구. 음성으로 질문을 읽고 답을 받아 적는 20분 모의면접과 60점 만점 자동 평가 기능도 있다.">
+<meta name="claude:search" content="민사고(민족사관고) 입학 면접 대비용 질문 은행 웹앱. 자기소개서·세특·행특·도서·동아리 및 AI 시사 주제별 탭에 질문, 꼬리질문, 답변 포인트, 모범답안이 있다. 질문을 고치고 내 답변을 적고, 무작위 연습 모드로 꼬리질문을 하나씩 열어 볼 수 있다. 플래시카드형 면접 연습 도구. 음성으로 질문을 읽고 답을 받아 적는 20분 모의면접과 모범답안 비교 기능도 있다.">
 <style>
 :root{
   --bg:#f6f4ef; --card:#fff; --ink:#1d1d1f; --sub:#6b6b70; --line:#e4e0d6;
@@ -270,7 +270,7 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
 
 <div class="modal" id="mMenu"><div class="sheet">
   <h3>메뉴</h3>
-  <button class="menuitem" data-act="mock">🎤 20분 모의면접 (음성 · 60점 평가)</button>
+  <button class="menuitem" data-act="mock">🎤 20분 모의면접 (음성)</button>
   <button class="menuitem" data-act="practiceAll">▶ 전체 탭에서 무작위 연습</button>
   <button class="menuitem" data-act="practiceStar">★ 즐겨찾기만 연습</button>
   <button class="menuitem" data-act="export">⤴ 백업 내보내기 (질문 + 내 답변)</button>
@@ -303,7 +303,7 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
   <label>답변 방식</label>
   <div class="opt2" data-g="voice"><button data-v="1">🎙 말로 답하기</button><button data-v="0">✍ 직접 쓰기</button></div>
   <p class="hint" id="pOptInfo" style="margin:8px 0 0"></p>
-  <p class="hint" style="margin:4px 0 0">답한 뒤 <b>채점</b>을 누르면 10점 만점으로 점수를 매깁니다. 꼬리질문을 열고 이어서 답하면 꼬리질문 대응도 함께 채점합니다.</p>
+  <p class="hint" style="margin:4px 0 0">답한 뒤 <b>비교</b>를 누르면 내 답변과 모범답안을 나란히 보여 줍니다. 꼬리질문을 열고 이어서 답하면 꼬리질문 답도 함께 비교합니다.</p>
   <div class="row"><button class="btn" id="pOptNo">취소</button><button class="btn primary" id="pOptGo">시작</button></div>
 </div></div>
 
@@ -324,7 +324,7 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
     <button id="pNextFu">꼬리질문 ↓</button>
     <button id="pShowTip">포인트</button>
     <button id="pShowModel">모범답안</button>
-    <button id="pGrade">채점</button>
+    <button id="pGrade">비교</button>
     <button id="pNext" class="main">다음 질문 →</button>
   </div>
 </div>
@@ -651,7 +651,7 @@ $('#pNext').onclick=nextQ;
 function closePractice(){pStop();$('#practice').classList.remove('show');clearInterval(pTimer);const i=openStack.lastIndexOf('#practice');if(i>=0)openStack.splice(i,1)}
 $('#pclose').onclick=closePractice;
 
-/* 연습: 음성 질문 · 음성/작성 답변 · 10점 채점 */
+/* 연습: 음성 질문 · 음성/작성 답변 · 모범답안 비교 */
 const P={tts:true,voice:true,stages:[],cur:0,tok:0,listening:false};
 Object.assign(P,store.get('mi_popt_v1',{}));
 function openPOpt(){
@@ -673,7 +673,7 @@ async function pBegin(text){
   if(P.voice&&v.stt)pListenOn();else pStatus(P.voice?'이 기기는 음성 인식이 안 돼서 직접 써 주세요.':'');
 }
 function pListenOn(){
-  const st=P.stages[P.cur];P.listening=true;$('#pMic').classList.add('on');$('#pMic').textContent='⏹ 멈추기';pStatus('<span class="dot"></span> 듣는 중… 다 말했으면 ⏹ 멈추기 또는 채점');
+  const st=P.stages[P.cur];P.listening=true;$('#pMic').classList.add('on');$('#pMic').textContent='⏹ 멈추기';pStatus('<span class="dot"></span> 듣는 중… 다 말했으면 ⏹ 멈추기 또는 비교');
   Voice.listen((fin,interim)=>{if(!P.listening)return;const now=Date.now();if(!st.first&&(fin||interim))st.first=now;if(fin||interim)st.last=now;
     if(fin){const a=$('#pAnsBox');a.value=(a.value+' '+fin.trim()).trim();st.voice=true;a.scrollTop=a.scrollHeight}$('#pInt').textContent=interim||''},
    err=>{pListenOff();pStatus(err==='perm'||err==='not-allowed'?'마이크 권한이 없어 직접 써 주세요.':'음성 인식이 멈췄습니다. 🎙 말하기를 다시 누르거나 직접 써 주세요.')});
@@ -683,33 +683,12 @@ $('#pMic').onclick=()=>{if(P.listening){pListenOff();return}if(!Voice.info().stt
 $('#pSay').onclick=()=>{const st=P.stages[P.cur];if(!st)return;const was=P.listening;pListenOff();P.tok++;const tok=P.tok;pStatus('🔊 질문을 읽는 중…');Voice.speak(speakable(st.q)).then(()=>{if(tok!==P.tok)return;pStatus('');if(was)pListenOn()})};
 $('#pAnsBox').addEventListener('input',()=>{const st=P.stages[P.cur];if(st&&!st.first)st.first=Date.now()});
 function pSave(){pListenOff();const st=P.stages[P.cur];if(!st)return;st.ans=$('#pAnsBox').value.trim();st.dur=Math.round((Date.now()-(st.t0||Date.now()))/100)/10;st.speak=st.first&&st.last?(st.last-st.first)/1000:0}
-const PCRIT=['질문 이해·핵심','구체성','논리 구조','시간','전달력','꼬리질문 대응'];
 $('#pGrade').onclick=()=>{
   P.tok++;try{Voice.stopSpeak()}catch(e){}
-  pSave();const x=pool[pIdx];const main=P.stages[0];
+  pSave();const main=P.stages[0];
   if(!main.ans){toast('먼저 본 질문에 답해 주세요');return}
-  const R=P.stages.map(st=>({kind:st.kind==='fu'?'fu':'main',ref:st.ref,ans:st.ans||'',dur:st.dur||0,speak:st.speak||0,voice:!!st.voice,cut:(st.dur||0)>(st.kind==='fu'?90:120),skipped:!st.ans}));
-  R.forEach(r=>r.m=analyze(r));const m=R[0].m;
-  const sc=[m.rel!=null?m.rel:m.logic,m.spec,m.logic,m.time,m.deliv];
-  const fus=R.slice(1).filter(r=>r.ans);if(fus.length)sc.push(avg(fus.map(r=>r.m.fu)));
-  const total=Math.round(avg(sc)*10)/10;
-  const g=total>=9?'아주 좋아요':total>=8?'좋아요':total>=7?'괜찮아요, 조금만 다듬기':total>=5.5?'보완이 필요해요':'다시 연습해 봐요';
-  const ft=[
-    m.cov!=null?`모범답안 핵심어 ${m.hit.length}/${m.hit.length+m.miss.length}개를 담았습니다.`:'비교할 핵심어가 적어 논리 점수로 대신했습니다.',
-    sc[1]>=7?'경험·숫자 같은 근거가 잘 들어갔습니다.':sc[1]>=5?'"언제, 무엇을, 얼마나"를 더 넣어 보세요.':'실제 경험이나 숫자로 된 근거가 부족합니다. "예를 들어 제가 ~했을 때"로 사례를 붙이세요.',
-    sc[2]>=7?'결론 → 이유 → 사례 흐름이 보입니다.':`연결어 ${m.conn}개. 첫 문장에 결론, 이어서 "왜냐하면", 끝에 "정리하면"을 넣어 보세요.`,
-    `${fmtT(main.dur)} 동안 답했습니다(권장 35초~1분 30초).`+(R[0].cut?' 너무 깁니다. 결론부터 말하세요.':main.dur<35?' 이유나 사례를 하나 더 붙여 보세요.':''),
-    `말버릇 ${m.fill}회`+(m.rate!=null?`, 초당 ${m.rate.toFixed(1)}자(적당: 3~7자)`:'')+'.'+(R[0].voice?'':' 직접 쓴 답이라 말 속도는 빼고 봤습니다.'),
-    fus.length?`꼬리질문 ${fus.length}개에 답했습니다.`:''];
-  const ps=store.get('mi_pscore_v1',{});const prev=ps[x.it.id];ps[x.it.id]={t:total,d:new Date().toLocaleDateString('ko-KR')};store.set('mi_pscore_v1',ps);
-  $('#pscore').innerHTML=`<div class="tot"><b>${total.toFixed(1)}</b><span>/ 10</span><em>${g}</em></div>
-    ${prev?`<div class="prev">지난번 ${prev.t.toFixed(1)}점 (${esc(prev.d)}) → ${total>prev.t?'▲ 올랐어요':total<prev.t?'▼ 내려갔어요':'같아요'}</div>`:''}
-    ${sc.map((v,k)=>`<div class="row2"><div class="l">${PCRIT[k]}<span>${v.toFixed(1)}</span></div><div class="cbar"><i style="width:${v*10}%"></i></div><div class="cfb">${esc(ft[k])}</div></div>`).join('')}
-    ${m.hit.length+m.miss.length?`<div class="kw" style="margin-top:8px">${m.hit.map(k=>`<span class="h">✓ ${esc(k)}</span>`).join('')}${m.miss.map(k=>`<span class="m">${esc(k)}</span>`).join('')}</div>`:''}
-    ${fus.length?'':'<p class="hint" style="margin:8px 0 0">꼬리질문을 열고 이어서 답하면 꼬리질문 대응까지 채점합니다.</p>'}
-    <p class="hint" style="margin:6px 0 0">답변 글자를 핵심어·연결어·시간·말버릇으로 센 자동 추정 점수입니다.</p>
-    <h4 style="margin:14px 0 2px;font-size:14.5px;color:var(--accent)">내 답변 vs 모범답안</h4>${CMP_LEG}
-    ${P.stages.map((st,i)=>(st.ans||i===0)?`<div class="cmpq">${i===0?'본 질문':'꼬리 '+i}: ${esc(st.q)}</div>${cmpHTML(st.ans,st.model,R[i].m)}`:'').join('')}
+  $('#pscore').innerHTML=`<h4 style="margin:0 0 2px;font-size:15px;color:var(--accent)">내 답변 vs 모범답안</h4>${CMP_LEG}
+    ${P.stages.map((st,i)=>(st.ans||i===0)?`<div class="cmpq">${i===0?'본 질문':'꼬리 '+i}: ${esc(st.q)}</div>${cmpHTML(st.ans,st.model,analyze({kind:i?'fu':'main',ref:st.ref,ans:st.ans||'',dur:0}))}`:'').join('')}
     <div class="acts2"><button data-pg="save">✍ 내 답변에 저장</button><button data-pg="again">↺ 다시 답하기</button></div>`;
   $('#pscore').classList.remove('hidden');$('#pscore').scrollIntoView({behavior:'smooth',block:'start'});
 };
@@ -812,7 +791,7 @@ function renderSetup(){
   $('#mkOptTts').checked=mkOpt.tts;$('#mkOptRate').value=String(mkOpt.rate);$('#mkOptStt').checked=mkOpt.stt;$('#mkOptShow').checked=mkOpt.show;
   renderVoiceInfo();
   const h=store.get(MK.hist,[]);
-  $('#mkHist').innerHTML=h.length?'<h4>지난 결과</h4>'+h.map((r,i)=>`<button data-mk="hist" data-i="${i}"><span>${esc(r.date)} · ${esc((r.fields||['전체 흐름']).join(', ').slice(0,24))} · ${r.items.length}문항</span><b>${totalOf(r).toFixed(1)} / 60</b></button>`).join(''):'';
+  $('#mkHist').innerHTML=h.length?'<h4>지난 결과</h4>'+h.map((r,i)=>`<button data-mk="hist" data-i="${i}"><span>${esc(r.date)} · ${esc((r.fields||['전체 흐름']).join(', ').slice(0,24))} · ${r.items.length}문항</span><b>보기</b></button>`).join(''):'';
 }
 function startMock(){
   mkOpt.tts=$('#mkOptTts').checked;mkOpt.rate=+$('#mkOptRate').value||1.15;mkOpt.stt=$('#mkOptStt').checked;mkOpt.show=$('#mkOptShow').checked;store.set(MK.opt,mkOpt);
@@ -975,8 +954,8 @@ function togglePause(){
 function quitMock(){
   if(!M)return;
   const answered=M.items.filter(r=>r.ans).length+(($('#mkAns').value||'').trim()?1:0);
-  if(!answered){ask('면접을 끝낼까요? 아직 답변한 질문이 없어 평가하지 않습니다.',closeMock);return}
-  ask('면접을 여기서 끝내고 지금까지의 답변으로 평가할까요?',()=>{
+  if(!answered){ask('면접을 끝낼까요? 아직 답변한 질문이 없어 기록이 남지 않습니다.',closeMock);return}
+  ask('면접을 여기서 끝내고 지금까지의 답변을 모범답안과 비교해 볼까요?',()=>{
     if(M.phase==='answer'||M.phase==='paused'||M.phase==='replay'){M.paused=false;M.phase='answer';finishAnswer('quit')}
     M.run++;Voice.stopSpeak();finishMock();
   });
@@ -984,13 +963,13 @@ function quitMock(){
 function finishMock(){
   clearInterval(M.timer);Voice.stopListen();
   const items=M.items.filter(r=>!(r===M.cur&&M.phase==='speak'));
-  const res={date:new Date().toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}),total:Math.round(M.elapsed),items,adj:[0,0,0,0,0,0],voice:M.stt,fields:M.tabs.map(t=>t.title)};
-  evaluate(res);
+  const res={date:new Date().toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}),total:Math.round(M.elapsed),items,voice:M.stt,fields:M.tabs.map(t=>t.title)};
+  res.items.forEach(r=>r.m=analyze(r));
   const h=store.get(MK.hist,[]);h.unshift(res);store.set(MK.hist,h.slice(0,15));
   M.run++;M=null;showReport(0);
 }
 
-/* --- 채점 (6항목 × 10점) --- */
+/* --- 핵심어 비교용 분석 --- */
 const SUFFIX=['으로서','으로써','에서는','에게서','이라는','이라고','습니다','입니다','합니다','했습니다','됩니다','이라면','에서','으로','에게','까지','부터','처럼','보다','하고','이나','이며','이고','라는','라고','하는','했던','하면','해서','하여','적인','적으로','들은','들이','들을','들의','하게','했다','한다','은','는','이','가','을','를','에','의','로','와','과','도','만','요','고','며','서','게','다','한','할','된','될','인','죠'];
 const STOP=new Set('생각 있습 있는 없는 것이 것을 것은 수도 저는 제가 저도 그리고 하지만 그래서 때문 이런 그런 어떤 정말 가장 통해 위해 대한 같은 이것 그것 본인 질문 답변 사람 우리 정도 경우 이번 여러 다른 많이 하나 모두 함께 또한 바로 그때 그냥 빈칸 예를 들어 실제 기억 실제로 직접 이렇게 그렇게 무엇 어떻게 왜냐 처음 지금 이후 다시 계속 조금 아주 너무 매우 항상 자신 스스로 뜻입 의미 경험 생각했 생각합 배웠 느꼈 했습 합니 입니 됩니 있었 없었 이라 것입 것이라 점에서 점이 점을 부분 이야기 내용 방법 이유 중요 필요 결과 과정 문제 처럼 대해 관련 정리 예시 선택 실제 사용 가능 이상 이하 하는 했던 보고 않도록 않고 않는 않은 아니라 아닌 만약 만큼 어느 누구'.split(' '));
 function stem(w){w=w.toLowerCase();for(let k=0;k<2;k++){const s=SUFFIX.find(x=>w.length-x.length>=2&&w.endsWith(x));if(!s)break;w=w.slice(0,-s.length)}return w}
@@ -1027,71 +1006,25 @@ function analyze(r){
 }
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 const half=v=>Math.round(v*2)/2;
-const CRIT=['질문 이해·핵심','구체성(경험·근거)','논리 구조','시간 활용','전달력(말버릇·속도)','꼬리·압박 대응과 일관성'];
-function evaluate(res){
-  const it=res.items;it.forEach(r=>r.m=analyze(r));
-  const pick=(f,flt)=>it.filter(flt||(()=>true)).map(r=>f(r.m)).filter(v=>v!=null);
-  const notClose=r=>r.kind!=='closing';
-  const s=[];const fb=[];
-  const rel=pick(m=>m.rel,notClose);s[0]=half(avg(rel));
-  const missCnt={};it.forEach(r=>(r.m.miss||[]).forEach(k=>missCnt[k]=(missCnt[k]||0)+1));
-  const topMiss=Object.keys(missCnt).sort((a,b)=>missCnt[b]-missCnt[a]).slice(0,6);
-  const covs=pick(m=>m.cov,notClose);
-  fb[0]=covs.length?`모범답안의 핵심어를 평균 ${Math.round(avg(covs)*100)}% 담았습니다.`+(topMiss.length?` 자주 빠진 말: ${topMiss.join(', ')}.`:'')+(s[0]<6?' 질문이 묻는 핵심을 첫 문장에서 바로 답해 보세요.':''):'비교할 모범답안이 있는 질문이 없었습니다.';
-  s[1]=half(avg(pick(m=>m.spec,r=>r.kind==='main'||r.kind==='intro')));
-  fb[1]=s[1]>=7?'경험·숫자·책 제목 같은 구체적 근거가 잘 드러났습니다.':s[1]>=5?'근거는 있지만 "언제, 무엇을, 얼마나"가 더 들어가면 좋습니다.':'주장만 있고 실제 경험이나 숫자가 부족합니다. "예를 들어 제가 ~했을 때"로 사례를 붙이세요.';
-  s[2]=half(avg(pick(m=>m.logic,r=>r.kind==='main'||r.kind==='intro')));
-  fb[2]=s[2]>=7?'결론 → 이유 → 사례의 흐름이 보입니다.':s[2]>=5?'연결어(왜냐하면, 그래서, 정리하면)를 조금 더 쓰면 구조가 분명해집니다.':'말이 이어지기만 하고 구조가 약합니다. 첫 문장에 결론, 이어서 "왜냐하면", 마지막에 "정리하면"을 넣어 보세요.';
-  s[3]=half(avg(it.map(r=>r.m.time)));
-  const cuts=it.filter(r=>r.cut).length,shorts=it.filter(r=>r.ans&&!r.cut&&r.dur<(IDEAL[r.kind]||IDEAL.main)[0]*.6).length,skips=it.filter(r=>r.skipped||!r.ans).length;
-  fb[3]=`시간 초과로 끊긴 답변 ${cuts}개, 너무 짧은 답변 ${shorts}개, 건너뛰거나 비운 답변 ${skips}개.`+(cuts?' 결론을 먼저 말하면 끊겨도 핵심은 전달됩니다.':'')+(shorts?' 짧은 답에는 이유나 사례를 한 가지 더 붙이세요.':'');
-  s[4]=half(avg(it.filter(r=>r.ans).map(r=>r.m.deliv))*(it.length?it.filter(r=>r.ans).length/it.length:0));
-  const fills=it.reduce((a,r)=>a+r.m.fill,0),rates=pick(m=>m.rate);
-  fb[4]=`말버릇(음, 어, 약간, 그냥, 뭔가 등) ${fills}회`+(rates.length?`, 말 속도 평균 초당 ${avg(rates).toFixed(1)}자(적당한 속도: 3~7자)`:'')+'.'+(res.voice?' 음성 인식은 "음, 어"를 지우는 경우가 많아 실제보다 적게 셀 수 있습니다.':' 직접 입력한 답변이라 말 속도는 평가하지 않았습니다.');
-  const fus=pick(m=>m.fu,r=>r.kind==='fu'||r.kind==='pressure');
-  const introR=it.find(r=>r.kind==='intro');const theme=new Set([...(introR&&introR.ans?keyTerms(introR.ans).slice(0,6):[]),'소수','검증','ai','인공지능','프로그램','수학','공동체','책임','과적합','법률']);
-  const body=it.filter(r=>r.ans&&r.kind!=='closing'&&r.kind!=='intro');
-  const withTheme=body.filter(r=>{const ns=r.ans.replace(/\s/g,'').toLowerCase();return[...theme].some(t=>ns.includes(t))}).length;
-  const cons=body.length?Math.min(1,withTheme/(body.length*.5))*10:0;
-  s[5]=half(fus.length?.6*avg(fus)+.4*cons:cons);
-  fb[5]=(fus.length?`꼬리·압박 질문 ${fus.length}개에 평균 ${avg(fus).toFixed(1)}점으로 대응했습니다. `:'꼬리·압박 질문이 없었습니다. ')+`본인의 핵심 주제(소수·검증·AI 등)가 답변 ${body.length}개 중 ${withTheme}개에서 이어졌습니다.`+(cons<6?' 여러 질문에서 같은 키워드로 돌아오면 일관된 사람으로 보입니다.':'');
-  res.scores=s;res.fb=fb;
-}
-function totalOf(r){return(r.scores||[]).reduce((a,v,i)=>a+Math.max(0,Math.min(10,v+((r.adj||[])[i]||0))),0)}
-function gradeOf(t){return t>=54?['A+','합격권에서도 돋보이는 수준']:t>=48?['A','합격권 수준, 세부만 다듬기']:t>=42?['B','기본은 탄탄, 근거와 구조 보강']:t>=36?['C','보완이 필요한 부분이 뚜렷함']:['D','답변 분량과 구조부터 연습']}
-
 /* --- 결과 화면 --- */
 let rpIdx=0;
 function showReport(i){
   rpIdx=i;const h=store.get(MK.hist,[]);const r=h[i];if(!r)return;
   $('#mkSetup').classList.add('hidden');$('#mkRun').classList.add('hidden');$('#mkReport').classList.remove('hidden');
-  const tot=totalOf(r),[g,gd]=gradeOf(tot);
-  const fin=r.scores.map((v,k)=>Math.max(0,Math.min(10,v+(r.adj[k]||0))));
-  const order=fin.map((v,k)=>k).sort((a,b)=>fin[b]-fin[a]);
-  let x=`<div class="rpscore"><div class="big">${tot.toFixed(1)}<small> / 60</small></div><div class="grade">${g} · ${gd}</div>
-    <div class="meta">${esc((r.fields||['전체 흐름']).join(', '))}<br>${esc(r.date)} · 면접 시간 ${fmtT(r.total)} · 질문 ${r.items.length}개(꼬리 ${r.items.filter(q=>q.kind==='fu').length}개)</div></div>
-    <div class="rpsum"><b>잘한 점</b> ${CRIT[order[0]]}, ${CRIT[order[1]]}<br><b>먼저 고칠 점</b> ${CRIT[order[5]]}${fin[order[4]]<7?', '+CRIT[order[4]]:''}</div>
-    <div class="rpcrit">`+CRIT.map((c,k)=>`<div class="crow"><div class="ctop"><b>${c}</b><button data-mk="adj" data-k="${k}" data-d="-0.5">−</button><span class="v">${fin[k].toFixed(1)}/10</span><button data-mk="adj" data-k="${k}" data-d="0.5">＋</button></div>
-      <div class="cbar"><i style="width:${fin[k]*10}%"></i></div><div class="cfb">${esc(r.fb[k])}${r.adj[k]?`<span class="cadj">(자동 ${r.scores[k].toFixed(1)}에서 직접 ${r.adj[k]>0?'+':''}${r.adj[k]} 조정)</span>`:''}</div></div>`).join('')+
-    `<p class="hint" style="margin:8px 0 0">자동 평가는 답변 글자(음성 인식 결과)를 모범답안 핵심어·연결어·시간·말버릇 기준으로 센 추정치입니다. 실제 면접관과 다를 수 있으니 −/＋로 직접 고치거나, 아래 버튼으로 Claude에게 정밀 평가를 받아 보세요.</p></div>
-    <div class="rpbtns"><button class="btn primary" data-mk="claude">Claude 정밀 평가용 복사</button>${window.Android&&Android.share?'<button class="btn" data-mk="share">결과 공유</button>':''}<button class="btn" data-mk="again">다시 면접 보기</button></div>
+  let x=`<div class="rpscore"><div class="grade" style="font-size:17px">${esc((r.fields||['전체 흐름']).join(', '))}</div>
+    <div class="meta">${esc(r.date)} · 면접 시간 ${fmtT(r.total)} · 질문 ${r.items.length}개(꼬리 ${r.items.filter(q=>q.kind==='fu').length}개)</div></div>
+    <div class="rpbtns">${window.Android&&Android.share?'<button class="btn" data-mk="share">기록 공유</button>':''}<button class="btn primary" data-mk="again">다시 면접 보기</button></div>
     <h3 style="font-size:15px;margin:16px 2px 4px;color:var(--accent)">질문별 기록 · 내 답변과 모범답안 비교</h3>${CMP_LEG}<div style="height:8px"></div>`;
   x+=r.items.map((q,j)=>{const m=q.m||{};const cls=q.kind==='fu'?'fu':q.kind==='pressure'?'pr':'';
-    return`<details class="rpq"><summary><span class="ph ${cls}">${esc(q.phase)}${q.kind==='fu'?' · 꼬리':q.kind==='pressure'?' · 압박':''}</span><span class="st" style="display:inline">${fmtT(q.dur)} / ${fmtT(q.limit)}${q.cut?' · 시간 초과':''}${q.skipped?' · 건너뜀':''}</span><div class="qq">Q${j+1}. ${esc(q.q)}</div></summary>
+    return`<details class="rpq" open><summary><span class="ph ${cls}">${esc(q.phase)}${q.kind==='fu'?' · 꼬리':q.kind==='pressure'?' · 압박':''}</span><span class="st" style="display:inline">${fmtT(q.dur)} / ${fmtT(q.limit)}${q.cut?' · 시간 초과':''}${q.skipped?' · 건너뜀':''}</span><div class="qq">Q${j+1}. ${esc(q.q)}</div></summary>
       ${cmpHTML(q.ans,q.model,m)}
-      ${(m.hit||[]).length+(m.miss||[]).length?`<div class="kw">핵심어 ${m.hit.map(k=>`<span class="h">✓ ${esc(k)}</span>`).join('')}${m.miss.map(k=>`<span class="m">${esc(k)}</span>`).join('')}</div>`:''}
-      <div class="st">말버릇 ${m.fill||0}회 · 연결어 ${m.conn||0}개${m.rate?` · 초당 ${m.rate.toFixed(1)}자`:''}</div>
       <div class="acts">${q.id&&!q.id.includes('#')&&q.ans?`<button class="mini" data-mk="saveans" data-j="${j}">✍ 내 답변에 저장</button>`:''}</div>
 </details>`}).join('');
   $('#mkRp').innerHTML=x;$('#mkRp').scrollTop=0;
 }
-function claudePrompt(r){
-  const fin=r.scores.map((v,k)=>Math.max(0,Math.min(10,v+(r.adj[k]||0))));
-  let t=`너는 민족사관고등학교 입학 면접관이야. 아래는 지원자(중학교 3학년)의 20분 모의면접 기록이야. 질문 분야는 ${(r.fields||['전체']).join(', ')}이야. 답변은 음성 인식 결과라 띄어쓰기나 오타가 있을 수 있으니 말한 내용 기준으로 봐 줘.\n\n`+
-  `다음 6개 항목을 각 10점, 총 60점으로 채점하고 항목마다 근거를 2~3문장으로 써 줘.\n`+CRIT.map((c,k)=>`${k+1}. ${c}`).join('\n')+
-  `\n\n그다음 질문마다 ① 잘한 점 1개 ② 고칠 점 1개 ③ 더 나은 답변 예시(2~3문장)를 써 주고, 마지막에 다음 연습 때 집중할 것 3가지를 정리해 줘. 참고 모범답안은 방향만 참고하고 그대로 외운 듯한 답을 높게 치지는 마.\n\n`+
-  `(참고: 앱의 자동 추정 점수 ${fin.map(v=>v.toFixed(1)).join(' / ')} = ${totalOf(r).toFixed(1)}점)\n\n`;
-  r.items.forEach((q,j)=>{t+=`[Q${j+1} · ${q.phase}${q.kind==='fu'?' · 꼬리질문':q.kind==='pressure'?' · 압박질문':''} · 답변 ${fmtT(q.dur)}/${fmtT(q.limit)}${q.cut?' · 시간 초과로 끊김':''}]\n질문: ${q.q}\n답변: ${q.ans||'(답변 없음)'}\n`+(q.model?`참고 모범답안: ${q.model.slice(0,350)}${q.model.length>350?'…':''}\n`:'')+'\n'});
+function recordText(r){
+  let t=`민사고 모의면접 기록 (${(r.fields||['전체']).join(', ')}) · ${r.date}\n\n`;
+  r.items.forEach((q,j)=>{t+=`[Q${j+1}${q.kind==='fu'?' · 꼬리질문':q.kind==='pressure'?' · 압박질문':''} · ${fmtT(q.dur)}]\n질문: ${q.q}\n내 답변: ${q.ans||'(답변 없음)'}\n`+(q.model?`모범답안: ${q.model}\n`:'')+'\n'});
   return t;
 }
 $('#mock').addEventListener('click',async e=>{
@@ -1107,14 +1040,10 @@ $('#mock').addEventListener('click',async e=>{
   if(a==='pause')togglePause();
   if(a==='hist')showReport(+b.dataset.i);
   if(a==='again'){openMock()}
-  if(a==='adj'){const h=store.get(MK.hist,[]);const r=h[rpIdx];const k=+b.dataset.k,d=+b.dataset.d;const nv=Math.max(0,Math.min(10,r.scores[k]+(r.adj[k]||0)+d));r.adj[k]=Math.round((nv-r.scores[k])*2)/2;store.set(MK.hist,h);const y=$('#mkRp').scrollTop;showReport(rpIdx);$('#mkRp').scrollTop=y}
-  if(a==='model'){$('#mkm'+b.dataset.j).classList.toggle('show')}
   if(a==='saveans'){const r=store.get(MK.hist,[])[rpIdx];const q=r.items[+b.dataset.j];const old=(answers[q.id]||'').trim();
     const put=()=>{answers[q.id]=q.ans;store.set(K.ans,answers);toast('내 답변에 저장했습니다');render()};
     if(old&&old!==q.ans)ask('이미 적어 둔 내 답변이 있습니다. 이 모의면접 답변으로 바꿀까요?',put);else put()}
-  if(a==='claude'||a==='share'){const r=store.get(MK.hist,[])[rpIdx];const t=claudePrompt(r);
-    if(a==='share'){Android.share(t,'모의면접_'+new Date().toISOString().slice(0,10)+'.txt');return}
-    try{await navigator.clipboard.writeText(t);toast('복사했습니다. Claude에게 붙여 넣으세요')}catch(err){$('#ioTitle').textContent='Claude 정밀 평가용 기록';$('#ioHint').textContent='아래 내용을 모두 복사해 Claude 대화창에 붙여 넣으세요.';$('#ioText').value=t;$('#ioRow').innerHTML='<button class="btn" data-io="close">닫기</button><button class="btn primary" data-io="copy">복사</button>';openModal('#mIO')}}
+  if(a==='share'){const r=store.get(MK.hist,[])[rpIdx];Android.share(recordText(r),'모의면접_'+new Date().toISOString().slice(0,10)+'.txt')}
 });
 $('#mkFields').addEventListener('change',e=>{const x=e.target;if(x.type==='checkbox')x.parentNode.classList.toggle('on',x.checked)});
 $('#mkQ').addEventListener('click',()=>$('#mkQ').classList.remove('blur'));
