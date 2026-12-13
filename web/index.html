@@ -106,6 +106,49 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
 .toast.show{opacity:.92}
 .fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;background:var(--accent);color:#fff;border-radius:999px;padding:13px 18px;font-weight:800;box-shadow:0 6px 18px rgba(31,78,121,.35)}
 .empty{text-align:center;color:var(--sub);padding:40px 0}
+/* practice answer & score */
+.pabox{margin-top:14px}
+.pahead{display:flex;align-items:center;gap:6px;font-size:13px;color:#9cc3ff;font-weight:700;margin-bottom:6px}
+.pahead .sp{flex:1}
+.pahead button{color:#fff;background:rgba(255,255,255,.13);border-radius:9px;padding:6px 10px;font-size:13px;font-weight:700}
+.pahead button.on{background:#ff6b6b}
+#pAnsBox{width:100%;box-sizing:border-box;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px 12px;font:inherit;font-size:15.5px;min-height:110px;resize:vertical}
+#pAnsBox::placeholder{color:#8ea2b9}
+#pStat{font-size:13px;color:#b9c7d8;min-height:18px;margin-top:5px;display:flex;align-items:center;gap:6px}
+#pStat .dot{width:9px;height:9px;border-radius:50%;background:#ff6b6b;animation:mkp 1s infinite}
+#pInt{color:#9fb0c4;font-size:14px;font-style:italic;min-height:18px}
+#pscore{background:#fff;color:var(--ink);border-radius:14px;padding:14px;margin-top:12px}
+#pscore .tot{display:flex;align-items:baseline;gap:8px}
+#pscore .tot b{font-size:40px;color:var(--accent);line-height:1}
+#pscore .tot span{color:var(--sub);font-weight:600}
+#pscore .tot em{margin-left:auto;font-style:normal;font-weight:700;font-size:14px}
+#pscore .prev{font-size:12px;color:var(--sub);margin-top:4px}
+#pscore .row2{margin-top:9px}
+#pscore .row2 .l{display:flex;font-size:13.5px;font-weight:700}
+#pscore .row2 .l span{margin-left:auto;color:var(--accent)}
+#pscore .cfb{font-size:12.5px}
+#pscore .kw span{display:inline-block;border-radius:6px;padding:0 5px;margin:2px 2px 0 0;font-size:12.5px}
+#pscore .kw .h{background:#e6f2e7;color:var(--ok)}#pscore .kw .m{background:#fbe9e7;color:var(--danger)}
+#pscore .acts2{display:flex;gap:8px;margin-top:12px}
+#pscore .acts2 button{flex:1;padding:10px;border-radius:10px;background:#f1eee6;font-weight:700;font-size:13.5px}
+#mPopt .opt2{display:flex;gap:8px;margin-bottom:4px}
+#mPopt .opt2 button{flex:1;padding:12px 6px;border-radius:11px;background:#f1eee6;font-weight:700;font-size:14.5px;border:2px solid transparent}
+#mPopt .opt2 button.sel{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+/* answer vs model comparison */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.cmpc{border-radius:10px;padding:8px 9px;font-size:13.5px;line-height:1.6;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;color:#222}
+.cmpc h5{margin:0 0 4px;font-size:12px;letter-spacing:.02em}
+.cmpc.mine{background:#fffdf8;border:1px solid var(--line)}
+.cmpc.mine h5{color:var(--star)}
+.cmpc.cmpm{background:#f2f7fc;border:1px solid #d5e3f1}
+.cmpc.cmpm h5{color:var(--accent)}
+.cmpc i.kh{font-style:normal;background:#dff0e0;color:#1d6b2a;border-radius:3px}
+.cmpc i.km{font-style:normal;background:#fde3df;color:#a32116;border-radius:3px}
+.cmpc mark{background:#fff2a8;color:inherit}
+.cmpq{font-size:13px;font-weight:700;margin-top:12px;color:var(--accent)}
+.cmpleg{font-size:11.5px;color:var(--sub);margin-top:4px}
+.cmpleg i{font-style:normal;border-radius:3px;padding:0 3px}
+.cmpleg .kh{background:#dff0e0;color:#1d6b2a}.cmpleg .km{background:#fde3df;color:#a32116}
 /* mock interview */
 #mock{position:fixed;inset:0;z-index:60;display:none;flex-direction:column}
 #mock.show{display:flex}
@@ -253,11 +296,26 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
   <div class="row"><button class="btn" id="cNo">취소</button><button class="btn danger" id="cYes">확인</button></div>
 </div></div>
 
+<div class="modal" id="mPopt"><div class="sheet">
+  <h3>연습 방식 선택</h3>
+  <label>면접관 음성</label>
+  <div class="opt2" data-g="tts"><button data-v="1">🔊 질문 읽어 주기</button><button data-v="0">🔇 소리 없이</button></div>
+  <label>답변 방식</label>
+  <div class="opt2" data-g="voice"><button data-v="1">🎙 말로 답하기</button><button data-v="0">✍ 직접 쓰기</button></div>
+  <p class="hint" id="pOptInfo" style="margin:8px 0 0"></p>
+  <p class="hint" style="margin:4px 0 0">답한 뒤 <b>채점</b>을 누르면 10점 만점으로 점수를 매깁니다. 꼬리질문을 열고 이어서 답하면 꼬리질문 대응도 함께 채점합니다.</p>
+  <div class="row"><button class="btn" id="pOptNo">취소</button><button class="btn primary" id="pOptGo">시작</button></div>
+</div></div>
+
 <div id="practice">
   <div class="ptop"><span id="pinfo"></span><span class="sp"></span><span id="ptimer">0:00</span><button id="pclose" style="color:#fff;font-size:22px;margin-left:10px">✕</button></div>
   <div class="pbody">
     <div id="pq"></div>
     <ul id="pfu"></ul>
+    <div class="pabox"><div class="pahead"><span id="pALabel">내 답변</span><span class="sp"></span><button id="pSay">🔊 다시 듣기</button><button id="pMic">🎙 말하기</button><button id="pShowAns">저장된 답변</button></div>
+      <textarea id="pAnsBox" placeholder="여기에 답을 쓰거나, 🎙 말하기를 눌러 말로 답하세요."></textarea>
+      <div id="pInt"></div><div id="pStat"></div></div>
+    <div id="pscore" class="hidden"></div>
     <div id="ptip" class="hidden"></div>
     <div id="pmodel" class="hidden"></div>
     <div id="pans" class="hidden"></div>
@@ -265,8 +323,8 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
   <div class="pbtns">
     <button id="pNextFu">꼬리질문 ↓</button>
     <button id="pShowTip">포인트</button>
-    <button id="pShowAns">내 답변</button>
     <button id="pShowModel">모범답안</button>
+    <button id="pGrade">채점</button>
     <button id="pNext" class="main">다음 질문 →</button>
   </div>
 </div>
@@ -563,9 +621,10 @@ function startPractice(mode,id){
   if(mode!=='one'&&filter!=='all')items=items.filter(x=>passes(x.it));
   if(!items.length){toast(mode==='star'?'즐겨찾기한 질문이 없습니다':'연습할 질문이 없습니다');return}
   pool=items.map(x=>x);for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
-  pIdx=-1;$('#practice').classList.add('show');openStack.push('#practice');nextQ();
+  pIdx=-1;openPOpt();
 }
 function nextQ(){
+  pStop();
   pIdx++;if(pIdx>=pool.length){if(pMode==='one'){closePractice();return}pIdx=0;toast('한 바퀴 돌았습니다. 다시 섞어서 시작해요')}
   const x=pool[pIdx];pFuShown=0;
   $('#pinfo').textContent=`${x.t.title} · ${pIdx+1}/${pool.length}`;
@@ -576,16 +635,88 @@ function nextQ(){
   $('#pNextFu').textContent=x.it.f&&x.it.f.length?`꼬리질문 ↓ (${x.it.f.length})`:'꼬리질문 없음';
   $('#pNext').textContent=pMode==='one'?'끝내기':'다음 질문 →';
   pStart=Date.now();clearInterval(pTimer);tick();pTimer=setInterval(tick,500);
+  P.stages=[{kind:'main',q:x.it.q,ref:(x.it.a||'')+' '+(x.it.tip||''),model:x.it.a||''}];P.cur=0;
+  $('#pAnsBox').value='';$('#pInt').textContent='';$('#pscore').classList.add('hidden');$('#pALabel').textContent='내 답변';
+  pBegin(x.it.q);
 }
 function tick(){const s=Math.floor((Date.now()-pStart)/1000);$('#ptimer').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 $('#pNextFu').onclick=()=>{const x=pool[pIdx];if(!x.it.f||pFuShown>=x.it.f.length){toast('더 이상 꼬리질문이 없습니다');return}
-  const li=document.createElement('li');const fx=(x.it.fa||[])[pFuShown];li.innerHTML=`<b>꼬리 ${pFuShown+1}</b>${esc(x.it.f[pFuShown])}${fx?`<div class="pfa">답안: ${fmtA(fx)}</div>`:''}`;$('#pfu').appendChild(li);pFuShown++;li.scrollIntoView({behavior:'smooth',block:'nearest'});pStart=Date.now()};
+  const li=document.createElement('li');const fx=(x.it.fa||[])[pFuShown];li.innerHTML=`<b>꼬리 ${pFuShown+1}</b>${esc(x.it.f[pFuShown])}${fx?`<div class="pfa">답안: ${fmtA(fx)}</div>`:''}`;$('#pfu').appendChild(li);pFuShown++;li.scrollIntoView({behavior:'smooth',block:'nearest'});pStart=Date.now();
+  pSave();P.stages.push({kind:'fu',q:x.it.f[pFuShown-1],ref:fx||x.it.tip||'',model:fx||''});P.cur=P.stages.length-1;
+  $('#pAnsBox').value='';$('#pInt').textContent='';$('#pALabel').textContent=`꼬리질문 ${pFuShown} 답변`;pBegin(x.it.f[pFuShown-1])};
 $('#pShowTip').onclick=()=>$('#ptip').classList.toggle('hidden');
 $('#pShowAns').onclick=()=>$('#pans').classList.toggle('hidden');
 $('#pShowModel').onclick=()=>{const on=$('#pmodel').classList.toggle('hidden');$('#practice').classList.toggle('showfa',!on)};
 $('#pNext').onclick=nextQ;
-function closePractice(){$('#practice').classList.remove('show');clearInterval(pTimer);const i=openStack.lastIndexOf('#practice');if(i>=0)openStack.splice(i,1)}
+function closePractice(){pStop();$('#practice').classList.remove('show');clearInterval(pTimer);const i=openStack.lastIndexOf('#practice');if(i>=0)openStack.splice(i,1)}
 $('#pclose').onclick=closePractice;
+
+/* 연습: 음성 질문 · 음성/작성 답변 · 10점 채점 */
+const P={tts:true,voice:true,stages:[],cur:0,tok:0,listening:false};
+Object.assign(P,store.get('mi_popt_v1',{}));
+function openPOpt(){
+  const v=Voice.info();
+  document.querySelectorAll('#mPopt .opt2').forEach(g=>{const val=P[g.dataset.g]?'1':'0';g.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b.dataset.v===val))});
+  $('#pOptInfo').textContent=(v.tts?'':'이 기기는 음성 읽기를 지원하지 않아 글자로만 보입니다. ')+(v.stt?'':'이 기기는 음성 인식을 지원하지 않아 직접 써야 합니다.');
+  openModal('#mPopt');
+}
+$('#mPopt').addEventListener('click',e=>{const b=e.target.closest('.opt2 button');if(!b)return;const g=b.parentNode;g.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));P[g.dataset.g]=b.dataset.v==='1'});
+$('#pOptNo').onclick=()=>closeModal('#mPopt');
+$('#pOptGo').onclick=()=>{store.set('mi_popt_v1',{tts:P.tts,voice:P.voice});closeModal('#mPopt');$('#practice').classList.add('show');openStack.push('#practice');nextQ()};
+function pStatus(h){$('#pStat').innerHTML=h||''}
+function pStop(){P.tok++;pListenOff();try{Voice.stopSpeak()}catch(e){}}
+async function pBegin(text){
+  const tok=++P.tok;pListenOff();const st=P.stages[P.cur];const v=Voice.info();
+  st.t0=Date.now();st.first=0;st.last=0;
+  if(P.tts&&v.tts){pStatus('🔊 질문을 읽는 중…');await Voice.speak(speakable(text));if(tok!==P.tok)return}
+  st.t0=Date.now();pStart=Date.now();
+  if(P.voice&&v.stt)pListenOn();else pStatus(P.voice?'이 기기는 음성 인식이 안 돼서 직접 써 주세요.':'');
+}
+function pListenOn(){
+  const st=P.stages[P.cur];P.listening=true;$('#pMic').classList.add('on');$('#pMic').textContent='⏹ 멈추기';pStatus('<span class="dot"></span> 듣는 중… 다 말했으면 ⏹ 멈추기 또는 채점');
+  Voice.listen((fin,interim)=>{if(!P.listening)return;const now=Date.now();if(!st.first&&(fin||interim))st.first=now;if(fin||interim)st.last=now;
+    if(fin){const a=$('#pAnsBox');a.value=(a.value+' '+fin.trim()).trim();st.voice=true;a.scrollTop=a.scrollHeight}$('#pInt').textContent=interim||''},
+   err=>{pListenOff();pStatus(err==='perm'||err==='not-allowed'?'마이크 권한이 없어 직접 써 주세요.':'음성 인식이 멈췄습니다. 🎙 말하기를 다시 누르거나 직접 써 주세요.')});
+}
+function pListenOff(){if(P.listening){P.listening=false;try{Voice.stopListen()}catch(e){}}const pend=$('#pInt').textContent.trim();if(pend){const a=$('#pAnsBox');a.value=(a.value+' '+pend).trim()}$('#pInt').textContent='';$('#pMic').classList.remove('on');$('#pMic').textContent='🎙 말하기';if(!/듣는 중/.test($('#pStat').textContent))return;pStatus('')}
+$('#pMic').onclick=()=>{if(P.listening){pListenOff();return}if(!Voice.info().stt){toast('이 기기는 음성 인식을 지원하지 않습니다');return}try{Voice.stopSpeak()}catch(e){}pListenOn()};
+$('#pSay').onclick=()=>{const st=P.stages[P.cur];if(!st)return;const was=P.listening;pListenOff();P.tok++;const tok=P.tok;pStatus('🔊 질문을 읽는 중…');Voice.speak(speakable(st.q)).then(()=>{if(tok!==P.tok)return;pStatus('');if(was)pListenOn()})};
+$('#pAnsBox').addEventListener('input',()=>{const st=P.stages[P.cur];if(st&&!st.first)st.first=Date.now()});
+function pSave(){pListenOff();const st=P.stages[P.cur];if(!st)return;st.ans=$('#pAnsBox').value.trim();st.dur=Math.round((Date.now()-(st.t0||Date.now()))/100)/10;st.speak=st.first&&st.last?(st.last-st.first)/1000:0}
+const PCRIT=['질문 이해·핵심','구체성','논리 구조','시간','전달력','꼬리질문 대응'];
+$('#pGrade').onclick=()=>{
+  P.tok++;try{Voice.stopSpeak()}catch(e){}
+  pSave();const x=pool[pIdx];const main=P.stages[0];
+  if(!main.ans){toast('먼저 본 질문에 답해 주세요');return}
+  const R=P.stages.map(st=>({kind:st.kind==='fu'?'fu':'main',ref:st.ref,ans:st.ans||'',dur:st.dur||0,speak:st.speak||0,voice:!!st.voice,cut:(st.dur||0)>(st.kind==='fu'?90:120),skipped:!st.ans}));
+  R.forEach(r=>r.m=analyze(r));const m=R[0].m;
+  const sc=[m.rel!=null?m.rel:m.logic,m.spec,m.logic,m.time,m.deliv];
+  const fus=R.slice(1).filter(r=>r.ans);if(fus.length)sc.push(avg(fus.map(r=>r.m.fu)));
+  const total=Math.round(avg(sc)*10)/10;
+  const g=total>=9?'아주 좋아요':total>=8?'좋아요':total>=7?'괜찮아요, 조금만 다듬기':total>=5.5?'보완이 필요해요':'다시 연습해 봐요';
+  const ft=[
+    m.cov!=null?`모범답안 핵심어 ${m.hit.length}/${m.hit.length+m.miss.length}개를 담았습니다.`:'비교할 핵심어가 적어 논리 점수로 대신했습니다.',
+    sc[1]>=7?'경험·숫자 같은 근거가 잘 들어갔습니다.':sc[1]>=5?'"언제, 무엇을, 얼마나"를 더 넣어 보세요.':'실제 경험이나 숫자로 된 근거가 부족합니다. "예를 들어 제가 ~했을 때"로 사례를 붙이세요.',
+    sc[2]>=7?'결론 → 이유 → 사례 흐름이 보입니다.':`연결어 ${m.conn}개. 첫 문장에 결론, 이어서 "왜냐하면", 끝에 "정리하면"을 넣어 보세요.`,
+    `${fmtT(main.dur)} 동안 답했습니다(권장 35초~1분 30초).`+(R[0].cut?' 너무 깁니다. 결론부터 말하세요.':main.dur<35?' 이유나 사례를 하나 더 붙여 보세요.':''),
+    `말버릇 ${m.fill}회`+(m.rate!=null?`, 초당 ${m.rate.toFixed(1)}자(적당: 3~7자)`:'')+'.'+(R[0].voice?'':' 직접 쓴 답이라 말 속도는 빼고 봤습니다.'),
+    fus.length?`꼬리질문 ${fus.length}개에 답했습니다.`:''];
+  const ps=store.get('mi_pscore_v1',{});const prev=ps[x.it.id];ps[x.it.id]={t:total,d:new Date().toLocaleDateString('ko-KR')};store.set('mi_pscore_v1',ps);
+  $('#pscore').innerHTML=`<div class="tot"><b>${total.toFixed(1)}</b><span>/ 10</span><em>${g}</em></div>
+    ${prev?`<div class="prev">지난번 ${prev.t.toFixed(1)}점 (${esc(prev.d)}) → ${total>prev.t?'▲ 올랐어요':total<prev.t?'▼ 내려갔어요':'같아요'}</div>`:''}
+    ${sc.map((v,k)=>`<div class="row2"><div class="l">${PCRIT[k]}<span>${v.toFixed(1)}</span></div><div class="cbar"><i style="width:${v*10}%"></i></div><div class="cfb">${esc(ft[k])}</div></div>`).join('')}
+    ${m.hit.length+m.miss.length?`<div class="kw" style="margin-top:8px">${m.hit.map(k=>`<span class="h">✓ ${esc(k)}</span>`).join('')}${m.miss.map(k=>`<span class="m">${esc(k)}</span>`).join('')}</div>`:''}
+    ${fus.length?'':'<p class="hint" style="margin:8px 0 0">꼬리질문을 열고 이어서 답하면 꼬리질문 대응까지 채점합니다.</p>'}
+    <p class="hint" style="margin:6px 0 0">답변 글자를 핵심어·연결어·시간·말버릇으로 센 자동 추정 점수입니다.</p>
+    <h4 style="margin:14px 0 2px;font-size:14.5px;color:var(--accent)">내 답변 vs 모범답안</h4>${CMP_LEG}
+    ${P.stages.map((st,i)=>(st.ans||i===0)?`<div class="cmpq">${i===0?'본 질문':'꼬리 '+i}: ${esc(st.q)}</div>${cmpHTML(st.ans,st.model,R[i].m)}`:'').join('')}
+    <div class="acts2"><button data-pg="save">✍ 내 답변에 저장</button><button data-pg="again">↺ 다시 답하기</button></div>`;
+  $('#pscore').classList.remove('hidden');$('#pscore').scrollIntoView({behavior:'smooth',block:'start'});
+};
+$('#pscore').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b)return;const x=pool[pIdx];
+  if(b.dataset.pg==='save'){const t=P.stages[0].ans;const put=()=>{answers[x.it.id]=t;store.set(K.ans,answers);$('#pans').textContent=t;toast('내 답변에 저장했습니다');render()};
+    const old=(answers[x.it.id]||'').trim();if(old&&old!==t)ask('이미 적어 둔 내 답변이 있습니다. 방금 답변으로 바꿀까요?',put);else put()}
+  if(b.dataset.pg==='again'){pIdx--;nextQ()}});
 
 /* ===== 20분 모의면접 ===== */
 const MK={hist:'mi_mock_v1',used:'mi_mockused_v1',opt:'mi_mockopt_v1'};
@@ -790,6 +921,14 @@ async function askQ(q,pre,run){
   if(!M||run!==M.run)return;
   if(r.cut&&M.tts){setStatus('speak');await Voice.speak('네, 시간 관계상 다음으로 넘어가겠습니다.')}
 }
+function markCmp(text,hit,miss){
+  if(!text)return'<span class="hint">(없음)</span>';
+  let t=String(text);const terms=[...(hit||[]).map(k=>[k,1]),...(miss||[]).map(k=>[k,2])].filter(x=>x[0]).sort((a,b)=>b[0].length-a[0].length);
+  terms.forEach(([k,c])=>{const re=new RegExp(k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');t=t.replace(re,m=>(c===1?'\u0001':'\u0003')+m+'\u0002')});
+  return esc(t).replace(/\[([^\]]*)\]/g,'\u0004[$1]\u0005').replace(/\u0001/g,'<i class="kh">').replace(/\u0003/g,'<i class="km">').replace(/\u0002/g,'</i>').replace(/\u0004/g,'<mark>').replace(/\u0005/g,'</mark>');
+}
+function cmpHTML(ans,model,m){m=m||{};return`<div class="cmp"><div class="cmpc mine"><h5>내 답변</h5>${markCmp(ans,m.hit,[])}</div><div class="cmpc cmpm"><h5>모범답안</h5>${model?markCmp(model,m.hit,m.miss):'<span class="hint">(모범답안 없음)</span>'}</div></div>`}
+const CMP_LEG='<div class="cmpleg"><i class="kh">초록</i> 내가 말한 핵심어 · <i class="km">빨강</i> 빠뜨린 핵심어 · 노랑 [빈칸]은 본인 경험으로 채울 부분</div>';
 function speakable(s){return s.replace(/[『』「」《》]/g,'').replace(/\s*\([^)]*\)\s*/g,' ').replace(/\//g,' 또는 ')}
 function beginAnswer(){
   M.phase='answer';setBtns(true);$('#mkPause').textContent='일시정지';
@@ -855,7 +994,7 @@ function finishMock(){
 const SUFFIX=['으로서','으로써','에서는','에게서','이라는','이라고','습니다','입니다','합니다','했습니다','됩니다','이라면','에서','으로','에게','까지','부터','처럼','보다','하고','이나','이며','이고','라는','라고','하는','했던','하면','해서','하여','적인','적으로','들은','들이','들을','들의','하게','했다','한다','은','는','이','가','을','를','에','의','로','와','과','도','만','요','고','며','서','게','다','한','할','된','될','인','죠'];
 const STOP=new Set('생각 있습 있는 없는 것이 것을 것은 수도 저는 제가 저도 그리고 하지만 그래서 때문 이런 그런 어떤 정말 가장 통해 위해 대한 같은 이것 그것 본인 질문 답변 사람 우리 정도 경우 이번 여러 다른 많이 하나 모두 함께 또한 바로 그때 그냥 빈칸 예를 들어 실제 기억 실제로 직접 이렇게 그렇게 무엇 어떻게 왜냐 처음 지금 이후 다시 계속 조금 아주 너무 매우 항상 자신 스스로 뜻입 의미 경험 생각했 생각합 배웠 느꼈 했습 합니 입니 됩니 있었 없었 이라 것입 것이라 점에서 점이 점을 부분 이야기 내용 방법 이유 중요 필요 결과 과정 문제 처럼 대해 관련 정리 예시 선택 실제 사용 가능 이상 이하 하는 했던 보고 않도록 않고 않는 않은 아니라 아닌 만약 만큼 어느 누구'.split(' '));
 function stem(w){w=w.toLowerCase();for(let k=0;k<2;k++){const s=SUFFIX.find(x=>w.length-x.length>=2&&w.endsWith(x));if(!s)break;w=w.slice(0,-s.length)}return w}
-function toks(s){return(String(s||'').replace(/\[[^\]]*\]/g,' ').match(/[가-힣A-Za-z0-9]+/g)||[]).map(stem).filter(w=>w.length>=2&&!STOP.has(w)&&!/^\d+$/.test(w)&&!/(습니|니까|었|았|했|겠|습|니)$/.test(w)&&!/^(것|있|없|하|되|했|됐|그렇|이렇)/.test(w))}
+function toks(s){return(String(s||'').replace(/\[[^\]]*\]/g,' ').match(/[가-힣A-Za-z0-9]+/g)||[]).map(stem).filter(w=>w.length>=2&&!STOP.has(w)&&!/^\d+$/.test(w)&&!/(습니|니까|었|았|했|겠|습|니|까|지|데|던|면|며|음|ㄹ|않)$/.test(w)&&!/^(않|어려|단순|그런|이런|어떤|무슨)/.test(w)&&!/^(것|있|없|하|되|했|됐|그렇|이렇)/.test(w))}
 function keyTerms(ref){const f={};toks(ref).forEach(w=>f[w]=(f[w]||0)+1);return Object.keys(f).sort((a,b)=>(f[b]*2+Math.min(b.length,5))-(f[a]*2+Math.min(a.length,5))).slice(0,10)}
 function hasTerm(ns,t){return ns.includes(t)||(t.length>=3&&ns.includes(t.slice(0,-1)))}
 const FILLER=/(^|\s)(음+|어+|으+|그그+|저기|약간|뭔가|그냥|아무튼|일단|뭐랄까)(?=\s|$|[,.])/g;
@@ -936,14 +1075,14 @@ function showReport(i){
       <div class="cbar"><i style="width:${fin[k]*10}%"></i></div><div class="cfb">${esc(r.fb[k])}${r.adj[k]?`<span class="cadj">(자동 ${r.scores[k].toFixed(1)}에서 직접 ${r.adj[k]>0?'+':''}${r.adj[k]} 조정)</span>`:''}</div></div>`).join('')+
     `<p class="hint" style="margin:8px 0 0">자동 평가는 답변 글자(음성 인식 결과)를 모범답안 핵심어·연결어·시간·말버릇 기준으로 센 추정치입니다. 실제 면접관과 다를 수 있으니 −/＋로 직접 고치거나, 아래 버튼으로 Claude에게 정밀 평가를 받아 보세요.</p></div>
     <div class="rpbtns"><button class="btn primary" data-mk="claude">Claude 정밀 평가용 복사</button>${window.Android&&Android.share?'<button class="btn" data-mk="share">결과 공유</button>':''}<button class="btn" data-mk="again">다시 면접 보기</button></div>
-    <h3 style="font-size:15px;margin:16px 2px 8px;color:var(--accent)">질문별 기록</h3>`;
+    <h3 style="font-size:15px;margin:16px 2px 4px;color:var(--accent)">질문별 기록 · 내 답변과 모범답안 비교</h3>${CMP_LEG}<div style="height:8px"></div>`;
   x+=r.items.map((q,j)=>{const m=q.m||{};const cls=q.kind==='fu'?'fu':q.kind==='pressure'?'pr':'';
     return`<details class="rpq"><summary><span class="ph ${cls}">${esc(q.phase)}${q.kind==='fu'?' · 꼬리':q.kind==='pressure'?' · 압박':''}</span><span class="st" style="display:inline">${fmtT(q.dur)} / ${fmtT(q.limit)}${q.cut?' · 시간 초과':''}${q.skipped?' · 건너뜀':''}</span><div class="qq">Q${j+1}. ${esc(q.q)}</div></summary>
-      <div class="my">${q.ans?esc(q.ans):'<span class="hint">(답변 없음)</span>'}</div>
+      ${cmpHTML(q.ans,q.model,m)}
       ${(m.hit||[]).length+(m.miss||[]).length?`<div class="kw">핵심어 ${m.hit.map(k=>`<span class="h">✓ ${esc(k)}</span>`).join('')}${m.miss.map(k=>`<span class="m">${esc(k)}</span>`).join('')}</div>`:''}
       <div class="st">말버릇 ${m.fill||0}회 · 연결어 ${m.conn||0}개${m.rate?` · 초당 ${m.rate.toFixed(1)}자`:''}</div>
-      <div class="acts">${q.model?`<button class="mini" data-mk="model" data-j="${j}">📝 모범답안</button>`:''}${q.id&&!q.id.includes('#')&&q.ans?`<button class="mini" data-mk="saveans" data-j="${j}">✍ 내 답변에 저장</button>`:''}</div>
-      <div class="model" id="mkm${j}">${q.model?'<b>모범답안</b>'+fmtA(q.model):''}</div></details>`}).join('');
+      <div class="acts">${q.id&&!q.id.includes('#')&&q.ans?`<button class="mini" data-mk="saveans" data-j="${j}">✍ 내 답변에 저장</button>`:''}</div>
+</details>`}).join('');
   $('#mkRp').innerHTML=x;$('#mkRp').scrollTop=0;
 }
 function claudePrompt(r){
