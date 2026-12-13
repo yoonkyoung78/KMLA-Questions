@@ -120,6 +120,12 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
 .mkflow li b{flex:none;min-width:84px}
 .mkflow li span{color:#b9c7d8;font-size:13px}
 .mkflow li em{margin-left:auto;font-style:normal;color:#9cc3ff;font-size:12.5px;flex:none}
+.mkfh{display:flex;align-items:center;gap:6px;margin:4px 0 8px}.mkfh b{flex:1;font-size:14px;color:#cfdbe9}.mkfh .mini{color:#fff;background:rgba(255,255,255,.12);border-color:transparent}
+.mkfields{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.mkfields label{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border-radius:10px;padding:9px 10px;font-size:14px}
+.mkfields label input{width:18px;height:18px;accent-color:#9cc3ff;flex:none}
+.mkfields label small{color:#9fb0c4;font-size:11.5px;margin-left:auto}
+.mkfields label.on{background:rgba(156,195,255,.22)}
 .mkopt{display:flex;align-items:center;gap:10px;padding:9px 2px;font-size:15px;border-bottom:1px solid rgba(255,255,255,.08)}
 .mkopt input{width:20px;height:20px;accent-color:#9cc3ff}
 .mkopt small{display:block;color:#9fb0c4;font-size:12px}
@@ -268,8 +274,9 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
   <div id="mkSetup" class="mkview">
     <div class="ptop"><b style="color:#fff;font-size:16px">🎤 20분 모의면접</b><span class="sp"></span><button class="mkx" data-mk="close" aria-label="닫기">✕</button></div>
     <div class="pbody">
-      <p class="mkdesc">면접관이 질문을 소리 내어 읽고, 마이크로 답하면 말한 내용이 글로 받아 적힙니다. 질문은 무작위로 섞지 않고 실제 면접처럼 <b>도입 → 자소서 심층 → 학업 → 공동체 → 시사 → 마무리</b> 순서로 이어지게 뽑으며, 매번 다른 질문이 나옵니다. 답변이 길어지면 꼬리질문을 줄이고, 시간이 남으면 추가 질문을 합니다.</p>
-      <ol class="mkflow" id="mkFlow"></ol>
+      <p class="mkdesc">면접관이 질문을 소리 내어 읽고, 마이크로 답하면 말한 내용이 글로 받아 적힙니다. <b>연습할 분야를 고르면 그 분야의 질문만</b> 나옵니다. 여러 분야를 고르면 아래 순서대로 이어서 묻고, 분야 안에서도 앞 섹션부터 차례로 뽑아 흐름이 이어집니다. 답변이 길어지면 꼬리질문을 줄이고, 시간이 남으면 같은 분야에서 추가 질문을 합니다.</p>
+      <div class="mkfh"><b>분야 선택</b><button class="mini" data-mk="fall">전체 선택</button><button class="mini" data-mk="fnone">모두 해제</button></div>
+      <div class="mkfields" id="mkFields"></div>
       <label class="mkopt"><input type="checkbox" id="mkOptTts"><span>면접관 음성으로 질문 듣기<small>휴대폰 소리를 켜 두세요</small></span></label>
       <div class="mkopt"><span style="flex:1">면접관 말 속도<small>기본은 실제 면접에 가까운 '조금 빠르게'</small></span><select id="mkOptRate" style="font:inherit;padding:6px 8px;border-radius:8px"><option value="1">보통</option><option value="1.15">조금 빠르게</option><option value="1.3">빠르게</option></select><button class="mini" data-mk="testvoice" style="margin-left:6px">들어 보기</button></div>
       <label class="mkopt"><input type="checkbox" id="mkOptStt"><span>음성으로 답변하기 (마이크)<small>끄면 답변을 직접 입력합니다</small></span></label>
@@ -583,35 +590,6 @@ $('#pclose').onclick=closePractice;
 /* ===== 20분 모의면접 ===== */
 const MK={hist:'mi_mock_v1',used:'mi_mockused_v1',opt:'mi_mockopt_v1'};
 const MOCK_TOTAL=1200;
-const PHASES=['도입','자소서 심층','학업 역량','인성·공동체','시사·사고력','마무리'];
-const PH_INFO=[['자기소개, 지원 동기','약 3분'],['소수 탐구 → 압박 → AI 법률 검증','약 6분'],['세특 수업, 독서','약 3분'],['공동체 경험, 무감독 시험','약 3분'],['AI 이슈, 함정 질문','약 3분'],['마지막 할 말','약 1분']];
-const FIXED={
-  intro:{q:'먼저 1분 동안 자기소개를 해 주세요.',tip:'키워드 하나 → 그 키워드를 보여 주는 경험 하나 → 민사고에서 이어 갈 계획. 60초 이내.',
-    a:"안녕하세요. 저는 '검증하는 개발자'가 되고 싶은 [이름]입니다. 소수의 분포가 궁금해 파이썬과 기호 회귀로 소수의 개수를 나타내는 식을 직접 찾아보았고, 과적합이라는 실패를 겪으며 결과를 끝까지 확인하는 태도를 배웠습니다. 또 AI가 법조문을 틀리게 알려 주는 문제를 보고 AI의 답을 원문과 대조하는 프로그램을 만들고 있습니다. 민사고에서는 수학과 정보 과학을 깊이 공부하면서, 친구들과 AI를 책임 있게 쓰는 방법을 함께 고민하고 싶습니다.",
-    ref:'검증 개발자 소수 수학 파이썬 기호 회귀 과적합 실패 AI 법조문 원문 대조 프로그램 민사고 공부 책임'},
-  motive:{q:'민사고에 지원한 이유는 무엇인가요? 다른 학교가 아니라 꼭 민사고여야 하는 이유도 말해 주세요.',tip:'학교의 특징(자기주도 탐구, 기숙사 공동체, 무감독 시험 같은 명예 제도) 중 1~2개를 내 경험과 연결하고, 거기서 무엇을 하겠다는 것까지 말하기.',
-    a:"제가 지금까지 해 온 공부는 궁금한 것을 스스로 끝까지 파고드는 방식이었습니다. 소수 탐구도 누가 시킨 것이 아니라 제가 시작했습니다. 민사고는 학생이 스스로 주제를 정해 깊이 탐구할 수 있고, 기숙사에서 다양한 친구들과 생활하며 서로 배울 수 있는 학교라서 저에게 꼭 맞는다고 생각했습니다. 특히 무감독 시험처럼 학생을 믿고 책임을 맡기는 문화 속에서, AI 시대에 정직하게 공부하는 법을 직접 실천해 보고 싶습니다. [빈칸: 민사고에서 해 보고 싶은 구체적인 활동이나 수업]",
-    ref:'스스로 탐구 자기주도 기숙사 공동체 친구 무감독 시험 명예 책임 정직 AI 소수 민사고'},
-  closing:{q:'수고했습니다. 마지막으로 하고 싶은 말이 있으면 해 주세요.',tip:'15~30초. 오늘 답변의 핵심 키워드 하나로 마무리하고 감사 인사. 새로운 이야기는 꺼내지 않기.',
-    a:'오늘 면접을 준비하며 제가 왜 검증하는 개발자가 되고 싶은지 다시 정리할 수 있었습니다. 민사고에서 그 질문을 더 깊이 파고들고 싶습니다. 들어 주셔서 감사합니다.',ref:''}
-};
-const SLOTS=[
-  {ph:0,kind:'intro',fixed:'intro',limit:60,say:'안녕하세요. 지금부터 민족사관고등학교 입학 면접을 시작하겠습니다. 긴장 풀고 편하게 답해 주세요.'},
-  {ph:0,kind:'main',fixed:'motive',limit:90},
-  {ph:1,kind:'main',pools:[['jasoseo',[1,2]]],limit:90,say:'좋습니다. 자기소개서를 잘 읽어 보았는데요, 소수 탐구 이야기부터 조금 더 자세히 들어 볼게요.'},
-  {ph:1,kind:'main',pools:[['jasoseo',[3,4]]],limit:90,fu:1},
-  {ph:1,kind:'pressure',pools:[['pressure',[1,2]]],limit:60,opt:true,lead:'잠깐만요, 하나 짚고 넘어가죠.'},
-  {ph:1,kind:'main',pools:[['jasoseo',[9]]],limit:90,fu:1,say:'이번에는 4번 문항, AI 법률 검증 프로그램 이야기를 해 보죠.'},
-  {ph:2,kind:'main',pools:[['seteuk',[4,5]]],limit:90,fu:.5,say:'학교 수업 이야기로 넘어가겠습니다.'},
-  {ph:2,kind:'main',pools:[['books',[2,3,4,5]]],limit:90,opt:true,say:'독서 목록도 살펴봤습니다.'},
-  {ph:3,kind:'main',pools:[['jasoseo',[6]],['haengteuk',[1,3]],['club',[3]]],limit:90,fu:1,say:'민사고는 모두가 기숙사에서 함께 생활하는 학교입니다. 그래서 공동체 생활에 대해서도 묻고 싶어요.'},
-  {ph:3,kind:'main',pools:[['honor',[1,2,3]]],limit:90},
-  {ph:4,kind:'main',pools:[['ai_cheating',null],['riemann',null]],limit:90,fu:1,say:'요즘 이슈에 대한 생각도 들어 보겠습니다.'},
-  {ph:4,kind:'pressure',pools:[['pressure',[3]]],limit:60,opt:true},
-  {ph:5,kind:'closing',fixed:'closing',limit:30}
-];
-const BONUS=[{pools:[['booknotes',null]],book:true,say:'시간이 조금 남아서 독서 목록에 있는 책을 하나 더 물어볼게요.'},
-  {pools:[['riemann',null],['haengteuk',[3]],['pressure',[4]],['club',[1,4]]],say:'하나만 더 묻겠습니다.'}];
 const EXP={intro:70,main:85,pressure:60,closing:40,fu:55};
 const ACKS=['네, 잘 들었습니다.','알겠습니다.','좋습니다.','네.','그렇군요.'];
 const FU_LEADS=['그렇다면,','조금 더 묻겠습니다.','방금 답변과 관련해서요,','그 부분을 조금 더 들어 볼게요.'];
@@ -621,7 +599,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const clamp=v=>Math.max(0,Math.min(10,v));
 const fmtT=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 
-const mkOpt=Object.assign({tts:true,stt:true,show:true,rate:1.15},store.get(MK.opt,{}));
+const mkOpt=Object.assign({tts:true,stt:true,show:true,rate:1.15,fields:['jasoseo']},store.get(MK.opt,{}));
 /* --- 음성: 앱이면 안드로이드 기본 음성, 브라우저면 Web Speech API --- */
 const Voice=(()=>{
   const nat=!!(window.Android&&Android.speak&&Android.listen);
@@ -674,7 +652,6 @@ function pickItem(pools){
   let r=Math.random()*c.reduce((a,x)=>a+x.w,0);for(const x of c){r-=x.w;if(r<=0)return x}return c[c.length-1];
 }
 function resolveSlot(sl){
-  if(sl.fixed){const f=FIXED[sl.fixed];return{q:f.q,tip:f.tip,model:f.a,ref:f.ref,id:'',it:null,ph:sl.ph,kind:sl.kind,limit:sl.limit}}
   const x=pickItem(sl.pools);if(!x)return null;M.usedNow.add(x.it.id);
   let q=x.it.q,ref=(x.it.a||'')+' '+(x.it.tip||'');
   if(sl.book){const title=x.s.title.replace(/^\[[^\]]*\]\s*/,'').replace(/\s*\([^)]*\)\s*$/,'').replace(/\s*—.*$/,'');q=`『${title}』에 대해 묻겠습니다. ${q}`;ref+=' '+(x.s.note||'')}
@@ -699,19 +676,24 @@ function renderVoiceInfo(){
   return v;
 }
 function renderSetup(){
-  $('#mkFlow').innerHTML=PHASES.map((p,i)=>`<li><b>${p}</b><span>${PH_INFO[i][0]}</span><em>${PH_INFO[i][1]}</em></li>`).join('');
+  $('#mkFields').innerHTML=data.tabs.map(t=>{const n=t.sections.reduce((a,s)=>a+s.items.filter(okQ).length,0);if(!n)return'';const on=mkOpt.fields.includes(t.id);
+    return`<label class="${on?'on':''}"><input type="checkbox" value="${esc(t.id)}" ${on?'checked':''}><span>${esc(t.title)}</span><small>${n}</small></label>`}).join('');
   $('#mkOptTts').checked=mkOpt.tts;$('#mkOptRate').value=String(mkOpt.rate);$('#mkOptStt').checked=mkOpt.stt;$('#mkOptShow').checked=mkOpt.show;
   renderVoiceInfo();
   const h=store.get(MK.hist,[]);
-  $('#mkHist').innerHTML=h.length?'<h4>지난 결과</h4>'+h.map((r,i)=>`<button data-mk="hist" data-i="${i}"><span>${esc(r.date)} · 질문 ${r.items.length}개</span><b>${totalOf(r).toFixed(1)} / 60</b></button>`).join(''):'';
+  $('#mkHist').innerHTML=h.length?'<h4>지난 결과</h4>'+h.map((r,i)=>`<button data-mk="hist" data-i="${i}"><span>${esc(r.date)} · ${esc((r.fields||['전체 흐름']).join(', ').slice(0,24))} · ${r.items.length}문항</span><b>${totalOf(r).toFixed(1)} / 60</b></button>`).join(''):'';
 }
 function startMock(){
   mkOpt.tts=$('#mkOptTts').checked;mkOpt.rate=+$('#mkOptRate').value||1.15;mkOpt.stt=$('#mkOptStt').checked;mkOpt.show=$('#mkOptShow').checked;store.set(MK.opt,mkOpt);
+  const fields=[...document.querySelectorAll('#mkFields input:checked')].map(x=>x.value);
+  if(!fields.length){toast('분야를 하나 이상 고르세요');return}
+  mkOpt.fields=fields;store.set(MK.opt,mkOpt);
   const v=Voice.info();
-  M={run:1,plan:SLOTS.map(s=>({...s})),si:0,items:[],elapsed:0,paused:false,last:Date.now(),usedNow:new Set(),bonus:0,
+  const tabs=data.tabs.filter(t=>fields.includes(t.id));
+  M={run:1,plan:buildPlan(tabs),tabs,si:0,items:[],elapsed:0,paused:false,last:Date.now(),usedNow:new Set(),bonus:0,
      tts:mkOpt.tts&&v.tts,stt:mkOpt.stt&&v.stt,cur:null,phase:'idle',resolve:null,ansT:0};
   $('#mkSetup').classList.add('hidden');$('#mkRun').classList.remove('hidden');
-  $('#mkSteps').innerHTML=PHASES.map(()=>'<i></i>').join('');
+  $('#mkSteps').innerHTML=M.plan.map(()=>'<i></i>').join('');
   M.timer=setInterval(mkTick,250);
   runMock(M.run);
 }
@@ -726,9 +708,27 @@ function mkTick(){
     if(left<=0)finishAnswer('cut');
   }
 }
+const PLAN_N=12;
+function buildPlan(tabs){
+  const plan=[];const per=Math.max(1,Math.round(PLAN_N/tabs.length));
+  tabs.forEach((t,ti)=>{
+    const secs=t.sections.map((s,i)=>i+1).filter(i=>t.sections[i-1].items.some(okQ));if(!secs.length)return;
+    let pickS=[];
+    if(secs.length>=per){const step=secs.length/per;for(let k=0;k<per;k++){const lo=Math.floor(k*step),hi=Math.max(lo+1,Math.floor((k+1)*step));pickS.push(secs[lo+Math.floor(Math.random()*(hi-lo))])}}
+    else{for(let k=0;k<per;k++)pickS.push(secs[Math.floor(k*secs.length/per)])}
+    pickS.forEach((si,k)=>{
+      const pr=t.id==='pressure';
+      const say=k===0?(plan.length?`이번에는 ${t.title} 관련 질문입니다.`:''):'';
+      plan.push({ph:ti,tab:t.title,kind:pr?'pressure':'main',pools:[[t.id,[si]]],limit:pr?60:90,fu:pr?.5:1,book:t.id==='booknotes',say});
+    });
+  });
+  if(plan.length)plan[0].say='안녕하세요. 지금부터 민족사관고등학교 입학 면접을 시작하겠습니다. 오늘은 '+tabs.map(t=>t.title).join(', ')+' 질문을 드리겠습니다. 편하게 답해 주세요.';
+  return plan;
+}
 function setPhaseUI(ph){
-  $('#mkPhase').textContent=PHASES[ph];
-  [...$('#mkSteps').children].forEach((el,i)=>{el.className=i<ph?'done':i===ph?'on':''});
+  const sl=M.plan[M.si]||{};const n=Math.min(M.si,M.plan.length-1);
+  $('#mkPhase').textContent=(sl.tab||'')+(sl.extra?' · 추가 질문':'');
+  [...$('#mkSteps').children].forEach((el,i)=>{el.className=i<n?'done':i===n?'on':''});
 }
 function setStatus(kind,left){
   const s=$('#mkStatus');
@@ -738,18 +738,18 @@ function setStatus(kind,left){
   else s.textContent=kind||'';
 }
 function setBtns(answering){['#mkReplay','#mkPause','#mkSkip','#mkDone'].forEach(id=>$(id).disabled=!answering)}
-async function runMock(run){
-  for(M.si=0;M.si<M.plan.length;M.si++){
+function runMock(run){return runMockFrom(run,0)}
+async function runMockFrom(run,start){
+  for(M.si=start;M.si<M.plan.length;M.si++){
     if(!M||run!==M.run)return;
     let sl=M.plan[M.si];
-    if(sl.kind==='closing'&&remain()>170&&M.bonus<2){const b=BONUS[M.bonus++];M.plan.splice(M.si,0,{ph:4,kind:'main',limit:90,...b});sl=M.plan[M.si]}
-    if(sl.kind!=='closing'){
+    {
       const room=remain()-reserveAfter(M.si);
       if(room<45)continue;
       if(sl.opt&&room<EXP[sl.kind])continue;
     }
     const q=resolveSlot(sl);if(!q)continue;
-    q.limit=Math.round(Math.min(sl.limit,Math.max(sl.kind==='closing'?20:40,remain()-reserveAfter(M.si)-15)));
+    q.limit=Math.round(Math.min(sl.limit,Math.max(40,remain()-reserveAfter(M.si)-15)));
     let pre=sl.say||'';
     if(!pre&&M.items.length&&sl.kind!=='pressure')pre=rnd(ACKS);
     if(sl.lead)pre=(pre?pre+' ':'')+sl.lead;
@@ -765,13 +765,19 @@ async function runMock(run){
     }
   }
   if(!M||run!==M.run)return;
+  if(remain()>140&&M.bonus<6){
+    const t=rnd(M.tabs);const pr=t.id==='pressure';M.bonus++;
+    M.plan.push({ph:M.tabs.indexOf(t),tab:t.title,kind:pr?'pressure':'main',pools:[[t.id,null]],limit:pr?60:90,fu:1,book:t.id==='booknotes',extra:true,say:rnd(['하나 더 묻겠습니다.','시간이 조금 남아서 하나 더 여쭤볼게요.','추가로 하나만 더 묻겠습니다.'])});
+    $('#mkSteps').insertAdjacentHTML('beforeend','<i></i>');
+    return runMockFrom(run,M.plan.length-1);
+  }
   setBtns(false);$('#mkQ').textContent='이것으로 면접을 마치겠습니다. 수고 많으셨습니다.';$('#mkQ').classList.remove('blur');setStatus('speak');
   if(M.tts)await Voice.speak('이것으로 면접을 마치겠습니다. 수고 많으셨습니다.');else await sleep(900);
   if(!M||run!==M.run)return;
   finishMock();
 }
 async function askQ(q,pre,run){
-  const r={ph:q.ph,phase:PHASES[q.ph],kind:q.kind,q:q.q,id:q.id,tab:q.tab||'',tip:q.tip,model:q.model,ref:q.ref,parent:q.parent||'',limit:q.limit,ans:'',dur:0,speak:0,cut:false,skipped:false,voice:false};
+  const r={ph:q.ph,phase:(M.plan[M.si]||{}).tab||'',kind:q.kind,q:q.q,id:q.id,tab:q.tab||'',tip:q.tip,model:q.model,ref:q.ref,parent:q.parent||'',limit:q.limit,ans:'',dur:0,speak:0,cut:false,skipped:false,voice:false};
   M.items.push(r);M.cur=r;M.ansT=0;M.first=0;M.lastSp=0;
   setPhaseUI(q.ph);
   $('#mkQn').textContent=`질문 ${M.items.length}`+(q.kind==='fu'?' (꼬리질문)':q.kind==='pressure'?' (압박)':'');
@@ -839,7 +845,7 @@ function quitMock(){
 function finishMock(){
   clearInterval(M.timer);Voice.stopListen();
   const items=M.items.filter(r=>!(r===M.cur&&M.phase==='speak'));
-  const res={date:new Date().toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}),total:Math.round(M.elapsed),items,adj:[0,0,0,0,0,0],voice:M.stt};
+  const res={date:new Date().toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}),total:Math.round(M.elapsed),items,adj:[0,0,0,0,0,0],voice:M.stt,fields:M.tabs.map(t=>t.title)};
   evaluate(res);
   const h=store.get(MK.hist,[]);h.unshift(res);store.set(MK.hist,h.slice(0,15));
   M.run++;M=null;showReport(0);
@@ -924,7 +930,7 @@ function showReport(i){
   const fin=r.scores.map((v,k)=>Math.max(0,Math.min(10,v+(r.adj[k]||0))));
   const order=fin.map((v,k)=>k).sort((a,b)=>fin[b]-fin[a]);
   let x=`<div class="rpscore"><div class="big">${tot.toFixed(1)}<small> / 60</small></div><div class="grade">${g} · ${gd}</div>
-    <div class="meta">${esc(r.date)} · 면접 시간 ${fmtT(r.total)} · 질문 ${r.items.length}개(꼬리 ${r.items.filter(q=>q.kind==='fu').length}개)</div></div>
+    <div class="meta">${esc((r.fields||['전체 흐름']).join(', '))}<br>${esc(r.date)} · 면접 시간 ${fmtT(r.total)} · 질문 ${r.items.length}개(꼬리 ${r.items.filter(q=>q.kind==='fu').length}개)</div></div>
     <div class="rpsum"><b>잘한 점</b> ${CRIT[order[0]]}, ${CRIT[order[1]]}<br><b>먼저 고칠 점</b> ${CRIT[order[5]]}${fin[order[4]]<7?', '+CRIT[order[4]]:''}</div>
     <div class="rpcrit">`+CRIT.map((c,k)=>`<div class="crow"><div class="ctop"><b>${c}</b><button data-mk="adj" data-k="${k}" data-d="-0.5">−</button><span class="v">${fin[k].toFixed(1)}/10</span><button data-mk="adj" data-k="${k}" data-d="0.5">＋</button></div>
       <div class="cbar"><i style="width:${fin[k]*10}%"></i></div><div class="cfb">${esc(r.fb[k])}${r.adj[k]?`<span class="cadj">(자동 ${r.scores[k].toFixed(1)}에서 직접 ${r.adj[k]>0?'+':''}${r.adj[k]} 조정)</span>`:''}</div></div>`).join('')+
@@ -942,7 +948,7 @@ function showReport(i){
 }
 function claudePrompt(r){
   const fin=r.scores.map((v,k)=>Math.max(0,Math.min(10,v+(r.adj[k]||0))));
-  let t=`너는 민족사관고등학교 입학 면접관이야. 아래는 지원자(중학교 3학년)의 20분 모의면접 기록이야. 답변은 음성 인식 결과라 띄어쓰기나 오타가 있을 수 있으니 말한 내용 기준으로 봐 줘.\n\n`+
+  let t=`너는 민족사관고등학교 입학 면접관이야. 아래는 지원자(중학교 3학년)의 20분 모의면접 기록이야. 질문 분야는 ${(r.fields||['전체']).join(', ')}이야. 답변은 음성 인식 결과라 띄어쓰기나 오타가 있을 수 있으니 말한 내용 기준으로 봐 줘.\n\n`+
   `다음 6개 항목을 각 10점, 총 60점으로 채점하고 항목마다 근거를 2~3문장으로 써 줘.\n`+CRIT.map((c,k)=>`${k+1}. ${c}`).join('\n')+
   `\n\n그다음 질문마다 ① 잘한 점 1개 ② 고칠 점 1개 ③ 더 나은 답변 예시(2~3문장)를 써 주고, 마지막에 다음 연습 때 집중할 것 3가지를 정리해 줘. 참고 모범답안은 방향만 참고하고 그대로 외운 듯한 답을 높게 치지는 마.\n\n`+
   `(참고: 앱의 자동 추정 점수 ${fin.map(v=>v.toFixed(1)).join(' / ')} = ${totalOf(r).toFixed(1)}점)\n\n`;
@@ -953,6 +959,7 @@ $('#mock').addEventListener('click',async e=>{
   const b=e.target.closest('[data-mk]');if(!b)return;const a=b.dataset.mk;
   if(a==='close'){if(M)quitMock();else closeMock()}
   if(a==='start')startMock();
+  if(a==='fall'||a==='fnone'){document.querySelectorAll('#mkFields input').forEach(x=>{x.checked=a==='fall';x.parentNode.classList.toggle('on',x.checked)})}
   if(a==='testvoice'){mkOpt.rate=+$('#mkOptRate').value||1.15;store.set(MK.opt,mkOpt);Voice.stopSpeak();Voice.speak('민사고에 지원한 이유는 무엇인가요? 다른 학교가 아니라 꼭 민사고여야 하는 이유도 말해 주세요.')}
   if(a==='quit')quitMock();
   if(a==='done')finishAnswer('done');
@@ -970,6 +977,7 @@ $('#mock').addEventListener('click',async e=>{
     if(a==='share'){Android.share(t,'모의면접_'+new Date().toISOString().slice(0,10)+'.txt');return}
     try{await navigator.clipboard.writeText(t);toast('복사했습니다. Claude에게 붙여 넣으세요')}catch(err){$('#ioTitle').textContent='Claude 정밀 평가용 기록';$('#ioHint').textContent='아래 내용을 모두 복사해 Claude 대화창에 붙여 넣으세요.';$('#ioText').value=t;$('#ioRow').innerHTML='<button class="btn" data-io="close">닫기</button><button class="btn primary" data-io="copy">복사</button>';openModal('#mIO')}}
 });
+$('#mkFields').addEventListener('change',e=>{const x=e.target;if(x.type==='checkbox')x.parentNode.classList.toggle('on',x.checked)});
 $('#mkQ').addEventListener('click',()=>$('#mkQ').classList.remove('blur'));
 $('#mkAns').addEventListener('input',()=>{if(M&&M.cur&&!M.first)M.first=M.ansT||.01});
 $('#bMock').onclick=openMock;
