@@ -414,9 +414,9 @@ let banner=null;
 function showUpdateBanner(baseHash){banner={baseHash}}
 function mergeDefaults(){
   const have=new Set(allItems().map(x=>x.it.id));let added=0;
-  DEFAULT.tabs.forEach(dt=>{
+  DEFAULT.tabs.forEach((dt,di)=>{
     let t=data.tabs.find(x=>x.id===dt.id);
-    if(!t){data.tabs.push(clone(dt));added+=allItems({tabs:[dt]}).length;return}
+    if(!t){let at=data.tabs.length;for(let k=di-1;k>=0;k--){const j=data.tabs.findIndex(x=>x.id===DEFAULT.tabs[k].id);if(j>=0){at=j+1;break}}data.tabs.splice(at,0,clone(dt));added+=allItems({tabs:[dt]}).length;return}
     if(dt.note)t.note=dt.note;
     dt.sections.forEach(ds=>{
       let s=t.sections.find(x=>x.title===ds.title);
